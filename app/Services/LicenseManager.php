@@ -7,6 +7,7 @@ use App\Services\Licensing\LicenseEnvelope;
 use App\Services\Licensing\RemoteCommandRunner;
 use App\Services\Licensing\UnlockCode;
 use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
@@ -33,6 +34,9 @@ class LicenseManager
 {
     // ── Status constants ──
     public const STATUS_ACTIVE = 'active';
+
+    /** Allowed "check for commands" intervals (minutes, divisors of 60); 30 = none between heartbeats. */
+    public const COMMAND_CHECK_MINUTES = [1, 2, 5, 10, 15, 30];
 
     public const STATUS_INACTIVE = 'inactive';
 
@@ -597,9 +601,13 @@ class LicenseManager
     /**
      * Send a heartbeat to the Central server and update local state.
      *
+     * Commands from Central arrive with a heartbeat. Their results are sent
+     * back at once with one follow-up heartbeat ($reportResults), so Central
+     * shows them done within seconds rather than at the next heartbeat 30 min later.
+     *
      * @return array{success: bool, message: string, status?: string}
      */
-    public function sendHeartbeat(): array
+    public function sendHeartbeat(bool $reportResults = true): array
     {
         $serverUrl = $this->serverUrl();
 
@@ -665,6 +673,12 @@ class LicenseManager
 
             $this->runCommands($payload['commands'] ?? []);
 
+            // Only one follow-up (it passes false): commands it receives again
+            // were already run, so it can't loop.
+            if ($reportResults && ($this->readLicense()['pending_command_results'] ?? []) !== []) {
+                $this->sendHeartbeat(false);
+            }
+
             if ($serverStatus === self::STATUS_SUSPENDED) {
                 return ['success' => false, 'message' => 'License has been suspended.', 'status' => $serverStatus];
             }
@@ -675,6 +689,70 @@ class LicenseManager
 
             return ['success' => false, 'message' => 'Could not reach the license server.'];
         }
+    }
+
+    // ──────────────────────────────────────────────
+    //  Command check (between heartbeats)
+    // ──────────────────────────────────────────────
+
+    /**
+     * Whether to ask Central for waiting commands this minute. Central sets how
+     * often (command_check_minutes, a divisor of 60) and the check runs on those
+     * clock minutes, skipping :00 and :30 where the full heartbeat runs anyway.
+     * 30, or a license from an older Central without the setting, = no checks.
+     */
+    public function commandCheckDue(?CarbonInterface $now = null): bool
+    {
+        $license = $this->readLicense();
+        $minutes = $license['command_check_minutes'] ?? 30;
+
+        if ($license === null || $minutes >= 30) {
+            return false;
+        }
+
+        $minute = (int) ($now ?? now())->format('i');
+
+        return $minute % $minutes === 0 && $minute % 30 !== 0;
+    }
+
+    /**
+     * Ask Central whether commands are waiting; if so, send a heartbeat now
+     * (it fetches, runs and reports them). The reply is unsigned and only ever
+     * triggers a normal, signed heartbeat. Short timeout: with the clinic's
+     * internet down this runs every few minutes and must not pile up.
+     *
+     * @return array{checked: bool, heartbeat: bool, message: string}
+     */
+    public function checkForCommands(): array
+    {
+        $serverUrl = $this->serverUrl();
+        $license = $this->readLicense();
+
+        if (empty($serverUrl) || $license === null) {
+            return ['checked' => false, 'heartbeat' => false, 'message' => 'No license or server.'];
+        }
+
+        try {
+            $response = $this->http(5)->post("{$serverUrl}/api/license/poll", [
+                'clinic_id' => $license['clinic_id'] ?? null,
+                'hardware_fingerprint' => HardwareFingerprint::generate(),
+            ]);
+        } catch (\Throwable) {
+            // Offline: nothing to do; the heartbeat logs connection problems.
+            return ['checked' => false, 'heartbeat' => false, 'message' => 'Could not reach the license server.'];
+        }
+
+        if (! $response->successful()) {
+            return ['checked' => false, 'heartbeat' => false, 'message' => 'Server error: '.$response->status()];
+        }
+
+        if ($response->json('heartbeat') !== true) {
+            return ['checked' => true, 'heartbeat' => false, 'message' => 'Nothing waiting.'];
+        }
+
+        $result = $this->sendHeartbeat();
+
+        return ['checked' => true, 'heartbeat' => true, 'message' => $result['message']];
     }
 
     // ──────────────────────────────────────────────
@@ -760,6 +838,12 @@ class LicenseManager
             'status' => ($payload['status'] ?? self::STATUS_ACTIVE) === self::STATUS_REVOKED ? self::STATUS_REVOKED : self::STATUS_ACTIVE,
         ];
 
+        // How often to ask Central "is a command waiting?" between heartbeats.
+        $minutes = $payload['command_check_minutes'] ?? null;
+        if (is_int($minutes) && in_array($minutes, self::COMMAND_CHECK_MINUTES, true)) {
+            $fields['command_check_minutes'] = $minutes;
+        }
+
         // The central app can move clinics to a new address (e.g. a custom
         // domain) with no visit. Only https is accepted.
         $newUrl = $payload['server_url'] ?? null;
@@ -813,9 +897,9 @@ class LicenseManager
         return array_filter((array) config('license.public_keys', []));
     }
 
-    private function http(): PendingRequest
+    private function http(int $timeout = 15): PendingRequest
     {
-        $request = Http::timeout(15)->acceptJson();
+        $request = Http::timeout($timeout)->acceptJson();
         $apiKey = config('license.api_key');
 
         return $apiKey ? $request->withHeaders(['X-License-API-Key' => $apiKey]) : $request;

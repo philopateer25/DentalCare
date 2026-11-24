@@ -162,11 +162,17 @@ class LicensingTest extends TestCase
 
     private bool $serverEchoNonce = true;
 
+    /** What the fake central app answers to "is a command waiting?". */
+    private array $pollReply = ['heartbeat' => false, 'pending_commands' => 0];
+
     /** Fake central app that signs the payload for each request (registered once in setUp). */
     private function registerFakeServer(): void
     {
         Http::fake(function (HttpRequest $request) {
             $this->sent[] = $request;
+            if (str_ends_with($request->url(), '/api/license/poll')) {
+                return Http::response($this->pollReply);
+            }
             $extra = $this->serverOverrides instanceof \Closure ? ($this->serverOverrides)($request) : $this->serverOverrides;
             $payload = $this->payload(array_merge(['nonce' => $this->serverEchoNonce ? $request['nonce'] : 'stale-nonce'], $extra));
 
@@ -268,6 +274,31 @@ class LicensingTest extends TestCase
         $this->assertTrue($practice->hasFeature('finance'));
         $this->assertFalse($practice->hasFeature('inventory'), 'Enabled in the DB but not licensed.');
         $this->assertFalse(FeatureManager::isEnabled('inventory', $practice));
+    }
+
+    #[Test]
+    public function central_alone_decides_3d_on_a_clinic_install(): void
+    {
+        // As clinic:install creates it: no feature list, and nobody on the
+        // clinic who could switch on a system-only feature.
+        $clinic = Practice::create(['name' => 'Installed', 'type' => 'dental', 'currency' => 'EGP', 'is_active' => true]);
+        $eye = Practice::create(['name' => 'Eye', 'type' => 'ophthalmology', 'currency' => 'EGP', 'is_active' => true]);
+
+        $this->activate(['features' => ['finance', '3d_model'], 'rollout_stage' => 4]);
+        $this->assertTrue($clinic->fresh()->hasFeature('3d_model'), 'Licensed in Central → shown.');
+        $this->assertFalse($eye->fresh()->hasFeature('3d_model'), 'Not for non-dental clinics.');
+
+        $this->fakeServer(['features' => ['finance'], 'rollout_stage' => 4]);
+        $this->license()->sendHeartbeat();
+        $this->assertFalse($clinic->fresh()->hasFeature('3d_model'), 'Turned off in Central → hidden.');
+
+        $this->fakeServer(['features' => ['finance', '3d_model'], 'rollout_stage' => 3]);
+        $this->license()->sendHeartbeat();
+        $this->assertFalse($clinic->fresh()->hasFeature('3d_model'), 'Back on, but the rollout stage still applies.');
+
+        $this->fakeServer(['features' => ['finance', '3d_model'], 'rollout_stage' => 4]);
+        $this->license()->sendHeartbeat();
+        $this->assertTrue($clinic->fresh()->hasFeature('3d_model'), 'Back on in Central → shown again.');
     }
 
     #[Test]
@@ -593,6 +624,59 @@ class LicensingTest extends TestCase
     }
 
     #[Test]
+    public function central_sets_how_often_the_clinic_checks_for_commands(): void
+    {
+        // An older Central without the setting: no checks between heartbeats.
+        $this->activate();
+        $this->assertFalse($this->license()->commandCheckDue(now()->setTime(10, 5)));
+
+        $this->fakeServer(['command_check_minutes' => 5]);
+        $this->license()->sendHeartbeat();
+        $at = fn (int $minute) => $this->license()->commandCheckDue(now()->setTime(10, $minute));
+        $this->assertTrue($at(5));
+        $this->assertTrue($at(55));
+        $this->assertFalse($at(7));
+        $this->assertFalse($at(0), 'The heartbeat runs at :00 / :30 anyway.');
+        $this->assertFalse($at(30));
+
+        $this->fakeServer(['command_check_minutes' => 1]);
+        $this->license()->sendHeartbeat();
+        $this->assertTrue($at(7));
+
+        // 30 = only with the heartbeat; values that are not allowed are ignored.
+        $this->fakeServer(['command_check_minutes' => 30]);
+        $this->license()->sendHeartbeat();
+        $this->assertFalse($at(5));
+        $this->fakeServer(['command_check_minutes' => 7]);
+        $this->license()->sendHeartbeat();
+        $this->assertFalse($at(7));
+    }
+
+    #[Test]
+    public function the_command_check_sends_a_heartbeat_only_when_something_is_waiting(): void
+    {
+        $this->activate();
+
+        $this->sent = [];
+        $this->pollReply = ['heartbeat' => false, 'pending_commands' => 0];
+        $result = $this->license()->checkForCommands();
+        $this->assertFalse($result['heartbeat']);
+        $this->assertCount(1, $this->sent, 'Only the small check, no heartbeat.');
+        $this->assertStringEndsWith('/api/license/poll', $this->sent[0]->url());
+        $this->assertSame('clinic-1', $this->sent[0]['clinic_id']);
+        $this->assertArrayHasKey('hardware_fingerprint', $this->sent[0]->data());
+
+        $this->sent = [];
+        $this->pollReply = ['heartbeat' => true, 'pending_commands' => 1];
+        $this->fakeServer(['commands' => [['id' => 'cmd-9', 'type' => 'sync']]]);
+        $result = $this->license()->checkForCommands();
+        $this->assertTrue($result['heartbeat']);
+        $this->assertStringEndsWith('/api/license/heartbeat', $this->sent[1]->url());
+        // ...which ran the command and reported it straight away.
+        $this->assertSame('cmd-9', $this->sent[2]->data()['command_results'][0]['id']);
+    }
+
+    #[Test]
     public function remote_commands_run_once_and_report_back(): void
     {
         $this->activate();
@@ -601,15 +685,15 @@ class LicensingTest extends TestCase
             ['id' => 'cmd-1', 'type' => 'sync'],
             ['id' => 'cmd-2', 'type' => 'rm -rf /'],
         ];
-        $this->fakeServer(['commands' => $commands]);
-        $this->license()->sendHeartbeat();
-
-        // Next heartbeat carries the results; the same commands are not run again.
         $this->sent = [];
         $this->fakeServer(['commands' => $commands]);
         $this->license()->sendHeartbeat();
 
-        $results = collect($this->sent[0]->data()['command_results'])->keyBy('id');
+        // The results go back straight away in one follow-up heartbeat (not 30
+        // minutes later); Central still lists the commands until it gets them,
+        // and they are not run again.
+        $this->assertCount(2, $this->sent, 'One follow-up heartbeat, no loop.');
+        $results = collect($this->sent[1]->data()['command_results'])->keyBy('id');
         $this->assertTrue($results['cmd-1']['ok']);
         $this->assertFalse($results['cmd-2']['ok']);
 

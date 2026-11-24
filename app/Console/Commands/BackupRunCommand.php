@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Services\Backup\BackupService;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
 
 class BackupRunCommand extends Command
 {
@@ -16,7 +17,8 @@ class BackupRunCommand extends Command
                             {--no-encrypt : Skip AES-256 encryption}
                             {--only-db : Backup database only}
                             {--only-files : Backup clinical and uploaded files only}
-                            {--key= : Custom encryption key}';
+                            {--key= : Custom encryption key}
+                            {--scheduled : The nightly backup (records it, so a missed night is caught up)}';
 
     /**
      * The console command description.
@@ -51,6 +53,10 @@ class BackupRunCommand extends Command
         try {
             $result = $backupService->createBackup($options);
 
+            if ($this->option('scheduled')) {
+                $backupService->markScheduledBackup();
+            }
+
             $this->newLine();
             $this->info('====================================================');
             $this->info('  DENTALCARE BACKUP COMPLETED SUCCESSFULLY');
@@ -68,6 +74,8 @@ class BackupRunCommand extends Command
 
             return Command::SUCCESS;
         } catch (\Throwable $e) {
+            // Scheduled runs send their output to /dev/null: the log is the only trace.
+            Log::error('Backup failed.', ['error' => $e->getMessage(), 'scheduled' => (bool) $this->option('scheduled')]);
             $this->error('Backup failed: ' . $e->getMessage());
             return Command::FAILURE;
         }

@@ -87,6 +87,14 @@ class Practice extends Model
             return false;
         }
 
+        // System-only features (3D, WhatsApp, AI) can only be switched by a super
+        // admin, and a clinic install has none: with a central license they
+        // follow the license alone, so turning one on in Central is enough.
+        // The 3D odontogram is for dental clinics only.
+        if (FeatureManager::isSystemOnly($feature) && $license->isEnforced()) {
+            return $feature !== '3d_model' || ($this->type ?? 'dental') === 'dental';
+        }
+
         $features = $this->features;
 
         if (is_null($features)) {

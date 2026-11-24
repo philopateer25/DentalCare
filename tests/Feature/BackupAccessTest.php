@@ -5,7 +5,10 @@ namespace Tests\Feature;
 use App\Filament\Pages\BackupManager;
 use App\Models\Practice;
 use App\Models\User;
+use App\Services\Backup\BackupService;
+use Carbon\Carbon;
 use Filament\Facades\Filament;
+use Illuminate\Support\Facades\File;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schedule;
 use PHPUnit\Framework\Attributes\Test;
@@ -81,11 +84,62 @@ class BackupAccessTest extends TestCase
     }
 
     #[Test]
-    public function the_daily_backup_is_scheduled_at_two_and_pruning_at_three(): void
+    public function the_nightly_backup_is_checked_every_fifteen_minutes_and_pruning_runs_at_three(): void
     {
-        $events = collect(Schedule::events())->mapWithKeys(fn ($e) => [trim(preg_replace('/^.*artisan[\'"]?\s+/', '', $e->command)) => $e->expression]);
+        $events = collect(Schedule::events())->mapWithKeys(fn ($e) => [trim(preg_replace('/^.*artisan[\'"]?\s+/', '', $e->command)) => $e]);
 
-        $this->assertSame('0 2 * * *', $events['backup:run'] ?? null);
-        $this->assertSame('0 3 * * *', $events['backup:clean'] ?? null);
+        $this->assertSame('*/15 * * * *', $events['backup:run --scheduled']?->expression);
+        $this->assertSame('0 3 * * *', $events['backup:clean']?->expression);
+        $this->assertSame(10, $events['license:heartbeat']?->expiresAt, 'A stale heartbeat lock must not block heartbeats for a day.');
+    }
+
+    #[Test]
+    public function a_nightly_backup_missed_while_the_pc_was_off_runs_when_it_is_back_on(): void
+    {
+        $dir = storage_path('framework/testing/backups-'.uniqid());
+        config(['backup.directory' => '../framework/testing/'.basename($dir), 'backup.daily_at' => '02:00']);
+        $service = app(BackupService::class);
+
+        try {
+            // Never backed up yet: due right away.
+            $this->assertTrue($service->scheduledBackupDue(Carbon::parse('2026-11-24 09:00')));
+
+            // Backed up at 02:05 → not due again the same day, before or after midnight-to-2 window.
+            $service->markScheduledBackup(Carbon::parse('2026-11-24 02:05'));
+            $this->assertFalse($service->scheduledBackupDue(Carbon::parse('2026-11-24 23:59')));
+            $this->assertFalse($service->scheduledBackupDue(Carbon::parse('2026-11-25 01:59')));
+            $this->assertTrue($service->scheduledBackupDue(Carbon::parse('2026-11-25 02:00')));
+
+            // PC was off from evening until 09:00 next day: due at 09:00, then done.
+            $this->assertTrue($service->scheduledBackupDue(Carbon::parse('2026-11-25 09:00')));
+            $service->markScheduledBackup(Carbon::parse('2026-11-25 09:00'));
+            $this->assertFalse($service->scheduledBackupDue(Carbon::parse('2026-11-25 18:00')));
+
+            // The marker is hidden from the backup list.
+            $this->assertCount(0, $service->listBackups());
+        } finally {
+            File::deleteDirectory($dir);
+        }
+    }
+
+    #[Test]
+    public function a_scheduled_backup_run_records_itself(): void
+    {
+        $dir = storage_path('framework/testing/backups-'.uniqid());
+        config(['backup.directory' => '../framework/testing/'.basename($dir)]);
+        $service = app(BackupService::class);
+
+        try {
+            $this->assertNull($service->lastScheduledBackupAt());
+
+            $this->artisan('backup:run', ['--only-files' => true])->assertSuccessful();
+            $this->assertNull($service->lastScheduledBackupAt(), 'A manual backup is not the nightly one.');
+
+            $this->artisan('backup:run', ['--only-files' => true, '--scheduled' => true])->assertSuccessful();
+            $this->assertNotNull($service->lastScheduledBackupAt());
+            $this->assertFalse($service->scheduledBackupDue());
+        } finally {
+            File::deleteDirectory($dir);
+        }
     }
 }

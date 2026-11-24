@@ -83,6 +83,10 @@ return [
     | Cleaned up immediately upon completion.
     |
     */
+    // Time of the nightly backup (clinic time). If the PC is off or asleep then,
+    // the backup runs as soon as the PC is back on (see routes/console.php).
+    'daily_at' => env('BACKUP_DAILY_AT', '02:00'),
+
     'temp_directory' => storage_path('app/backup-temp'),
 
     /*

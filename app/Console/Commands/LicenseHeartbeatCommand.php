@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Services\LicenseManager;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Sends a heartbeat to the Central license server every 30 minutes.
@@ -29,6 +30,8 @@ class LicenseHeartbeatCommand extends Command
             return Command::SUCCESS;
         }
 
+        // Scheduled runs send their output to /dev/null: the log is the only trace.
+        Log::warning('License heartbeat failed.', ['message' => $result['message'], 'status' => $result['status'] ?? null]);
         $this->warn('⚠️ ' . $result['message']);
 
         // If the license was revoked or suspended, this is a "handled" failure.

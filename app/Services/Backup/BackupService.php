@@ -3,6 +3,7 @@
 namespace App\Services\Backup;
 
 use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
@@ -191,6 +192,55 @@ class BackupService
             // Always clean up the temporary workspace
             File::deleteDirectory($tempDir);
         }
+    }
+
+    /**
+     * Whether today's nightly backup still has to be made. The nightly slot is
+     * config('backup.daily_at') (02:00): it is due once the latest slot has
+     * passed and no scheduled backup was made since. A clinic PC that was off
+     * or asleep at 02:00 therefore backs up as soon as it is running again,
+     * instead of skipping the day.
+     */
+    public function scheduledBackupDue(?CarbonInterface $now = null): bool
+    {
+        $now = $now ? Carbon::instance($now) : now();
+        [$hour, $minute] = array_map('intval', explode(':', config('backup.daily_at', '02:00')) + [1 => 0]);
+
+        $slot = $now->copy()->setTime($hour, $minute);
+        if ($now->lt($slot)) {
+            $slot->subDay();
+        }
+
+        $last = $this->lastScheduledBackupAt();
+
+        return $last === null || $last->lt($slot);
+    }
+
+    /** Records that the nightly backup was made (read by scheduledBackupDue()). */
+    public function markScheduledBackup(?CarbonInterface $at = null): void
+    {
+        File::put($this->scheduledMarkerPath(), ($at ? Carbon::instance($at) : now())->toIso8601String());
+    }
+
+    public function lastScheduledBackupAt(): ?Carbon
+    {
+        $path = $this->scheduledMarkerPath();
+
+        if (! File::exists($path)) {
+            return null;
+        }
+
+        try {
+            return Carbon::parse(trim(File::get($path)));
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    /** Hidden file, so listBackups() skips it; lives with the backups (survives updates). */
+    protected function scheduledMarkerPath(): string
+    {
+        return $this->getBackupDirectory().'/.last-scheduled-backup';
     }
 
     /**

@@ -76,7 +76,7 @@ class PatientTable
                 ->label('Balance due')
                 ->alignEnd()
                 ->formatStateUsing(fn ($state): string => self::money((float) $state))
-                ->description(fn (Patient $record): string => (float) $record->balance_total > 0 ? 'Outstanding' : 'Settled')
+                ->description(fn (Patient $record): string => (float) $record->balance_total > 0 ? __('Outstanding') : __('Settled'))
                 ->color(fn ($state): string => (float) $state > 0 ? 'danger' : 'gray')
                 ->weight(fn ($state): string => (float) $state > 0 ? 'bold' : 'medium')
                 ->default(0)

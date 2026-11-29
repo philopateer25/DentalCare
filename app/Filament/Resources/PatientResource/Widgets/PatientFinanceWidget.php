@@ -215,10 +215,10 @@ class PatientFinanceWidget extends BaseWidget
                                 Forms\Components\TextInput::make('description')->columnSpan(2)->label('Item Name / Description'),
                                 Forms\Components\TextInput::make('invoiceable_type')->label('Source Type')
                                     ->formatStateUsing(fn ($state) => match($state) {
-                                        \App\Models\TreatmentProcedure::class => 'Treatment Procedure',
-                                        \App\Models\Appointment::class => 'Appointment Consultation',
-                                        \App\Models\LabOrder::class => 'Dental Lab Order',
-                                        default => 'Manual Item',
+                                        \App\Models\TreatmentProcedure::class => __('Treatment Procedure'),
+                                        \App\Models\Appointment::class => __('Appointment Consultation'),
+                                        \App\Models\LabOrder::class => __('Dental Lab Order'),
+                                        default => __('Manual Item'),
                                     }),
                                 Forms\Components\TextInput::make('quantity')->numeric(),
                                 Forms\Components\TextInput::make('unit_price')->numeric()->prefix(fn () => CurrencyHelper::symbol()),

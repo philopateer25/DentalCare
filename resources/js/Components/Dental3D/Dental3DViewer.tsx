@@ -866,7 +866,7 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
       </Canvas>
 
       {/* Primary Clinical Control Toolbar (Top Left) */}
-      <div className="absolute top-3 left-3 z-20 flex flex-wrap items-center gap-2 max-w-[calc(100%-24px)]">
+      <div className="absolute top-3 start-3 z-20 flex flex-wrap items-center gap-2 max-w-[calc(100%-24px)]">
         {/* X-Ray / Endodontic Mode Button */}
         <button
           type="button"
@@ -895,7 +895,7 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
           </button>
 
           {showLayerMenu && (
-            <div className="absolute top-full left-0 mt-2 w-48 p-2 rounded-xl bg-slate-900/95 border border-slate-700/90 shadow-2xl backdrop-blur-md flex flex-col gap-1 z-30">
+            <div className="absolute top-full start-0 mt-2 w-48 p-2 rounded-xl bg-slate-900/95 border border-slate-700/90 shadow-2xl backdrop-blur-md flex flex-col gap-1 z-30">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1">
                 {__("Anatomy Visibility:")}
               </span>
@@ -991,7 +991,7 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
       </div>
 
       {/* Camera Presets Toolbar (Bottom Left) */}
-      <div className="absolute bottom-3 left-3 z-20 flex flex-wrap items-center gap-1.5 bg-slate-900/85 border border-slate-700/80 p-1.5 rounded-xl backdrop-blur-md shadow-xl text-[11px]">
+      <div className="absolute bottom-3 start-3 z-20 flex flex-wrap items-center gap-1.5 bg-slate-900/85 border border-slate-700/80 p-1.5 rounded-xl backdrop-blur-md shadow-xl text-[11px]">
         <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 flex items-center gap-1">
           <Camera className="w-3 h-3 text-emerald-400" />
           {__("Views:")}

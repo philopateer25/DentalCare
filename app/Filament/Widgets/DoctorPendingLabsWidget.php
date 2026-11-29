@@ -64,4 +64,9 @@ class DoctorPendingLabsWidget extends BaseWidget
             ])
             ->paginated(false);
     }
+
+    protected function getTableHeading(): string
+    {
+        return __(static::$heading);
+    }
 }

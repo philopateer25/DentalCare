@@ -211,7 +211,7 @@ export default function PerioChart({ patientId, records }: { patientId: number; 
       </>
     );
     return (
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" dir="ltr">
         <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">{label}</p>
         <table className="border-separate border-spacing-y-0.5">
           <tbody>
@@ -334,7 +334,7 @@ export default function PerioChart({ patientId, records }: { patientId: number; 
                 {([['bleeding', 'Bleeding', 'bg-red-600'], ['suppuration', 'Pus (SUP)', 'bg-yellow-500'], ['plaque', 'Plaque', 'bg-sky-600']] as [Flag, string, string][]).map(([f, l, on]) => (
                   <button key={f} type="button" onClick={() => toggleFlag(f)}
                     className={`min-h-[44px] flex-1 rounded-lg px-3 text-xs font-bold ${cursorFlags?.[f] ? `${on} text-white` : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>
-                    {l}{cursorFlags?.[f] ? ' ✓' : ''}
+                    {__(l)}{cursorFlags?.[f] ? ' ✓' : ''}
                   </button>
                 ))}
                 <button type="button" onClick={advance} className="min-h-[44px] rounded-lg bg-brand-deep px-4 text-xs font-bold text-white">{__("Next site →")}</button>

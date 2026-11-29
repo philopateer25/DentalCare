@@ -180,7 +180,7 @@ class InsuranceClaimResource extends Resource
                 Tables\Columns\TextColumn::make('claim_type')
                     ->badge()
                     ->color('info')
-                    ->formatStateUsing(fn ($state) => $state === 'pre_authorization' ? 'Pre-Auth' : 'Claim'),
+                    ->formatStateUsing(fn ($state) => $state === 'pre_authorization' ? __('Pre-Auth') : __('Claim')),
                 Tables\Columns\TextColumn::make('total_claimed_amount')
                     ->label('Claimed')
                     ->money(fn () => CurrencyHelper::currentCurrency())

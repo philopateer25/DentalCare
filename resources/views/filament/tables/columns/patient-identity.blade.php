@@ -6,8 +6,8 @@
     $tones = ['blue', 'teal', 'violet', 'amber'];
     $tone = $tones[$record->id % count($tones)];
     $meta = collect([
-        $record->dob ? $record->dob->age.'y' : null,
-        $record->gender ? ucfirst($record->gender) : null,
+        $record->dob ? __(':age y', ['age' => $record->dob->age]) : null,
+        $record->gender ? __(ucfirst($record->gender)) : null,
     ])->filter()->implode(' • ');
 @endphp
 

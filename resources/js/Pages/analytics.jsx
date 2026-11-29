@@ -281,7 +281,7 @@ export default function AnalyticsDashboard({ auth }) {
                                                     </span>
                                                     <span className="text-xs font-bold text-slate-200">{doc.doctor_name}</span>
                                                 </div>
-                                                <div className="text-right">
+                                                <div className="text-end">
                                                     <div className="text-xs font-bold text-teal-400">{formatCurrency(doc.total_commission)}</div>
                                                     <div className="text-[10px] text-slate-500">{__("Gross:")} {formatCurrency(doc.total_production)}</div>
                                                 </div>

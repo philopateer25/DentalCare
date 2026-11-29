@@ -213,7 +213,7 @@ export default function ClinicSupport({ auth }) {
                                         <p className="text-xs text-slate-400 line-clamp-1">{t.message}</p>
                                     </div>
 
-                                    <div className="text-right text-xs text-slate-500">
+                                    <div className="text-end text-xs text-slate-500">
                                         <span>{new Date(t.created_at).toLocaleDateString()}</span>
                                     </div>
                                 </div>
@@ -302,7 +302,7 @@ export default function ClinicSupport({ auth }) {
                         </div>
 
                         {/* Messages Thread */}
-                        <div className="flex-1 overflow-y-auto space-y-3 pr-2">
+                        <div className="flex-1 overflow-y-auto space-y-3 pe-2">
                             {/* Original Ticket Message */}
                             <div className="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
                                 <div className="flex justify-between text-xs text-slate-400">
@@ -317,7 +317,7 @@ export default function ClinicSupport({ auth }) {
                                 <div
                                     key={r.id}
                                     className={`p-4 rounded-xl border space-y-2 ${
-                                        r.is_staff_reply ? 'bg-teal-500/10 border-teal-500/30 ml-4' : 'bg-slate-800/80 border-slate-700'
+                                        r.is_staff_reply ? 'bg-teal-500/10 border-teal-500/30 ms-4' : 'bg-slate-800/80 border-slate-700'
                                     }`}
                                 >
                                     <div className="flex justify-between text-xs text-slate-400">

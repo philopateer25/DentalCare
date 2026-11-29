@@ -62,4 +62,9 @@ class AdminLabDebtsWidget extends BaseWidget
                     ->url(LabOrderResource::getUrl('index')),
             ]);
     }
+
+    protected function getTableHeading(): string
+    {
+        return __(static::$heading);
+    }
 }

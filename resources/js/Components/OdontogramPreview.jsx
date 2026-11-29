@@ -43,7 +43,7 @@ export default function OdontogramPreview() {
                     <span>{__("Upper Maxillary Arch (FDI 11 - 28)")}</span>
                     <span className="text-teal-400 font-mono">{__("Selected: Tooth #")}{selectedTooth}</span>
                 </div>
-                <div className="grid grid-cols-8 sm:grid-cols-16 gap-1.5 p-3 bg-slate-950/80 rounded-2xl border border-slate-800/80">
+                <div dir="ltr" className="grid grid-cols-8 sm:grid-cols-16 gap-1.5 p-3 bg-slate-950/80 rounded-2xl border border-slate-800/80">
                     {teethUpper.map((num) => {
                         const isSelected = selectedTooth === num;
                         const hasRecord = !!toothDetails[num];

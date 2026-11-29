@@ -93,7 +93,7 @@ export default function ChartOverlay(props: Props) {
   return (
     <>
       {/* Summary chips + legend */}
-      <div className="pointer-events-none absolute right-3 top-3 z-10 flex max-w-[60%] flex-wrap justify-end gap-1.5 max-sm:left-2 max-sm:right-2 max-sm:top-[8rem] max-sm:max-w-none max-sm:justify-start">
+      <div className="pointer-events-none absolute end-3 top-3 z-10 flex max-w-[60%] flex-wrap justify-end gap-1.5 max-sm:start-2 max-sm:end-2 max-sm:top-[8rem] max-sm:max-w-none max-sm:justify-start">
         {needsCare > 0 && <span className="rounded-full bg-rose-600/90 px-2.5 py-1 text-[11px] font-bold text-white shadow">{needsCare} {__("need treatment")}</span>}
         {watch > 0 && <span className="rounded-full bg-amber-600/90 px-2.5 py-1 text-[11px] font-bold text-white shadow">{watch} {__("watch")}</span>}
         {openCount > 0 && <span className="rounded-full bg-sky-700/90 px-2.5 py-1 text-[11px] font-bold text-white shadow">{openCount} {__("planned")}</span>}
@@ -111,7 +111,7 @@ export default function ChartOverlay(props: Props) {
       </div>
 
       {/* Panel switcher */}
-      <div className="absolute left-3 top-[5.5rem] z-20 flex gap-1 rounded-lg bg-slate-900/90 p-1 shadow-xl backdrop-blur max-sm:top-auto max-sm:bottom-[9rem] max-sm:left-2">
+      <div className="absolute start-3 top-[5.5rem] z-20 flex gap-1 rounded-lg bg-slate-900/90 p-1 shadow-xl backdrop-blur max-sm:top-auto max-sm:bottom-[9rem] max-sm:start-2">
         {(['tooth', 'plan'] as const).map((p) => (
           <button
             key={p}
@@ -129,7 +129,7 @@ export default function ChartOverlay(props: Props) {
 
       {/* Tooth panel with quick actions */}
       {panel === 'tooth' && selectedTooth && (
-        <div className="absolute left-3 top-[8.25rem] z-20 max-h-[calc(100%-13rem)] w-72 overflow-y-auto rounded-xl border border-slate-700/70 bg-slate-900/95 p-3 text-slate-100 shadow-2xl backdrop-blur max-sm:inset-x-2 max-sm:bottom-[12rem] max-sm:top-auto max-sm:max-h-[45%] max-sm:w-auto">
+        <div className="absolute start-3 top-[8.25rem] z-20 max-h-[calc(100%-13rem)] w-72 overflow-y-auto rounded-xl border border-slate-700/70 bg-slate-900/95 p-3 text-slate-100 shadow-2xl backdrop-blur max-sm:inset-x-2 max-sm:bottom-[12rem] max-sm:top-auto max-sm:max-h-[45%] max-sm:w-auto">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="h-3 w-3 rounded-full" style={{ backgroundColor: CONDITION_COLORS[cond] }} />
@@ -225,7 +225,7 @@ export default function ChartOverlay(props: Props) {
                       <button
                         type="button"
                         onClick={() => { props.onAddProcedure(m.code, selectedTooth); setProcQuery(''); }}
-                        className="flex min-h-[40px] w-full items-center justify-between gap-2 px-2.5 text-left text-[11px] hover:bg-slate-800"
+                        className="flex min-h-[40px] w-full items-center justify-between gap-2 px-2.5 text-start text-[11px] hover:bg-slate-800"
                       >
                         <span className="min-w-0 truncate"><b>{m.code}</b> {m.title}</span>
                         <span className="shrink-0 text-slate-400">{money(m.standard_fee)}</span>
@@ -250,7 +250,7 @@ export default function ChartOverlay(props: Props) {
 
       {/* Treatment plan panel */}
       {panel === 'plan' && (
-        <div className="absolute left-3 top-[8.25rem] z-20 max-h-[calc(100%-13rem)] w-80 overflow-y-auto rounded-xl border border-slate-700/70 bg-slate-900/95 p-3 text-slate-100 shadow-2xl backdrop-blur max-sm:inset-x-2 max-sm:bottom-[12rem] max-sm:top-auto max-sm:max-h-[45%] max-sm:w-auto">
+        <div className="absolute start-3 top-[8.25rem] z-20 max-h-[calc(100%-13rem)] w-80 overflow-y-auto rounded-xl border border-slate-700/70 bg-slate-900/95 p-3 text-slate-100 shadow-2xl backdrop-blur max-sm:inset-x-2 max-sm:bottom-[12rem] max-sm:top-auto max-sm:max-h-[45%] max-sm:w-auto">
           {!activePlan ? (
             <p className="text-xs text-slate-400">{__("No treatment plan yet. Add a procedure to a tooth to start one.")}</p>
           ) : (
@@ -297,7 +297,7 @@ export default function ChartOverlay(props: Props) {
 
       {/* Exam timeline */}
       {timeline.length > 0 && (
-        <div className="absolute bottom-[4.25rem] left-1/2 z-10 flex max-w-[92%] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-xl bg-slate-900/90 p-1 shadow-xl backdrop-blur max-sm:bottom-[5.5rem] max-sm:left-2 max-sm:right-2 max-sm:max-w-none max-sm:translate-x-0">
+        <div className="absolute bottom-[4.25rem] left-1/2 z-10 flex max-w-[92%] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-xl bg-slate-900/90 p-1 shadow-xl backdrop-blur max-sm:bottom-[5.5rem] max-sm:start-2 max-sm:end-2 max-sm:max-w-none max-sm:translate-x-0">
           <span className="px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">{__("Exams")}</span>
           {timeline.map((e) => (
             <button

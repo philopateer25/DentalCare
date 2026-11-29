@@ -186,8 +186,8 @@ class AppointmentsRelationManager extends RelationManager
                         default => 'gray',
                     })
                     ->formatStateUsing(fn (string $state): string => match ($state) {
-                        'new_visit' => 'New',
-                        'follow_up' => 'Follow Up',
+                        'new_visit' => __('New'),
+                        'follow_up' => __('Follow Up'),
                         default => $state,
                     }),
                 Tables\Columns\TextColumn::make('chief_complaint')

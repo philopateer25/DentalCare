@@ -42,13 +42,13 @@ class PatientFilesWidget extends BaseWidget
                         Tables\Columns\TextColumn::make('type')
                             ->badge()
                             ->formatStateUsing(fn (string $state): string => match ($state) {
-                                'xray_panoramic' => 'Panoramic X-Ray',
-                                'xray_periapical' => 'Periapical X-Ray',
-                                'cbct' => 'CBCT Scan',
-                                'intraoral_photo' => 'Intraoral Photo',
-                                'consent_form' => 'Consent Form',
-                                'other' => 'Other',
-                                default => 'Unknown',
+                                'xray_panoramic' => __('Panoramic X-Ray'),
+                                'xray_periapical' => __('Periapical X-Ray'),
+                                'cbct' => __('CBCT Scan'),
+                                'intraoral_photo' => __('Intraoral Photo'),
+                                'consent_form' => __('Consent Form'),
+                                'other' => __('Other'),
+                                default => __('Unknown'),
                             })
                             ->color(fn (string $state): string => match ($state) {
                                 'consent_form' => 'warning',

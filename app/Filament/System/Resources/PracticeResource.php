@@ -134,10 +134,10 @@ class PracticeResource extends Resource
                     ->label('Tier')
                     ->badge()
                     ->formatStateUsing(fn ($state) => match ($state) {
-                        'amigo' => 'Amigo',
-                        'amigo_pro' => 'Amigo Pro',
-                        'amigo_ultra' => 'Amigo Ultra',
-                        default => 'Custom',
+                        'amigo' => __('Amigo'),
+                        'amigo_pro' => __('Amigo Pro'),
+                        'amigo_ultra' => __('Amigo Ultra'),
+                        default => __('Custom'),
                     })
                     ->color(fn ($state) => match ($state) {
                         'amigo_ultra' => 'success',

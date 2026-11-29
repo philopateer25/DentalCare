@@ -143,8 +143,8 @@ class MaintenanceResource extends Resource
 
                     Forms\Components\CheckboxList::make('operatories')
                         ->label(fn (Forms\Get $get) => $get('impact') === MaintenanceRecord::IMPACT_CLOSES_ROOMS
-                            ? 'Rooms to close'
-                            : 'Affected rooms (leave empty = all rooms in branch)')
+                            ? __('Rooms to close')
+                            : __('Affected rooms (leave empty = all rooms in branch)'))
                         ->relationship('operatories', 'name', fn ($query, Forms\Get $get) => $query
                             ->where('branch_id', $get('branch_id'))
                             ->whereHas('branch', fn ($bq) => $bq->where('practice_id', Filament::getTenant()?->id)))

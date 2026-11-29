@@ -296,7 +296,7 @@ export default function ChartWorkspace({ config }: { config: any }) {
             <h1 className="mt-0.5 text-[22px] font-bold leading-tight tracking-tight">{__("Dental chart ·")} {p.name}</h1>
             <p className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-slate-500 dark:text-slate-400">
               {p.file_number && <span>#{p.file_number}</span>}
-              {(p.gender || p.age) && <span>{[p.gender && p.gender[0].toUpperCase() + p.gender.slice(1), p.age && `${p.age} yrs`].filter(Boolean).join(', ')}</span>}
+              {(p.gender || p.age) && <span>{[p.gender && __(p.gender[0].toUpperCase() + p.gender.slice(1)), p.age && __(':age yrs', { age: p.age })].filter(Boolean).join(', ')}</span>}
               {p.blood_type && <span>{__("Blood")} {p.blood_type}</span>}
             </p>
             {data.alerts.length > 0 && (
@@ -314,7 +314,7 @@ export default function ChartWorkspace({ config }: { config: any }) {
               {([['teeth', 'Teeth'], ['perio', 'Gum chart']] as const).map(([v, l]) => (
                 <button key={v} type="button" onClick={() => setView(v)}
                   className={`min-h-[34px] rounded-md px-3 text-xs font-bold ${view === v ? 'bg-white text-brand-deep shadow dark:bg-slate-950 dark:text-indigo-200' : 'text-slate-600 dark:text-slate-300'}`}>
-                  {l}
+                  {__(l)}
                 </button>
               ))}
             </div>
@@ -433,7 +433,7 @@ export default function ChartWorkspace({ config }: { config: any }) {
                 onClick={() => setTab(t)}
                 className={`min-h-[40px] rounded-lg text-xs font-bold capitalize ${tab === t ? 'bg-brand text-white' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}`}
               >
-                {t}{t === 'treatment' && toothProcs.some((x) => x.status !== 'completed') ? ' •' : ''}
+                {__(t.charAt(0).toUpperCase() + t.slice(1))}{t === 'treatment' && toothProcs.some((x) => x.status !== 'completed') ? ' •' : ''}
               </button>
             ))}
           </div>
@@ -571,7 +571,7 @@ export default function ChartWorkspace({ config }: { config: any }) {
                     <ul className="absolute inset-x-0 top-full z-20 mt-1 max-h-60 overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900">
                       {matches.map((m) => (
                         <li key={m.id}>
-                          <button type="button" onClick={() => addProcedure(m.code)} className="flex min-h-[44px] w-full items-center justify-between gap-2 px-3 text-left text-xs hover:bg-slate-50 dark:hover:bg-slate-800">
+                          <button type="button" onClick={() => addProcedure(m.code)} className="flex min-h-[44px] w-full items-center justify-between gap-2 px-3 text-start text-xs hover:bg-slate-50 dark:hover:bg-slate-800">
                             <span className="min-w-0 truncate"><b>{m.code}</b> {m.title}</span>
                             <span className="shrink-0 text-slate-500">{money(m.standard_fee)}</span>
                           </button>

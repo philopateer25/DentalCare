@@ -362,7 +362,7 @@ export default function Onboarding({
                                 onClick={() => setActiveStep(activeStep - 1)}
                                 className="bg-slate-700 hover:bg-slate-600 text-slate-200"
                             >
-                                <ChevronLeft className="w-4 h-4 mr-1 inline" /> {__("Back")}
+                                <ChevronLeft className="w-4 h-4 me-1 inline" /> {__("Back")}
                             </Button>
                         )}
                         {activeStep < 6 ? (
@@ -370,9 +370,9 @@ export default function Onboarding({
                                 type="button"
                                 disabled={loading}
                                 onClick={handleNext}
-                                className="ml-auto bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold"
+                                className="ms-auto bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold"
                             >
-                                {loading ? __("Saving...") : __("Next Step")} <ChevronRight className="w-4 h-4 ml-1 inline" />
+                                {loading ? __("Saving...") : __("Next Step")} <ChevronRight className="w-4 h-4 ms-1 inline" />
                             </Button>
                         ) : (
                             <Button

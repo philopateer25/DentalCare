@@ -107,7 +107,7 @@ export default function NotificationCenter() {
             >
                 <Bell className="w-5 h-5" />
                 {unreadCount > 0 && (
-                    <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[10px] font-bold text-white shadow-sm">
+                    <span className="absolute top-1 end-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[10px] font-bold text-white shadow-sm">
                         {unreadCount > 9 ? '9+' : unreadCount}
                     </span>
                 )}
@@ -115,7 +115,7 @@ export default function NotificationCenter() {
 
             {/* Notification Popover Dropdown */}
             {isOpen && (
-                <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-neutral-200 dark:border-slate-800 shadow-2xl z-50 overflow-hidden">
+                <div className="absolute end-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-neutral-200 dark:border-slate-800 shadow-2xl z-50 overflow-hidden">
                     <div className="p-4 border-b border-neutral-100 dark:border-slate-800 flex items-center justify-between">
                         <div className="flex items-center space-x-2">
                             <h3 className="font-bold text-neutral-900 dark:text-slate-100">{__("Notifications")}</h3>

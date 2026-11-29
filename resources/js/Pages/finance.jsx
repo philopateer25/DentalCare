@@ -155,7 +155,7 @@ export default function Finance({
                             <select
                                 value={selectedCurrency}
                                 onChange={(e) => setSelectedCurrency(e.target.value)}
-                                className="bg-transparent text-xs font-bold text-teal-300 focus:outline-none cursor-pointer border-none py-1 pr-6 pl-1"
+                                className="bg-transparent text-xs font-bold text-teal-300 focus:outline-none cursor-pointer border-none py-1 pe-6 ps-1"
                             >
                                 {Object.entries(availableCurrencies).map(([code, info]) => (
                                     <option key={code} value={code} className="bg-slate-900 text-white">
@@ -328,13 +328,13 @@ export default function Finance({
                         <div className="mt-6 space-y-4">
                             <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
                                 <div className="relative w-full sm:w-80">
-                                    <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                                    <Search className="w-4 h-4 absolute start-3 top-1/2 -translate-y-1/2 text-slate-400" />
                                     <input
                                         type="text"
                                         placeholder={__("Search by invoice # or patient...")}
                                         value={searchQuery}
                                         onChange={(e) => setSearchQuery(e.target.value)}
-                                        className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-500"
+                                        className="w-full ps-9 pe-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-500"
                                     />
                                 </div>
 
@@ -362,7 +362,7 @@ export default function Finance({
                             </div>
 
                             <div className="overflow-x-auto rounded-2xl border border-slate-800">
-                                <table className="w-full text-left text-sm text-slate-300">
+                                <table className="w-full text-start text-sm text-slate-300">
                                     <thead className="bg-slate-950/80 text-xs uppercase tracking-wider text-slate-400 border-b border-slate-800">
                                         <tr>
                                             <th className="px-4 py-3">{__("Invoice #")}</th>
@@ -372,7 +372,7 @@ export default function Finance({
                                             <th className="px-4 py-3">{__("Paid")}</th>
                                             <th className="px-4 py-3">{__("Balance Due")}</th>
                                             <th className="px-4 py-3">{__("Status")}</th>
-                                            <th className="px-4 py-3 text-right">{__("Actions")}</th>
+                                            <th className="px-4 py-3 text-end">{__("Actions")}</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-slate-800/60 bg-slate-900/30">
@@ -426,7 +426,7 @@ export default function Finance({
                                                             {inv.status?.replace('_', ' ')}
                                                         </Badge>
                                                     </td>
-                                                    <td className="px-4 py-3 text-right">
+                                                    <td className="px-4 py-3 text-end">
                                                         <a
                                                             href={`/admin/${tenantId}/invoices/${inv.id}/edit`}
                                                             className="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors inline-block"
@@ -463,7 +463,7 @@ export default function Finance({
                             </div>
 
                             <div className="overflow-x-auto rounded-2xl border border-slate-800">
-                                <table className="w-full text-left text-sm text-slate-300">
+                                <table className="w-full text-start text-sm text-slate-300">
                                     <thead className="bg-slate-950/80 text-xs uppercase tracking-wider text-slate-400 border-b border-slate-800">
                                         <tr>
                                             <th className="px-4 py-3">{__("Receipt / Ref")}</th>
@@ -472,7 +472,7 @@ export default function Finance({
                                             <th className="px-4 py-3">{__("Method")}</th>
                                             <th className="px-4 py-3">{__("Amount")}</th>
                                             <th className="px-4 py-3">{__("Date")}</th>
-                                            <th className="px-4 py-3 text-right">{__("Admin")}</th>
+                                            <th className="px-4 py-3 text-end">{__("Admin")}</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-slate-800/60 bg-slate-900/30">
@@ -509,7 +509,7 @@ export default function Finance({
                                                     <td className="px-4 py-3 text-xs text-slate-400">
                                                         {p.paid_at ? new Date(p.paid_at).toLocaleDateString() : 'N/A'}
                                                     </td>
-                                                    <td className="px-4 py-3 text-right">
+                                                    <td className="px-4 py-3 text-end">
                                                         <a
                                                             href={`/admin/${tenantId}/payments/${p.id}/edit`}
                                                             className="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"
@@ -546,7 +546,7 @@ export default function Finance({
                             </div>
 
                             <div className="overflow-x-auto rounded-2xl border border-slate-800">
-                                <table className="w-full text-left text-sm text-slate-300">
+                                <table className="w-full text-start text-sm text-slate-300">
                                     <thead className="bg-slate-950/80 text-xs uppercase tracking-wider text-slate-400 border-b border-slate-800">
                                         <tr>
                                             <th className="px-4 py-3">{__("Contract #")}</th>
@@ -555,7 +555,7 @@ export default function Finance({
                                             <th className="px-4 py-3">{__("Down Payment")}</th>
                                             <th className="px-4 py-3">{__("Installments")}</th>
                                             <th className="px-4 py-3">{__("Status")}</th>
-                                            <th className="px-4 py-3 text-right">{__("Actions")}</th>
+                                            <th className="px-4 py-3 text-end">{__("Actions")}</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-slate-800/60 bg-slate-900/30">
@@ -584,7 +584,7 @@ export default function Finance({
                                                             {plan.status}
                                                         </Badge>
                                                     </td>
-                                                    <td className="px-4 py-3 text-right">
+                                                    <td className="px-4 py-3 text-end">
                                                         <a
                                                             href={`/admin/${tenantId}/installment-plans/${plan.id}/edit`}
                                                             className="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"
@@ -621,7 +621,7 @@ export default function Finance({
                             </div>
 
                             <div className="overflow-x-auto rounded-2xl border border-slate-800">
-                                <table className="w-full text-left text-sm text-slate-300">
+                                <table className="w-full text-start text-sm text-slate-300">
                                     <thead className="bg-slate-950/80 text-xs uppercase tracking-wider text-slate-400 border-b border-slate-800">
                                         <tr>
                                             <th className="px-4 py-3">{__("Doctor")}</th>
@@ -630,7 +630,7 @@ export default function Finance({
                                             <th className="px-4 py-3">{__("Split %")}</th>
                                             <th className="px-4 py-3">{__("Net Commission")}</th>
                                             <th className="px-4 py-3">{__("Status")}</th>
-                                            <th className="px-4 py-3 text-right">{__("Actions")}</th>
+                                            <th className="px-4 py-3 text-end">{__("Actions")}</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-slate-800/60 bg-slate-900/30">
@@ -657,7 +657,7 @@ export default function Finance({
                                                             {comm.status}
                                                         </Badge>
                                                     </td>
-                                                    <td className="px-4 py-3 text-right">
+                                                    <td className="px-4 py-3 text-end">
                                                         <a
                                                             href={`/admin/${tenantId}/doctor-commissions/${comm.id}/edit`}
                                                             className="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"
@@ -694,7 +694,7 @@ export default function Finance({
                             </div>
 
                             <div className="overflow-x-auto rounded-2xl border border-slate-800">
-                                <table className="w-full text-left text-sm text-slate-300">
+                                <table className="w-full text-start text-sm text-slate-300">
                                     <thead className="bg-slate-950/80 text-xs uppercase tracking-wider text-slate-400 border-b border-slate-800">
                                         <tr>
                                             <th className="px-4 py-3">{__("Expense Voucher #")}</th>
@@ -703,7 +703,7 @@ export default function Finance({
                                             <th className="px-4 py-3">{__("Amount")}</th>
                                             <th className="px-4 py-3">{__("Date")}</th>
                                             <th className="px-4 py-3">{__("Payment Method")}</th>
-                                            <th className="px-4 py-3 text-right">{__("Actions")}</th>
+                                            <th className="px-4 py-3 text-end">{__("Actions")}</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-slate-800/60 bg-slate-900/30">
@@ -730,7 +730,7 @@ export default function Finance({
                                                     <td className="px-4 py-3 text-xs text-slate-400 capitalize">
                                                         {exp.payment_method?.replace('_', ' ')}
                                                     </td>
-                                                    <td className="px-4 py-3 text-right">
+                                                    <td className="px-4 py-3 text-end">
                                                         <a
                                                             href={`/admin/${tenantId}/clinic-expenses/${exp.id}/edit`}
                                                             className="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"

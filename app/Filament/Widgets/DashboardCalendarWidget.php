@@ -36,14 +36,14 @@ class DashboardCalendarWidget extends BaseWidget
         $user = auth()->user();
 
         if ($user && $user->hasRole('doctor') && !$user->hasAnyRole(['clinic_admin', 'super_admin', 'developer', 'secretary'])) {
-            return 'My Appointments Calendar';
+            return __('My Appointments Calendar');
         }
 
         if ($user && $user->hasRole('secretary') && !$user->hasAnyRole(['clinic_admin', 'super_admin', 'developer'])) {
-            return 'Reception & Clinic Calendar';
+            return __('Reception & Clinic Calendar');
         }
 
-        return 'Clinic Appointments Calendar';
+        return __('Clinic Appointments Calendar');
     }
 
     public function table(Table $table): Table
@@ -112,12 +112,12 @@ class DashboardCalendarWidget extends BaseWidget
                         default => 'secondary',
                     })
                     ->formatStateUsing(fn (string $state): string => match ($state) {
-                        'booked' => 'Booked',
-                        'arrived' => 'Arrived (Waiting)',
-                        'in_chair' => 'In Chair (Active)',
-                        'completed' => 'Completed',
-                        'cancelled' => 'Cancelled',
-                        'no_show' => 'No Show',
+                        'booked' => __('Booked'),
+                        'arrived' => __('Arrived (Waiting)'),
+                        'in_chair' => __('In Chair (Active)'),
+                        'completed' => __('Completed'),
+                        'cancelled' => __('Cancelled'),
+                        'no_show' => __('No Show'),
                         default => ucfirst(str_replace('_', ' ', $state)),
                     }),
             ])

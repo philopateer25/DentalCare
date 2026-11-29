@@ -66,4 +66,9 @@ class AdminRevenueExpenseChartWidget extends ChartWidget
     {
         return 'line';
     }
+
+    public function getHeading(): string
+    {
+        return __(static::$heading);
+    }
 }

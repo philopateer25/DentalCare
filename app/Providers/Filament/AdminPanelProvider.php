@@ -88,7 +88,7 @@ class AdminPanelProvider extends PanelProvider
                 function (): string {
                     $vite = app(\Illuminate\Foundation\Vite::class);
 
-                    return ($vite->reactRefresh()?->toHtml() ?? '')
+                    return (string) ($vite->reactRefresh() ?? '')
                         .$vite(['resources/css/chart-workspace.css', 'resources/js/filament/chart-workspace.jsx'])->toHtml();
                 },
                 // Loaded on every page (SPA navigation): mounts only where a chart element exists.
@@ -103,7 +103,7 @@ class AdminPanelProvider extends PanelProvider
                 function (): string {
                     $vite = app(\Illuminate\Foundation\Vite::class);
 
-                    return ($vite->reactRefresh()?->toHtml() ?? '')
+                    return (string) ($vite->reactRefresh() ?? '')
                         .$vite(['resources/css/filament-calendar.css', 'resources/js/filament/appointments-calendar.jsx'])->toHtml();
                 },
                 // Loaded on every page (SPA navigation does not re-run page-scoped <head> hooks);

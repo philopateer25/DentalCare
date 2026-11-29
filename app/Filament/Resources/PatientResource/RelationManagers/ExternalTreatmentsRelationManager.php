@@ -77,7 +77,7 @@ class ExternalTreatmentsRelationManager extends RelationManager
                     ->label('Tooth')
                     ->badge()
                     ->color('info')
-                    ->formatStateUsing(fn ($state) => $state ? "Tooth #{$state}" : 'General')
+                    ->formatStateUsing(fn ($state) => $state ? "Tooth #{$state}" : __('General'))
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('performed_year')
@@ -109,5 +109,10 @@ class ExternalTreatmentsRelationManager extends RelationManager
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+
+    public static function getTitle(\Illuminate\Database\Eloquent\Model $ownerRecord, string $pageClass): string
+    {
+        return __(static::$title);
     }
 }

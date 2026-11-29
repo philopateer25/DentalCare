@@ -182,4 +182,9 @@ class WhatsAppPendingRequestsWidget extends BaseWidget
             ->emptyStateHeading(__('No pending requests'))
             ->emptyStateDescription(__('All caught up!'));
     }
+
+    protected function getTableHeading(): string
+    {
+        return __(static::$heading);
+    }
 }

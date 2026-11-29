@@ -60,4 +60,9 @@ class MovementsRelationManager extends RelationManager
             ])
             ->defaultSort('created_at', 'desc');
     }
+
+    public static function getTitle(\Illuminate\Database\Eloquent\Model $ownerRecord, string $pageClass): string
+    {
+        return __(static::$title);
+    }
 }

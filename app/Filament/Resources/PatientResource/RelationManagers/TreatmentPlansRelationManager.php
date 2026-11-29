@@ -48,7 +48,7 @@ class TreatmentPlansRelationManager extends RelationManager
                         ->label('Associated Lab Orders')
                         ->content(function ($record) {
                             if (!$record || !$record->labOrders || $record->labOrders->isEmpty()) {
-                                return 'No lab orders associated with this treatment plan.';
+                                return __('No lab orders associated with this treatment plan.');
                             }
                             
                             $html = '<ul class="list-disc pl-5">';

@@ -70,4 +70,9 @@ class ActionRequiredWidget extends BaseWidget
             ])
             ->paginated(false);
     }
+
+    protected function getTableHeading(): string
+    {
+        return __(static::$heading);
+    }
 }

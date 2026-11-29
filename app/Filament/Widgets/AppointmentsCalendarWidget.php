@@ -74,14 +74,14 @@ class AppointmentsCalendarWidget extends Widget
         $user = auth()->user();
 
         if ($this->isDoctorOnly()) {
-            return 'My Appointments Calendar';
+            return __('My Appointments Calendar');
         }
 
         if ($user && $user->hasRole('secretary') && ! $user->hasAnyRole(['clinic_admin', 'super_admin', 'developer'])) {
-            return 'Reception & Clinic Calendar';
+            return __('Reception & Clinic Calendar');
         }
 
-        return 'Clinic Appointments Calendar';
+        return __('Clinic Appointments Calendar');
     }
 
     /** Static config handed to React via a data attribute. */

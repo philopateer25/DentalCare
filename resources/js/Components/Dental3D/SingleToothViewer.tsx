@@ -170,7 +170,7 @@ export const SingleToothViewer: React.FC<SingleToothViewerProps> = (props) => {
       </Canvas>
 
       {/* Top Overlay Badges */}
-      <div className="absolute top-3 left-3 flex flex-col gap-0.5 pointer-events-none">
+      <div className="absolute top-3 start-3 flex flex-col gap-0.5 pointer-events-none">
         <div className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">
           {__("Isolated Anatomical 3D Inspector")}
         </div>
@@ -182,7 +182,7 @@ export const SingleToothViewer: React.FC<SingleToothViewerProps> = (props) => {
       </div>
 
       {/* Bottom Floating Control Buttons */}
-      <div className="absolute bottom-3 right-3 flex items-center gap-1.5 z-20">
+      <div className="absolute bottom-3 end-3 flex items-center gap-1.5 z-20">
         <button
           type="button"
           onClick={() => setXrayMode(!xrayMode)}

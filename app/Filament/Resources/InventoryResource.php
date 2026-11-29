@@ -215,7 +215,7 @@ class InventoryResource extends Resource
                     ->sortable(),
                 Tables\Columns\TextColumn::make('total_stock')
                     ->label('Available Stock')
-                    ->state(fn (InventoryItem $record): string => $record->total_stock . ' ' . $record->unit)
+                    ->state(fn (InventoryItem $record): string => $record->total_stock . ' ' . __($record->unit))
                     ->weight('bold'),
                 Tables\Columns\TextColumn::make('stock_status')
                     ->label('Stock Status')

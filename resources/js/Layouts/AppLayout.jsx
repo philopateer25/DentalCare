@@ -12,8 +12,8 @@ export default function AppLayout({ title, auth, appName = 'DentalCare', childre
             {/* Ambient Background Glows */}
             <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
                 <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-gradient-to-tr from-teal-500/20 via-cyan-500/10 to-indigo-500/20 blur-[130px] rounded-full" />
-                <div className="absolute top-1/3 -right-60 w-[600px] h-[600px] bg-teal-500/10 blur-[150px] rounded-full" />
-                <div className="absolute bottom-10 -left-40 w-[600px] h-[600px] bg-blue-600/10 blur-[150px] rounded-full" />
+                <div className="absolute top-1/3 -end-60 w-[600px] h-[600px] bg-teal-500/10 blur-[150px] rounded-full" />
+                <div className="absolute bottom-10 -start-40 w-[600px] h-[600px] bg-blue-600/10 blur-[150px] rounded-full" />
             </div>
 
             {/* Navigation Header */}

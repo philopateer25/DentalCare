@@ -130,9 +130,9 @@ export default function Sidebar({ appName = 'DentalCare', isMobileOpen = false, 
                     if (isCollapsed) setIsHovered(false);
                 }}
                 className={`
-                    fixed lg:sticky top-0 left-0 z-50 h-screen
+                    fixed lg:sticky top-0 start-0 z-50 h-screen
                     bg-white dark:bg-zinc-950
-                    border-r border-neutral-200 dark:border-zinc-800
+                    border-e border-neutral-200 dark:border-zinc-800
                     flex flex-col justify-between
                     transition-all duration-300 ease-in-out select-none
                     shadow-xl lg:shadow-none
@@ -219,7 +219,7 @@ export default function Sidebar({ appName = 'DentalCare', isMobileOpen = false, 
 
                                     {/* Tooltip for collapsed mode when not hovered/spread */}
                                     {!isExpanded && (
-                                        <span className="pointer-events-none absolute left-full ml-3 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-black shadow-lg opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-50 whitespace-nowrap hidden lg:block">
+                                        <span className="pointer-events-none absolute start-full ms-3 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-black shadow-lg opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-50 whitespace-nowrap hidden lg:block">
                                             {item.name}
                                         </span>
                                     )}
@@ -251,7 +251,7 @@ export default function Sidebar({ appName = 'DentalCare', isMobileOpen = false, 
                         </span>
 
                         {!isExpanded && (
-                            <span className="pointer-events-none absolute left-full ml-3 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-black shadow-lg opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-50 whitespace-nowrap hidden lg:block">
+                            <span className="pointer-events-none absolute start-full ms-3 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-black shadow-lg opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-50 whitespace-nowrap hidden lg:block">
                                 {__("Filament Admin")}
                             </span>
                         )}
@@ -283,7 +283,7 @@ export default function Sidebar({ appName = 'DentalCare', isMobileOpen = false, 
                         </span>
 
                         {!isExpanded && (
-                            <span className="pointer-events-none absolute left-full ml-3 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-black shadow-lg opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-50 whitespace-nowrap hidden lg:block">
+                            <span className="pointer-events-none absolute start-full ms-3 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-black shadow-lg opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-50 whitespace-nowrap hidden lg:block">
                                 {theme === 'dark' ? __("Light Mode") : __("Dark Mode")}
                             </span>
                         )}

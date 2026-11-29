@@ -316,7 +316,7 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
               </h2>
               <p className="text-xs text-slate-400">
                 {__("Patient:")} <span className="text-slate-200 font-medium">{patient.first_name} {patient.last_name}</span>
-                {patient.phone && <span className="ml-2 font-mono text-slate-400">({patient.phone})</span>}
+                {patient.phone && <span className="ms-2 font-mono text-slate-400">({patient.phone})</span>}
               </p>
             </div>
           </div>
@@ -488,13 +488,13 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
                     <div
                       key={tmpl.key}
                       onClick={() => setSelectedTemplate(tmpl.key)}
-                      className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all flex items-center justify-between ${
+                      className={`p-3.5 rounded-xl border text-start cursor-pointer transition-all flex items-center justify-between ${
                         isSelected
                           ? 'border-emerald-500/80 bg-emerald-950/20 shadow-md'
                           : 'border-slate-800 bg-slate-950/40 hover:border-slate-700'
                       }`}
                     >
-                      <div className="flex flex-col gap-1 pr-3">
+                      <div className="flex flex-col gap-1 pe-3">
                         <div className="flex items-center gap-2">
                           <span className={`w-2 h-2 rounded-full ${isSelected ? 'bg-emerald-400' : 'bg-slate-600'}`} />
                           <span className="text-xs font-bold text-slate-100">{tmpl.label}</span>
@@ -567,7 +567,7 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
                   >
                     <Send className="w-4 h-4" />
                     {__("Open WhatsApp Web Chat (1-Click Send)")}
-                    <ExternalLink className="w-3.5 h-3.5 ml-1 opacity-70" />
+                    <ExternalLink className="w-3.5 h-3.5 ms-1 opacity-70" />
                   </a>
                 ) : (
                   <div className="p-3 bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs rounded-xl">

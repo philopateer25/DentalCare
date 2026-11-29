@@ -26,6 +26,14 @@ class SystemPanelProvider extends PanelProvider
             ->id('system')
             ->path('system')
             ->login()
+            ->brandName('DOXamigo')
+            ->brandLogo(asset('images/brand/doxamigo-mark.svg'))
+            ->brandLogoHeight('2rem')
+            ->favicon(asset('favicon.svg'))
+            ->renderHook(
+                \Filament\View\PanelsRenderHook::HEAD_END,
+                fn () => view('partials.favicons')
+            )
             ->colors([
                 'primary' => Color::Amber,
             ])
@@ -44,6 +52,7 @@ class SystemPanelProvider extends PanelProvider
                 fn () => view('filament.components.language-switch')
             )
             ->middleware([
+                \App\Http\Middleware\SecurityHeaders::class,
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,

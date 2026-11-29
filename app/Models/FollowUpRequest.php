@@ -72,7 +72,7 @@ class FollowUpRequest extends Model
             return 'On '.$this->preferred_date->format('D j M');
         }
 
-        return self::TIMEFRAMES[$this->timeframe][0] ?? $this->timeframe;
+        return __(self::TIMEFRAMES[$this->timeframe][0] ?? $this->timeframe);
     }
 
     /** The date reception should aim for (a weekday), used to pre-fill the booking form. */

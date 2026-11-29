@@ -12,6 +12,8 @@ use Filament\Tables\Table;
 
 class SupportTicketResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = SupportTicket::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-lifebuoy';
@@ -23,7 +25,7 @@ class SupportTicketResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Ticket Details')
+                Forms\Components\Section::make(__('Ticket Details'))
                     ->schema([
                         Forms\Components\TextInput::make('ticket_number')
                             ->disabled(),
@@ -35,19 +37,19 @@ class SupportTicketResource extends Resource
                             ->maxLength(255),
                         Forms\Components\Select::make('status')
                             ->options([
-                                'open' => 'Open',
-                                'in_progress' => 'In Progress',
-                                'waiting' => 'Waiting on Customer',
-                                'resolved' => 'Resolved',
-                                'closed' => 'Closed',
+                                'open' => __('Open'),
+                                'in_progress' => __('In Progress'),
+                                'waiting' => __('Waiting on Customer'),
+                                'resolved' => __('Resolved'),
+                                'closed' => __('Closed'),
                             ])
                             ->required(),
                         Forms\Components\Select::make('priority')
                             ->options([
-                                'low' => 'Low',
-                                'medium' => 'Medium',
-                                'high' => 'High',
-                                'urgent' => 'Urgent',
+                                'low' => __('Low'),
+                                'medium' => __('Medium'),
+                                'high' => __('High'),
+                                'urgent' => __('Urgent'),
                             ])
                             ->required(),
                         Forms\Components\Textarea::make('message')
@@ -96,18 +98,18 @@ class SupportTicketResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('status')
                     ->options([
-                        'open' => 'Open',
-                        'in_progress' => 'In Progress',
-                        'waiting' => 'Waiting',
-                        'resolved' => 'Resolved',
-                        'closed' => 'Closed',
+                        'open' => __('Open'),
+                        'in_progress' => __('In Progress'),
+                        'waiting' => __('Waiting'),
+                        'resolved' => __('Resolved'),
+                        'closed' => __('Closed'),
                     ]),
                 Tables\Filters\SelectFilter::make('priority')
                     ->options([
-                        'low' => 'Low',
-                        'medium' => 'Medium',
-                        'high' => 'High',
-                        'urgent' => 'Urgent',
+                        'low' => __('Low'),
+                        'medium' => __('Medium'),
+                        'high' => __('High'),
+                        'urgent' => __('Urgent'),
                     ]),
             ])
             ->actions([

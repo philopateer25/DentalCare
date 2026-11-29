@@ -50,7 +50,7 @@ class SystemAlertNotification extends Notification
         $data = $this->toArray($notifiable);
         return (new WebPushMessage)
             ->title($data['title'])
-            ->icon('/images/icon-512x512.png')
+            ->icon('/images/icons/icon-192.png')
             ->body($data['message']);
     }
 }

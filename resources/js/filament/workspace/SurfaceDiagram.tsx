@@ -1,12 +1,13 @@
 import React from 'react';
 import { SURFACE_CONDITION_COLORS } from '../../Components/Dental3D/types';
+import { __ } from '../../i18n';
 
 export const SURFACE_OPTIONS: { value: string; label: string }[] = [
-  { value: 'healthy', label: 'Healthy' },
-  { value: 'active_caries', label: 'Caries' },
-  { value: 'composite_filled', label: 'Composite' },
-  { value: 'amalgam', label: 'Amalgam' },
-  { value: 'sealant', label: 'Sealant' },
+  { value: 'healthy', label: __("Healthy") },
+  { value: 'active_caries', label: __("Caries") },
+  { value: 'composite_filled', label: __("Composite") },
+  { value: 'amalgam', label: __("Amalgam") },
+  { value: 'sealant', label: __("Sealant") },
 ];
 
 /** Surface keys as stored: mesial, distal, occlusal, buccal, lingual. */

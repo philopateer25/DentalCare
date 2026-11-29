@@ -20,4 +20,9 @@ class CreateUser extends CreateRecord
 
         return $data;
     }
+
+    protected function afterCreate(): void
+    {
+        UserResource::enforceAssignableRoles($this->record);
+    }
 }

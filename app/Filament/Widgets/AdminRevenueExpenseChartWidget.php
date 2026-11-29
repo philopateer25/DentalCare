@@ -46,13 +46,13 @@ class AdminRevenueExpenseChartWidget extends ChartWidget
         return [
             'datasets' => [
                 [
-                    'label' => 'Collected Revenue (' . CurrencyHelper::symbol() . ')',
+                    'label' => __('Collected Revenue') . ' (' . CurrencyHelper::symbol() . ')',
                     'data' => $revenueData,
                     'backgroundColor' => '#10b981', // Emerald 500
                     'borderColor' => '#059669', // Emerald 600
                 ],
                 [
-                    'label' => 'Clinic Expenses (' . CurrencyHelper::symbol() . ')',
+                    'label' => __('Clinic Expenses') . ' (' . CurrencyHelper::symbol() . ')',
                     'data' => $expenseData,
                     'backgroundColor' => '#ef4444', // Red 500
                     'borderColor' => '#dc2626', // Red 600
@@ -65,5 +65,10 @@ class AdminRevenueExpenseChartWidget extends ChartWidget
     protected function getType(): string
     {
         return 'line';
+    }
+
+    public function getHeading(): string
+    {
+        return __(static::$heading);
     }
 }

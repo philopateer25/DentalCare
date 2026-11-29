@@ -79,6 +79,17 @@ class LanguageHelper
         return self::LOCALES[$code]['dir'] ?? 'ltr';
     }
 
+    /**
+     * Translate the values of a [key => English label] map (e.g. model STATUS constants used as select options).
+     *
+     * @param  array<array-key, string>  $labels
+     * @return array<array-key, string>
+     */
+    public static function labels(array $labels): array
+    {
+        return array_map(fn ($label) => is_string($label) ? __($label) : $label, $labels);
+    }
+
     public static function isRtl(?string $locale = null): bool
     {
         return self::direction($locale) === 'rtl';

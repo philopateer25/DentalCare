@@ -15,6 +15,8 @@ use Filament\Tables\Table;
 
 class SupplierResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = Supplier::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-truck';
@@ -44,7 +46,7 @@ class SupplierResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Supplier & Company Details')
+                Forms\Components\Section::make(__('Supplier & Company Details'))
                     ->schema([
                         Forms\Components\TextInput::make('name')
                             ->label('Supplier / Vendor Name')
@@ -63,7 +65,7 @@ class SupplierResource extends Resource
                             ->default(fn () => \Filament\Facades\Filament::getTenant()?->id ?? auth()->user()?->practice_id),
                     ])->columns(2),
 
-                Forms\Components\Section::make('Contact Information & Logistics')
+                Forms\Components\Section::make(__('Contact Information & Logistics'))
                     ->schema([
                         Forms\Components\TextInput::make('email')
                             ->email()
@@ -77,12 +79,12 @@ class SupplierResource extends Resource
                             ->maxLength(255),
                         Forms\Components\Select::make('payment_terms')
                             ->options([
-                                'Net 15' => 'Net 15 Days',
-                                'Net 30' => 'Net 30 Days',
-                                'Net 60' => 'Net 60 Days',
-                                'COD' => 'Cash On Delivery (COD)',
-                                'Prepayment' => 'Prepayment / Wire',
-                                'Credit Card' => 'Credit Card',
+                                'Net 15' => __('Net 15 Days'),
+                                'Net 30' => __('Net 30 Days'),
+                                'Net 60' => __('Net 60 Days'),
+                                'COD' => __('Cash On Delivery (COD)'),
+                                'Prepayment' => __('Prepayment / Wire'),
+                                'Credit Card' => __('Credit Card'),
                             ])
                             ->default('Net 30'),
                         Forms\Components\TextInput::make('lead_time_days')

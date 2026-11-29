@@ -40,7 +40,7 @@ class AppointmentReminderNotification extends Notification
             'patient_name' => $patientName,
             'doctor_name' => $this->appointment->doctor?->name,
             'start_time' => $this->appointment->start_time?->toIso8601String(),
-            'title' => 'Appointment Reminder',
+            'title' => __('Appointment Reminder'),
             'message' => $msg,
             'dedup_key' => "appointment_reminder_{$this->appointment->id}",
         ];
@@ -56,7 +56,7 @@ class AppointmentReminderNotification extends Notification
         $data = $this->toArray($notifiable);
         return (new WebPushMessage)
             ->title($data['title'])
-            ->icon('/images/icon-512x512.png')
+            ->icon('/images/icons/icon-192.png')
             ->body($data['message'])
             ->action('View Calendar', 'view_calendar');
     }

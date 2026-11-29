@@ -37,7 +37,7 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            'appName' => config('app.name', 'DentalCare Clinic'),
+            'appName' => config('app.name', 'DOXamigo'),
             'features' => $request->user()?->practice ? $request->user()->practice->getEnabledFeatures() : array_keys(\App\Services\FeatureManager::FEATURES),
             'auth' => [
                 'user' => $request->user() ? [
@@ -49,7 +49,6 @@ class HandleInertiaRequests extends Middleware
             'locale' => \App\Services\LanguageHelper::currentLocale(),
             'direction' => \App\Services\LanguageHelper::direction(),
             'availableLocales' => \App\Services\LanguageHelper::LOCALES,
-            'translations' => \App\Services\LanguageHelper::getFrontendTranslations(),
             'flash' => [
                 'message' => fn () => $request->session()->get('message'),
                 'success' => fn () => $request->session()->get('success'),

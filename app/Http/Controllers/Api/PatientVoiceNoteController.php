@@ -64,7 +64,7 @@ class PatientVoiceNoteController extends Controller
 
         if (!$request->hasFile('audio') && empty($validated['template'])) {
             return response()->json([
-                'message' => 'Either an audio file upload or a template key is required.',
+                'message' => __('Either an audio file upload or a template key is required.'),
             ], 422);
         }
 
@@ -91,7 +91,7 @@ class PatientVoiceNoteController extends Controller
             $templateKey = $validated['template'];
             $sourceWav = public_path("audio/templates/{$templateKey}.wav");
             if (!File::exists($sourceWav)) {
-                return response()->json(['message' => 'Audio template file not found on server.'], 404);
+                return response()->json(['message' => __('Audio template file not found on server.')], 404);
             }
             $filename = "{$token}.wav";
             $targetPath = "{$storageDir}/{$filename}";
@@ -143,7 +143,7 @@ class PatientVoiceNoteController extends Controller
         $doctorName = $user?->name ?: 'Dr. Rafik';
 
         $toothInfo = !empty($validated['tooth_number_fdi']) ? " for Tooth #{$validated['tooth_number_fdi']}" : "";
-        $messageText = "Hello {$patient->first_name}, this is {$doctorName} from DentalCare. Here are your post-op care audio instructions{$toothInfo}: {$shareUrl} . Wishing you a speedy recovery!";
+        $messageText = "Hello {$patient->first_name}, this is {$doctorName} from DOXamigo. Here are your post-op care audio instructions{$toothInfo}: {$shareUrl} . Wishing you a speedy recovery!";
 
         $webUrl = $normalizedPhone
             ? "https://web.whatsapp.com/send?phone={$normalizedPhone}&text=" . urlencode($messageText)
@@ -257,7 +257,7 @@ class PatientVoiceNoteController extends Controller
 
         $voiceNote->update(['is_revoked' => true]);
 
-        return response()->json(['success' => true, 'message' => 'Link revoked successfully.']);
+        return response()->json(['success' => true, 'message' => __('Link revoked successfully.')]);
     }
 
     /**

@@ -14,6 +14,8 @@ use Filament\Tables\Table;
 
 class ProcedureCodeResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = ProcedureCode::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-tag';
@@ -34,14 +36,14 @@ class ProcedureCodeResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Procedure & Fee Details')
-                    ->description('Configure clinical code, title, duration and default fee schedule.')
+                Forms\Components\Section::make(__('Procedure & Fee Details'))
+                    ->description(__('Configure clinical code, title, duration and default fee schedule.'))
                     ->schema([
                         Forms\Components\TextInput::make('code')
                             ->label('Procedure / CDT Code')
                             ->required()
                             ->maxLength(50)
-                            ->placeholder('e.g. D2140 or COMP-01')
+                            ->placeholder(__('e.g. D2140 or COMP-01'))
                             ->unique(ignoreRecord: true),
 
                         Forms\Components\Select::make('category_id')
@@ -87,7 +89,7 @@ class ProcedureCodeResource extends Resource
                             ->label('Clinical Description & Guidelines')
                             ->rows(3)
                             ->columnSpanFull()
-                            ->placeholder('Optional clinical notes or instructions for this procedure.'),
+                            ->placeholder(__('Optional clinical notes or instructions for this procedure.')),
                     ])
                     ->columns(2),
             ]);

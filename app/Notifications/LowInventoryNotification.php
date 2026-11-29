@@ -38,7 +38,7 @@ class LowInventoryNotification extends Notification
             'practice_id' => $this->item->practice_id,
             'current_stock' => $this->currentStock,
             'min_reorder_level' => $this->item->min_reorder_level,
-            'title' => 'Low Stock Warning',
+            'title' => __('Low Stock Warning'),
             'message' => $msg,
             'dedup_key' => "low_inventory_{$this->item->id}",
         ];
@@ -54,7 +54,7 @@ class LowInventoryNotification extends Notification
         $data = $this->toArray($notifiable);
         return (new WebPushMessage)
             ->title($data['title'])
-            ->icon('/images/icon-512x512.png')
+            ->icon('/images/icons/icon-192.png')
             ->body($data['message']);
     }
 }

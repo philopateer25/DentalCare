@@ -38,22 +38,22 @@ class InventoryStatsOverview extends BaseWidget
             })->count();
 
         return [
-            Stat::make('Total Catalog Tools & Items', number_format($totalItems))
-                ->description('Active clinic supplies & instruments')
+            Stat::make(__('Total Catalog Tools & Items'), number_format($totalItems))
+                ->description(__('Active clinic supplies & instruments'))
                 ->icon('heroicon-o-archive-box')
                 ->color('primary'),
 
-            Stat::make('Total Inventory Valuation', CurrencyHelper::format($totalValuation))
-                ->description('Current remaining stock value')
+            Stat::make(__('Total Inventory Valuation'), CurrencyHelper::format($totalValuation))
+                ->description(__('Current remaining stock value'))
                 ->icon('heroicon-o-currency-dollar')
                 ->color('success'),
 
-            Stat::make('Expiry Alerts (Next 60 Days)', number_format($expiringCount))
+            Stat::make(__('Expiry Alerts (Next 60 Days)'), number_format($expiringCount))
                 ->description($expiringCount > 0 ? 'Batches need attention' : 'All batches valid')
                 ->icon('heroicon-o-clock')
                 ->color($expiringCount > 0 ? 'warning' : 'success'),
 
-            Stat::make('Out of Stock / Restock Needed', number_format($outOfStockCount))
+            Stat::make(__('Out of Stock / Restock Needed'), number_format($outOfStockCount))
                 ->description($outOfStockCount > 0 ? 'Items below reorder level' : 'Stock levels optimal')
                 ->icon('heroicon-o-exclamation-triangle')
                 ->color($outOfStockCount > 0 ? 'danger' : 'success'),

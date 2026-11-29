@@ -22,7 +22,7 @@ class ItemsRelationManager extends RelationManager
                     ->label('Procedure / Service Description')
                     ->required()
                     ->maxLength(255)
-                    ->placeholder('e.g. Composite Restoration 2-Surfaces MOD (Tooth #16), Dental Cleaning & Polishing'),
+                    ->placeholder(__('e.g. Composite Restoration 2-Surfaces MOD (Tooth #16), Dental Cleaning & Polishing')),
                 Forms\Components\TextInput::make('quantity')
                     ->numeric()
                     ->default(1)

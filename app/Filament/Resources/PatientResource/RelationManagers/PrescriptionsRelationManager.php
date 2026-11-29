@@ -39,19 +39,19 @@ class PrescriptionsRelationManager extends RelationManager
                 Forms\Components\TextInput::make('dosage')
                     ->required()
                     ->maxLength(255)
-                    ->placeholder('e.g., 500mg'),
+                    ->placeholder(__('e.g., 500mg')),
 
                 Forms\Components\TextInput::make('frequency')
                     ->required()
                     ->maxLength(255)
                     ->datalist(['Every 8 hours', 'Every 12 hours', 'Once daily', 'Twice daily', 'As needed'])
-                    ->placeholder('e.g., Every 8 hours'),
+                    ->placeholder(__('e.g., Every 8 hours')),
 
                 Forms\Components\TextInput::make('duration')
                     ->required()
                     ->maxLength(255)
                     ->datalist(['3 days', '5 days', '7 days', '14 days', 'Until finished'])
-                    ->placeholder('e.g., 7 days'),
+                    ->placeholder(__('e.g., 7 days')),
 
                 Forms\Components\DatePicker::make('date_prescribed')
                     ->default(now())
@@ -59,9 +59,9 @@ class PrescriptionsRelationManager extends RelationManager
 
                 Forms\Components\Select::make('status')
                     ->options([
-                        'active' => 'Active',
-                        'completed' => 'Completed',
-                        'cancelled' => 'Cancelled',
+                        'active' => __('Active'),
+                        'completed' => __('Completed'),
+                        'cancelled' => __('Cancelled'),
                     ])
                     ->default('active')
                     ->required(),

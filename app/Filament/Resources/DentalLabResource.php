@@ -15,6 +15,8 @@ use Filament\Tables\Table;
 
 class DentalLabResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = DentalLab::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-building-office-2';
@@ -43,28 +45,28 @@ class DentalLabResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Laboratory Profile & Account')
+                Forms\Components\Section::make(__('Laboratory Profile & Account'))
                     ->schema([
                         Forms\Components\TextInput::make('name')
                             ->label('Dental Lab / Center Name')
                             ->required()
                             ->maxLength(255)
-                            ->placeholder('e.g. Glidewell Dental Lab, MicroDental Laboratories'),
+                            ->placeholder(__('e.g. Glidewell Dental Lab, MicroDental Laboratories')),
                         Forms\Components\Select::make('lab_type')
                             ->options([
-                                'Commercial Lab' => 'Full-Service Commercial Lab',
-                                'In-House CAD/CAM' => 'In-House CAD/CAM Milling Center',
-                                'Crown & Bridge Specialist' => 'Crown & Bridge Specialist',
-                                'Clear Aligners & Ortho' => 'Clear Aligners & Orthodontic Lab',
-                                'Removable Prosthetics' => 'Dentures & Removable Prosthetics Lab',
-                                'Implant & Surgical Center' => 'Implant Bar & Surgical Guide Center',
+                                'Commercial Lab' => __('Full-Service Commercial Lab'),
+                                'In-House CAD/CAM' => __('In-House CAD/CAM Milling Center'),
+                                'Crown & Bridge Specialist' => __('Crown & Bridge Specialist'),
+                                'Clear Aligners & Ortho' => __('Clear Aligners & Orthodontic Lab'),
+                                'Removable Prosthetics' => __('Dentures & Removable Prosthetics Lab'),
+                                'Implant & Surgical Center' => __('Implant Bar & Surgical Guide Center'),
                             ])
                             ->default('Commercial Lab')
                             ->required(),
                         Forms\Components\TextInput::make('account_number')
                             ->label('Clinic Account # with Lab')
                             ->default(fn () => 'LAB-ACC-' . str_pad((string) (DentalLab::max('id') + 1), 4, '0', STR_PAD_LEFT))
-                            ->placeholder('Auto-generated (e.g. LAB-ACC-0001)'),
+                            ->placeholder(__('Auto-generated (e.g. LAB-ACC-0001)')),
                         Forms\Components\TextInput::make('contact_person')
                             ->label('Primary Lab Tech / Account Rep')
                             ->maxLength(255),
@@ -74,7 +76,7 @@ class DentalLabResource extends Resource
                             ->required(),
                     ])->columns(2),
 
-                Forms\Components\Section::make('Contact Information & Digital Portal')
+                Forms\Components\Section::make(__('Contact Information & Digital Portal'))
                     ->schema([
                         Forms\Components\TextInput::make('phone')
                             ->tel()
@@ -89,12 +91,12 @@ class DentalLabResource extends Resource
                             ->placeholder('portal.glidewelldental.com'),
                         Forms\Components\TextInput::make('courier_service')
                             ->label('Dedicated Courier / Pickup Service')
-                            ->placeholder('e.g. Lab Courier (Daily 2PM), FedEx Priority Overnight, DHL'),
+                            ->placeholder(__('e.g. Lab Courier (Daily 2PM), FedEx Priority Overnight, DHL')),
                         Forms\Components\Textarea::make('address')
                             ->columnSpanFull(),
                     ])->columns(2),
 
-                Forms\Components\Section::make('Logistics, Performance & Pricing')
+                Forms\Components\Section::make(__('Logistics, Performance & Pricing'))
                     ->schema([
                         Forms\Components\TextInput::make('standard_turnaround_days')
                             ->label('Standard Turnaround Time (Days)')
@@ -104,9 +106,9 @@ class DentalLabResource extends Resource
                             ->required(),
                         Forms\Components\Select::make('pricing_tier')
                             ->options([
-                                'Economy' => 'Economy / High Volume',
-                                'Standard' => 'Standard Commercial',
-                                'Premium' => 'Premium Aesthetic / Master Ceramist',
+                                'Economy' => __('Economy / High Volume'),
+                                'Standard' => __('Standard Commercial'),
+                                'Premium' => __('Premium Aesthetic / Master Ceramist'),
                             ])
                             ->default('Standard'),
                         Forms\Components\TextInput::make('rating')
@@ -179,12 +181,12 @@ class DentalLabResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('lab_type')
                     ->options([
-                        'Commercial Lab' => 'Full-Service Commercial Lab',
-                        'In-House CAD/CAM' => 'In-House CAD/CAM Milling Center',
-                        'Crown & Bridge Specialist' => 'Crown & Bridge Specialist',
-                        'Clear Aligners & Ortho' => 'Clear Aligners & Orthodontic Lab',
-                        'Removable Prosthetics' => 'Dentures & Removable Prosthetics Lab',
-                        'Implant & Surgical Center' => 'Implant Bar & Surgical Guide Center',
+                        'Commercial Lab' => __('Full-Service Commercial Lab'),
+                        'In-House CAD/CAM' => __('In-House CAD/CAM Milling Center'),
+                        'Crown & Bridge Specialist' => __('Crown & Bridge Specialist'),
+                        'Clear Aligners & Ortho' => __('Clear Aligners & Orthodontic Lab'),
+                        'Removable Prosthetics' => __('Dentures & Removable Prosthetics Lab'),
+                        'Implant & Surgical Center' => __('Implant Bar & Surgical Guide Center'),
                     ]),
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Active Status'),

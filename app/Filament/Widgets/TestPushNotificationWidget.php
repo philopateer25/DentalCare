@@ -34,8 +34,8 @@ class TestPushNotificationWidget extends Widget implements HasActions, HasForms
                 
                 if ($user->pushSubscriptions()->count() === 0) {
                     Notification::make()
-                        ->title('No Devices Found')
-                        ->body('You have not subscribed to push notifications on any device yet.')
+                        ->title(__('No Devices Found'))
+                        ->body(__('You have not subscribed to push notifications on any device yet.'))
                         ->danger()
                         ->send();
                     return;
@@ -44,8 +44,8 @@ class TestPushNotificationWidget extends Widget implements HasActions, HasForms
                 $user->notify(new TestPushNotification());
 
                 Notification::make()
-                    ->title('Push Sent!')
-                    ->body('The notification has been dispatched to your devices.')
+                    ->title(__('Push Sent!'))
+                    ->body(__('The notification has been dispatched to your devices.'))
                     ->success()
                     ->send();
             });

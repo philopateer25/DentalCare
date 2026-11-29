@@ -13,6 +13,8 @@ use Filament\Tables\Table;
 
 class InsuranceProviderResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = InsuranceProvider::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-shield-check';
@@ -41,17 +43,17 @@ class InsuranceProviderResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Payer Identity & Electronic Claims (EDI)')
+                Forms\Components\Section::make(__('Payer Identity & Electronic Claims (EDI)'))
                     ->schema([
                         Forms\Components\TextInput::make('name')
                             ->label('Insurance Company / TPA Name')
                             ->required()
                             ->maxLength(255)
-                            ->placeholder('e.g. Delta Dental Premier, MetLife Dental, Cigna PPO, Bupa Global'),
+                            ->placeholder(__('e.g. Delta Dental Premier, MetLife Dental, Cigna PPO, Bupa Global')),
                         Forms\Components\TextInput::make('payer_id')
                             ->label('Electronic Claims Payer ID (EDI #)')
                             ->default(fn () => 'PAYER-' . str_pad((string) (InsuranceProvider::max('id') + 1), 3, '0', STR_PAD_LEFT))
-                            ->placeholder('Auto-generated (e.g. PAYER-001)')
+                            ->placeholder(__('Auto-generated (e.g. PAYER-001)'))
                             ->required(),
                         Forms\Components\TextInput::make('contact_person')
                             ->label('Provider Relations Rep')
@@ -67,7 +69,7 @@ class InsuranceProviderResource extends Resource
                             ->required(),
                     ])->columns(3),
 
-                Forms\Components\Section::make('Claims Submission & Direct Portal')
+                Forms\Components\Section::make(__('Claims Submission & Direct Portal'))
                     ->schema([
                         Forms\Components\TextInput::make('phone')
                             ->label('Provider Claims Phone')

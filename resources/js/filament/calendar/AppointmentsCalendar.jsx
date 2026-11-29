@@ -20,12 +20,13 @@ import EventDrawer from './EventDrawer';
 import MaintenancePopup from './MaintenancePopup';
 import { Toasts, useToasts } from './Toasts';
 import { STATUS_META, formatTime } from './utils';
+import { __ } from '../../i18n';
 
 const VIEWS = [
-    { id: 'dayGridMonth', label: 'Month' },
-    { id: 'timeGridWeek', label: 'Week' },
-    { id: 'timeGridDay', label: 'Day' },
-    { id: 'listWeek', label: 'List' },
+    { id: 'dayGridMonth', label: __("Month") },
+    { id: 'timeGridWeek', label: __("Week") },
+    { id: 'timeGridDay', label: __("Day") },
+    { id: 'listWeek', label: __("List") },
 ];
 
 export default function AppointmentsCalendar({ wire, config }) {
@@ -205,18 +206,18 @@ export default function AppointmentsCalendar({ wire, config }) {
                     <div>
                         <h2 className="dc-heading">{config.heading}</h2>
                         <p className="dc-subheading">
-                            {counts.today} today · {counts.total} in view
+                            {counts.today} {__("today ·")} {counts.total} {__("in view")}
                             {maintenance.length > 0 && (
-                                <span className="dc-sub-maint"> · {maintenance.length} maintenance</span>
+                                <span className="dc-sub-maint"> · {maintenance.length} {__("maintenance")}</span>
                             )}
                         </p>
                     </div>
                 </div>
                 <div className="dc-header-actions">
-                    <a className="dc-btn dc-btn-ghost" href={config.urls.appointments}>All appointments</a>
+                    <a className="dc-btn dc-btn-ghost" href={config.urls.appointments}>{__("All appointments")}</a>
                     {config.canBook && (
                         <button type="button" className="dc-btn dc-btn-primary" onClick={() => openBooking(null, null)}>
-                            <Plus size={16} /> Book appointment
+                            <Plus size={16} /> {__("Book appointment")}
                         </button>
                     )}
                 </div>
@@ -225,11 +226,11 @@ export default function AppointmentsCalendar({ wire, config }) {
             {/* Toolbar */}
             <div className="dc-toolbar">
                 <div className="dc-nav">
-                    <button type="button" className="dc-icon-btn" aria-label="Previous" onClick={() => api()?.prev()}>
+                    <button type="button" className="dc-icon-btn" aria-label={__("Previous")} onClick={() => api()?.prev()}>
                         {isRtl ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
                     </button>
-                    <button type="button" className="dc-btn dc-btn-ghost" onClick={() => api()?.today()}>Today</button>
-                    <button type="button" className="dc-icon-btn" aria-label="Next" onClick={() => api()?.next()}>
+                    <button type="button" className="dc-btn dc-btn-ghost" onClick={() => api()?.today()}>{__("Today")}</button>
+                    <button type="button" className="dc-icon-btn" aria-label={__("Next")} onClick={() => api()?.next()}>
                         {isRtl ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}
                     </button>
                     <span className="dc-range-title">{title}</span>
@@ -241,7 +242,7 @@ export default function AppointmentsCalendar({ wire, config }) {
                         <label className="dc-select-wrap">
                             <Stethoscope size={14} />
                             <select value={filters.doctor_id} onChange={(e) => updateFilter('doctor_id', e.target.value)}>
-                                <option value="">All doctors</option>
+                                <option value="">{__("All doctors")}</option>
                                 {options.doctors.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
                             </select>
                         </label>
@@ -249,7 +250,7 @@ export default function AppointmentsCalendar({ wire, config }) {
                     <label className="dc-select-wrap">
                         <DoorClosed size={14} />
                         <select value={filters.operatory_id} onChange={(e) => updateFilter('operatory_id', e.target.value)}>
-                            <option value="">All rooms</option>
+                            <option value="">{__("All rooms")}</option>
                             {Object.entries(roomsByBranch).map(([branch, rooms]) => (
                                 <optgroup key={branch} label={branch}>
                                     {rooms.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
@@ -260,7 +261,7 @@ export default function AppointmentsCalendar({ wire, config }) {
                     <label className="dc-select-wrap">
                         <span className="dc-dot" style={{ background: STATUS_META[filters.status]?.color ?? 'rgb(var(--gray-400))' }} />
                         <select value={filters.status} onChange={(e) => updateFilter('status', e.target.value)}>
-                            <option value="">All statuses</option>
+                            <option value="">{__("All statuses")}</option>
                             {Object.entries(config.statuses).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                         </select>
                     </label>
@@ -294,7 +295,7 @@ export default function AppointmentsCalendar({ wire, config }) {
                             {m.impact === 'no_closure' ? <Wrench size={13} /> : <DoorClosed size={13} />}
                             <span className="dc-maint-chip-title">{m.title.replace(/^(Closed|Maintenance): /, '')}</span>
                             <span className="dc-maint-chip-meta">
-                                {m.impactLabel} · {m.rooms} · until {formatTime(m.end, true)}
+                                {m.impactLabel} · {m.rooms} {__("· until")} {formatTime(m.end, true)}
                             </span>
                         </a>
                     ))}
@@ -306,8 +307,8 @@ export default function AppointmentsCalendar({ wire, config }) {
                 {['booked', 'arrived', 'in_chair', 'completed', 'cancelled'].map((s) => (
                     <span key={s}><span className="dc-dot" style={{ background: STATUS_META[s].color }} />{STATUS_META[s].label}</span>
                 ))}
-                <span><span className="dc-swatch is-closed" />Room closed</span>
-                <span><span className="dc-swatch is-partial" />Equipment missing</span>
+                <span><span className="dc-swatch is-closed" />{__("Room closed")}</span>
+                <span><span className="dc-swatch is-partial" />{__("Equipment missing")}</span>
             </div>
 
             <div className="dc-fc">
@@ -363,10 +364,10 @@ export default function AppointmentsCalendar({ wire, config }) {
                     noEventsContent={() => (
                         <div className="dc-empty">
                             <CalendarDays size={28} />
-                            <p>No appointments in this period.</p>
+                            <p>{__("No appointments in this period.")}</p>
                             {config.canBook && (
                                 <button type="button" className="dc-btn dc-btn-primary" onClick={() => openBooking(null, null)}>
-                                    <Plus size={16} /> Book appointment
+                                    <Plus size={16} /> {__("Book appointment")}
                                 </button>
                             )}
                         </div>
@@ -412,7 +413,7 @@ export default function AppointmentsCalendar({ wire, config }) {
                 <MaintenancePopup
                     roomName={pendingMove.assessment?.operatory_name}
                     warnings={pendingMove.assessment?.warnings ?? []}
-                    confirmLabel="Move anyway"
+                    confirmLabel={__("Move anyway")}
                     onConfirm={onMoveConfirmed}
                     onCancel={onMoveCancelled}
                 />

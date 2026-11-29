@@ -1,15 +1,14 @@
 {
-  "name": "DentalCare Clinic Management",
-  "short_name": "DentalCare",
+  "name": "DOXamigo — Dental Cloud",
+  "short_name": "DOXamigo",
+  "description": "Dental clinic management software: charting, appointments, billing, insurance, labs and inventory in Arabic and English.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "theme_color": "#3859a8",
   "icons": [
-    {
-      "src": "/images/icon-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "/images/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
 }

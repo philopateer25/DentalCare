@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Bell, Check, CheckCheck, Clock, ShieldAlert, Calendar, FileText, Package, Sparkles } from 'lucide-react';
+import { __ } from '../i18n';
 
 export default function NotificationCenter() {
     const [isOpen, setIsOpen] = useState(false);
@@ -102,11 +103,11 @@ export default function NotificationCenter() {
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
                 className="relative p-2 rounded-xl text-neutral-600 dark:text-slate-300 hover:bg-neutral-100 dark:hover:bg-slate-800 transition-colors focus:outline-none"
-                aria-label="Notifications"
+                aria-label={__("Notifications")}
             >
                 <Bell className="w-5 h-5" />
                 {unreadCount > 0 && (
-                    <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[10px] font-bold text-white shadow-sm">
+                    <span className="absolute top-1 end-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[10px] font-bold text-white shadow-sm">
                         {unreadCount > 9 ? '9+' : unreadCount}
                     </span>
                 )}
@@ -114,13 +115,13 @@ export default function NotificationCenter() {
 
             {/* Notification Popover Dropdown */}
             {isOpen && (
-                <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-neutral-200 dark:border-slate-800 shadow-2xl z-50 overflow-hidden">
+                <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:top-auto sm:end-0 sm:mt-2 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-neutral-200 dark:border-slate-800 shadow-2xl z-50 overflow-hidden">
                     <div className="p-4 border-b border-neutral-100 dark:border-slate-800 flex items-center justify-between">
                         <div className="flex items-center space-x-2">
-                            <h3 className="font-bold text-neutral-900 dark:text-slate-100">Notifications</h3>
+                            <h3 className="font-bold text-neutral-900 dark:text-slate-100">{__("Notifications")}</h3>
                             {unreadCount > 0 && (
                                 <span className="bg-teal-500/20 text-teal-600 dark:text-teal-400 text-xs px-2 py-0.5 rounded-full font-semibold">
-                                    {unreadCount} unread
+                                    {unreadCount} {__("unread")}
                                 </span>
                             )}
                         </div>
@@ -130,7 +131,7 @@ export default function NotificationCenter() {
                                 onClick={markAllAsRead}
                                 className="text-xs text-teal-600 dark:text-teal-400 hover:underline flex items-center gap-1 font-medium"
                             >
-                                <CheckCheck className="w-3.5 h-3.5" /> Mark all read
+                                <CheckCheck className="w-3.5 h-3.5" /> {__("Mark all read")}
                             </button>
                         )}
                     </div>
@@ -138,7 +139,7 @@ export default function NotificationCenter() {
                     <div className="max-h-80 overflow-y-auto divide-y divide-neutral-100 dark:divide-slate-800">
                         {notifications.length === 0 ? (
                             <div className="p-8 text-center text-sm text-neutral-500 dark:text-slate-400">
-                                No notifications yet.
+                                {__("No notifications yet.")}
                             </div>
                         ) : (
                             notifications.map((n) => {
@@ -171,7 +172,7 @@ export default function NotificationCenter() {
                                                 type="button"
                                                 onClick={() => markAsRead(n.id)}
                                                 className="text-neutral-400 hover:text-teal-500 p-1 transition-colors"
-                                                title="Mark as read"
+                                                title={__("Mark as read")}
                                             >
                                                 <Check className="w-4 h-4" />
                                             </button>

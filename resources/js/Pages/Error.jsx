@@ -1,9 +1,10 @@
 import React from 'react';
 import { Head, Link } from '@inertiajs/react';
-import { ShieldAlert, FileQuestion, RefreshCw, AlertTriangle, ArrowLeft, Home, Stethoscope } from 'lucide-react';
+import { ShieldAlert, FileQuestion, RefreshCw, AlertTriangle, ArrowLeft, Home } from 'lucide-react';
+import { BrandMark, Wordmark } from '../Components/Marketing/BrandLogo';
 import { useLocale } from '../Contexts/LocaleContext';
 
-export default function Error({ status = 404, appName = 'DentalCare' }) {
+export default function Error({ status = 404, appName = 'DOXamigo' }) {
     const { t, locale } = useLocale();
 
     const titleMap = {
@@ -74,11 +75,9 @@ export default function Error({ status = 404, appName = 'DentalCare' }) {
 
             {/* Header Brand */}
             <div className="mb-8 flex items-center gap-3 relative z-10">
-                <div className="h-10 w-10 rounded-2xl bg-gradient-to-tr from-teal-400 to-cyan-600 flex items-center justify-center shadow-lg shadow-teal-500/20">
-                    <Stethoscope className="h-6 w-6 text-slate-950 font-bold" />
-                </div>
-                <span className="text-2xl font-extrabold tracking-tight text-white">
-                    {appName}
+                <BrandMark className="h-9 w-auto" title="DOXamigo" />
+                <span className="text-2xl [&_.text-brand-ink]:text-white">
+                    <Wordmark />
                 </span>
             </div>
 

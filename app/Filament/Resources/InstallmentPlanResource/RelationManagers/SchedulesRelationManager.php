@@ -39,10 +39,10 @@ class SchedulesRelationManager extends RelationManager
                     ->default(0.00),
                 Forms\Components\Select::make('status')
                     ->options([
-                        'pending' => 'Pending',
-                        'partially_paid' => 'Partially Paid',
-                        'paid' => 'Paid in Full',
-                        'overdue' => 'Overdue',
+                        'pending' => __('Pending'),
+                        'partially_paid' => __('Partially Paid'),
+                        'paid' => __('Paid in Full'),
+                        'overdue' => __('Overdue'),
                     ])
                     ->default('pending')
                     ->required(),
@@ -84,7 +84,7 @@ class SchedulesRelationManager extends RelationManager
                 Tables\Columns\TextColumn::make('payment_date')
                     ->label('Paid On')
                     ->date()
-                    ->placeholder('Pending'),
+                    ->placeholder(__('Pending')),
             ])
             ->headerActions([
                 Tables\Actions\CreateAction::make(),

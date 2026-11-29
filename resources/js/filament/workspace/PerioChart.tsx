@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { http, errorMessage, type ChartRecord } from './api';
+import { __ } from '../../i18n';
 
 /**
  * 6-site periodontal (gum) chart.
@@ -152,7 +153,7 @@ export default function PerioChart({ patientId, records }: { patientId: number; 
     });
   };
 
-  if (loading) return <div className="p-6 text-sm text-slate-500">Loading gum chart…</div>;
+  if (loading) return <div className="p-6 text-sm text-slate-500">{__("Loading gum chart…")}</div>;
 
   const s = chart?.summary;
   const pdClass = (v: number | null | undefined) =>
@@ -196,27 +197,27 @@ export default function PerioChart({ patientId, records }: { patientId: number; 
     const sideRows = (side: 'buccal' | 'lingual') => (
       <>
         <tr>
-          <th className="pr-2 text-right text-[10px] font-bold uppercase text-slate-500">{side === 'buccal' ? 'Buccal PD' : 'Lingual PD'}</th>
+          <th className="pr-2 text-right text-[10px] font-bold uppercase text-slate-500">{side === 'buccal' ? __("Buccal PD") : __("Lingual PD")}</th>
           {teeth.map((t) => <td key={t} className="px-0.5"><div className="flex justify-center gap-px">{order(t, side).map((site) => siteCell(t, site, 'pd'))}</div></td>)}
         </tr>
         <tr>
-          <th className="pr-2 text-right text-[10px] font-bold uppercase text-slate-500">GM</th>
+          <th className="pr-2 text-right text-[10px] font-bold uppercase text-slate-500">{__("GM")}</th>
           {teeth.map((t) => <td key={t} className="px-0.5"><div className="flex justify-center gap-px">{order(t, side).map((site) => siteCell(t, site, 'gm'))}</div></td>)}
         </tr>
         <tr>
-          <th className="pr-2 text-right text-[10px] font-bold uppercase text-slate-500">CAL</th>
+          <th className="pr-2 text-right text-[10px] font-bold uppercase text-slate-500">{__("CAL")}</th>
           {teeth.map((t) => <td key={t} className="px-0.5"><div className="flex justify-center gap-px">{order(t, side).map((site) => calCell(t, site))}</div></td>)}
         </tr>
       </>
     );
     return (
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" dir="ltr">
         <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">{label}</p>
         <table className="border-separate border-spacing-y-0.5">
           <tbody>
             {buccalFirst ? sideRows('buccal') : sideRows('lingual')}
             <tr>
-              <th className="pr-2 text-right text-[10px] font-bold uppercase text-slate-500">Tooth</th>
+              <th className="pr-2 text-right text-[10px] font-bold uppercase text-slate-500">{__("Tooth")}</th>
               {teeth.map((t) => (
                 <td key={t} className="px-0.5 text-center">
                   <span className={`inline-block min-w-[78px] rounded-md py-1 text-xs font-bold ${missing(t) ? 'bg-slate-100 text-slate-400 line-through dark:bg-slate-800' : 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-100'}`}>{t}</span>
@@ -224,16 +225,16 @@ export default function PerioChart({ patientId, records }: { patientId: number; 
               ))}
             </tr>
             <tr>
-              <th className="pr-2 text-right text-[10px] font-bold uppercase text-slate-500">Mob / Furc</th>
+              <th className="pr-2 text-right text-[10px] font-bold uppercase text-slate-500">{__("Mob / Furc")}</th>
               {teeth.map((t) => (
                 <td key={t} className="px-0.5 text-center">
                   <div className="flex justify-center gap-1">
-                    <button type="button" disabled={!chart || readOnly || missing(t)} onClick={() => setToothValue('mobility', t, 3)} title="Mobility (tap to cycle 0–III)"
+                    <button type="button" disabled={!chart || readOnly || missing(t)} onClick={() => setToothValue('mobility', t, 3)} title={__("Mobility (tap to cycle 0–III)")}
                       className={`h-7 min-w-[30px] rounded text-[11px] font-bold disabled:opacity-30 ${chart?.mobility[t] ? 'bg-violet-600 text-white' : 'bg-slate-100 text-slate-500 dark:bg-slate-800'}`}>
                       M{chart?.mobility[t] ? ['', 'I', 'II', 'III'][chart.mobility[t]] : ''}
                     </button>
                     {isMolar(t) && (
-                      <button type="button" disabled={!chart || readOnly || missing(t)} onClick={() => setToothValue('furcation', t, 4)} title="Furcation (tap to cycle 0–IV)"
+                      <button type="button" disabled={!chart || readOnly || missing(t)} onClick={() => setToothValue('furcation', t, 4)} title={__("Furcation (tap to cycle 0–IV)")}
                         className={`h-7 min-w-[30px] rounded text-[11px] font-bold disabled:opacity-30 ${chart?.furcation[t] ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-500 dark:bg-slate-800'}`}>
                         F{chart?.furcation[t] ? ['', 'I', 'II', 'III', 'IV'][chart.furcation[t]] : ''}
                       </button>
@@ -258,24 +259,24 @@ export default function PerioChart({ patientId, records }: { patientId: number; 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Gum charts</span>
+        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">{__("Gum charts")}</span>
         {charts.map((c) => (
           <button key={c.id} type="button" onClick={() => { setChart(c); setCursor(null); }}
             className={`min-h-[34px] rounded-lg px-2.5 text-xs font-semibold ${chart?.id === c.id ? 'bg-brand text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'}`}>
             {new Date(c.exam_date).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}{c.id === latestId ? ' (latest)' : ''}
           </button>
         ))}
-        <button type="button" onClick={newChart} className="min-h-[34px] rounded-lg border border-dashed border-brand px-2.5 text-xs font-bold text-brand dark:border-indigo-400 dark:text-indigo-300">+ New gum chart</button>
+        <button type="button" onClick={newChart} className="min-h-[34px] rounded-lg border border-dashed border-brand px-2.5 text-xs font-bold text-brand dark:border-indigo-400 dark:text-indigo-300">{__("+ New gum chart")}</button>
         <span className={`ml-auto text-xs font-semibold ${saving === 'error' ? 'text-red-600' : saving === 'saving' ? 'text-slate-500' : 'text-brand-teal'}`}>
-          {saving === 'saving' ? 'Saving…' : saving === 'error' ? 'Not saved' : saving === 'saved' ? '✓ Saved' : ''}
+          {saving === 'saving' ? __("Saving…") : saving === 'error' ? __("Not saved") : saving === 'saved' ? __("✓ Saved") : ''}
         </span>
       </div>
       {error && <p className="text-xs font-semibold text-red-600">{error}</p>}
-      {readOnly && <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-950 dark:text-amber-200">Viewing an older gum chart (read-only, for comparison).</p>}
+      {readOnly && <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-950 dark:text-amber-200">{__("Viewing an older gum chart (read-only, for comparison).")}</p>}
 
       {!chart ? (
         <div className="rounded-xl bg-slate-50 p-6 text-center text-sm text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
-          No gum chart recorded yet. <button type="button" onClick={newChart} className="font-bold text-brand underline dark:text-indigo-300">Start one</button> to record 6-site probing depths, recession, bleeding, suppuration, plaque, mobility and furcation.
+          {__("No gum chart recorded yet.")} <button type="button" onClick={newChart} className="font-bold text-brand underline dark:text-indigo-300">{__("Start one")}</button> {__("to record 6-site probing depths, recession, bleeding, suppuration, plaque, mobility and furcation.")}
         </div>
       ) : (
         <>
@@ -308,7 +309,7 @@ export default function PerioChart({ patientId, records }: { patientId: number; 
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm font-bold">
                   #{cursor.tooth} · {SITE_NAMES[cursor.site]} ·{' '}
-                  <span className="text-brand dark:text-indigo-300">{cursor.field === 'pd' ? 'Probing depth (mm)' : 'Gingival margin (mm, − = recession)'}</span>
+                  <span className="text-brand dark:text-indigo-300">{cursor.field === 'pd' ? __("Probing depth (mm)") : __("Gingival margin (mm, − = recession)")}</span>
                 </p>
                 <div className="flex gap-1">
                   {(['pd', 'gm'] as Field[]).map((f) => (
@@ -317,7 +318,7 @@ export default function PerioChart({ patientId, records }: { patientId: number; 
                       {f.toUpperCase()}
                     </button>
                   ))}
-                  <button type="button" onClick={() => setCursor(null)} className="min-h-[36px] rounded-lg px-3 text-xs font-semibold text-slate-500">Close</button>
+                  <button type="button" onClick={() => setCursor(null)} className="min-h-[36px] rounded-lg px-3 text-xs font-semibold text-slate-500">{__("Close")}</button>
                 </div>
               </div>
               <div className="grid grid-cols-7 gap-1.5 sm:grid-cols-[repeat(14,minmax(0,1fr))]">
@@ -327,26 +328,26 @@ export default function PerioChart({ patientId, records }: { patientId: number; 
                     {n}
                   </button>
                 ))}
-                <button type="button" onClick={() => setValue(null)} className="min-h-[44px] rounded-lg bg-slate-100 text-xs font-bold text-slate-500 dark:bg-slate-800">Clear</button>
+                <button type="button" onClick={() => setValue(null)} className="min-h-[44px] rounded-lg bg-slate-100 text-xs font-bold text-slate-500 dark:bg-slate-800">{__("Clear")}</button>
               </div>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {([['bleeding', 'Bleeding', 'bg-red-600'], ['suppuration', 'Pus (SUP)', 'bg-yellow-500'], ['plaque', 'Plaque', 'bg-sky-600']] as [Flag, string, string][]).map(([f, l, on]) => (
                   <button key={f} type="button" onClick={() => toggleFlag(f)}
                     className={`min-h-[44px] flex-1 rounded-lg px-3 text-xs font-bold ${cursorFlags?.[f] ? `${on} text-white` : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>
-                    {l}{cursorFlags?.[f] ? ' ✓' : ''}
+                    {__(l)}{cursorFlags?.[f] ? ' ✓' : ''}
                   </button>
                 ))}
-                <button type="button" onClick={advance} className="min-h-[44px] rounded-lg bg-brand-deep px-4 text-xs font-bold text-white">Next site →</button>
+                <button type="button" onClick={advance} className="min-h-[44px] rounded-lg bg-brand-deep px-4 text-xs font-bold text-white">{__("Next site →")}</button>
               </div>
             </div>
           )}
 
           <label className="grid gap-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Perio notes</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">{__("Perio notes")}</span>
             <textarea rows={2} disabled={readOnly} value={chart.notes || ''} onChange={(e) => edit((c) => ({ ...c, notes: e.target.value }))}
               className="min-h-[64px] rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100" />
           </label>
-          <p className="text-[11px] text-slate-500">Dots on a depth: red = bleeding, yellow = pus, blue = plaque. Depth 4–5 mm amber, ≥ 6 mm red. CAL = PD − GM.</p>
+          <p className="text-[11px] text-slate-500">{__("Dots on a depth: red = bleeding, yellow = pus, blue = plaque. Depth 4–5 mm amber, ≥ 6 mm red. CAL = PD − GM.")}</p>
         </>
       )}
     </div>

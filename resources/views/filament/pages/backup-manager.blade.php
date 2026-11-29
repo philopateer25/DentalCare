@@ -6,7 +6,7 @@
                 <x-heroicon-o-archive-box class="w-6 h-6" />
             </div>
             <div>
-                <p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">Total Backups</p>
+                <p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ __('Total Backups') }}</p>
                 <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ $this->backups->count() }}</p>
             </div>
         </div>
@@ -16,7 +16,7 @@
                 <x-heroicon-o-circle-stack class="w-6 h-6" />
             </div>
             <div>
-                <p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">Storage Used</p>
+                <p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ __('Storage Used') }}</p>
                 <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ $this->totalSize }}</p>
             </div>
         </div>
@@ -26,8 +26,8 @@
                 <x-heroicon-o-lock-closed class="w-6 h-6" />
             </div>
             <div>
-                <p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">Security Mode</p>
-                <p class="text-sm font-bold text-emerald-600 dark:text-emerald-400">AES-256 Encrypted</p>
+                <p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ __('Security Mode') }}</p>
+                <p class="text-sm font-bold text-emerald-600 dark:text-emerald-400">{{ __('AES-256 Encrypted') }}</p>
             </div>
         </div>
 
@@ -36,8 +36,8 @@
                 <x-heroicon-o-clock class="w-6 h-6" />
             </div>
             <div>
-                <p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">Daily Schedule</p>
-                <p class="text-sm font-semibold text-gray-900 dark:text-white">Every day at 02:00 AM</p>
+                <p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ __('Daily Schedule') }}</p>
+                <p class="text-sm font-semibold text-gray-900 dark:text-white">{{ __('Every day at 02:00 AM') }}</p>
             </div>
         </div>
     </div>
@@ -47,31 +47,31 @@
         <x-slot name="heading">
             <div class="flex items-center space-x-2">
                 <x-heroicon-o-folder class="w-5 h-5 text-gray-500" />
-                <span>Available Local Backups</span>
+                <span>{{ __('Available Local Backups') }}</span>
             </div>
         </x-slot>
 
         <x-slot name="description">
-            Backups are stored locally on this machine inside an isolated protected directory. Deleting any backup requires a unique security password. Restoring will replace current live data with the selected snapshot.
+            {{ __('Backups are stored locally on this machine inside an isolated protected directory. Deleting any backup requires a unique security password. Restoring will replace current live data with the selected snapshot.') }}
         </x-slot>
 
         @if($this->backups->isEmpty())
             <div class="text-center py-12">
                 <x-heroicon-o-shield-exclamation class="w-12 h-12 mx-auto text-amber-500" />
-                <h3 class="mt-3 text-base font-semibold text-gray-900 dark:text-white">No backups created yet</h3>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Click the "Create Backup Now" button above to generate your first encrypted backup.</p>
+                <h3 class="mt-3 text-base font-semibold text-gray-900 dark:text-white">{{ __('No backups created yet') }}</h3>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ __('Click the "Create Backup Now" button above to generate your first encrypted backup.') }}</p>
             </div>
         @else
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm text-gray-600 dark:text-gray-300 divide-y divide-gray-200 dark:divide-gray-700">
                     <thead class="bg-gray-50 dark:bg-gray-900/50 text-xs uppercase font-semibold text-gray-500 dark:text-gray-400">
                         <tr>
-                            <th class="py-3 px-4">Archive Filename</th>
-                            <th class="py-3 px-4">Date & Time</th>
-                            <th class="py-3 px-4">Size</th>
-                            <th class="py-3 px-4">Protection</th>
-                            <th class="py-3 px-4">SHA-256 Checksum</th>
-                            <th class="py-3 px-4 text-right">Actions</th>
+                            <th class="py-3 px-4">{{ __('Archive Filename') }}</th>
+                            <th class="py-3 px-4">{{ __('Date & Time') }}</th>
+                            <th class="py-3 px-4">{{ __('Size') }}</th>
+                            <th class="py-3 px-4">{{ __('Protection') }}</th>
+                            <th class="py-3 px-4">{{ __('SHA-256 Checksum') }}</th>
+                            <th class="py-3 px-4 text-right">{{ __('Actions') }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
@@ -92,11 +92,11 @@
                                     @if($backup['is_encrypted'])
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                                             <x-heroicon-s-lock-closed class="w-3.5 h-3.5" />
-                                            AES-256 Encrypted
+                                            {{ __('AES-256 Encrypted') }}
                                         </span>
                                     @else
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                                            Plain ZIP
+                                            {{ __('Plain ZIP') }}
                                         </span>
                                     @endif
                                 </td>
@@ -112,7 +112,7 @@
                                             size="sm"
                                             color="warning"
                                         >
-                                            Restore
+                                            {{ __('Restore') }}
                                         </x-filament::button>
 
                                         {{-- Download Action --}}
@@ -122,7 +122,7 @@
                                             size="sm"
                                             color="gray"
                                         >
-                                            Download
+                                            {{ __('Download') }}
                                         </x-filament::button>
 
                                         {{-- Delete Action (Password Protected) --}}
@@ -133,7 +133,7 @@
                                             color="danger"
                                             outlined
                                         >
-                                            Delete
+                                            {{ __('Delete') }}
                                         </x-filament::button>
                                     </div>
                                 </td>
@@ -149,38 +149,38 @@
     <div class="p-6 bg-gradient-to-r from-teal-900 to-slate-900 rounded-xl text-white shadow-lg space-y-4">
         <div class="flex items-center space-x-3">
             <x-heroicon-o-shield-check class="w-7 h-7 text-teal-400" />
-            <h3 class="text-lg font-bold">Best Practices for Clinic Data Protection</h3>
+            <h3 class="text-lg font-bold">{{ __('Best Practices for Clinic Data Protection') }}</h3>
         </div>
 
         <p class="text-sm text-gray-300 leading-relaxed">
-            Your clinic backups are protected with military-grade <strong>AES-256 encryption</strong> and authenticated via <strong>HMAC-SHA256</strong>. Deletion is safeguarded by a unique administrative password to prevent accidental or unauthorized data loss.
+            {{ __('Your clinic backups are protected with military-grade') }} <strong>{{ __('AES-256 encryption') }}</strong> {{ __('and authenticated via') }} <strong>{{ __('HMAC-SHA256') }}</strong>{{ __('. Deletion is safeguarded by a unique administrative password to prevent accidental or unauthorized data loss.') }}
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
             <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm border border-white/10">
                 <div class="font-semibold text-teal-300 mb-1 flex items-center gap-1.5">
-                    <x-heroicon-o-circle-stack class="w-4 h-4" /> 1. The 3-2-1 Rule
+                    <x-heroicon-o-circle-stack class="w-4 h-4" /> {{ __('1. The 3-2-1 Rule') }}
                 </div>
                 <p class="text-xs text-gray-300 leading-normal">
-                    Keep <strong>3 copies</strong> of your clinic data: on <strong>2 different media</strong> (computer SSD + external USB drive), with at least <strong>1 offsite or encrypted cloud</strong> copy.
+                    {{ __('Keep') }} <strong>{{ __('3 copies') }}</strong> {{ __('of your clinic data: on') }} <strong>{{ __('2 different media') }}</strong> {{ __('(computer SSD + external USB drive), with at least') }} <strong>{{ __('1 offsite or encrypted cloud') }}</strong> {{ __('copy.') }}
                 </p>
             </div>
 
             <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm border border-white/10">
                 <div class="font-semibold text-teal-300 mb-1 flex items-center gap-1.5">
-                    <x-heroicon-o-key class="w-4 h-4" /> 2. Unique Deletion Security
+                    <x-heroicon-o-key class="w-4 h-4" /> {{ __('2. Unique Deletion Security') }}
                 </div>
                 <p class="text-xs text-gray-300 leading-normal">
-                    Backups cannot be deleted without the dedicated deletion password (<code class="bg-black/30 px-1 py-0.5 rounded text-amber-300">BACKUP_DELETE_PASSWORD</code>). This prevents ransomware or disgruntled staff from wiping backups.
+                    {{ __('Backups cannot be deleted without the dedicated deletion password (') }}<code class="bg-black/30 px-1 py-0.5 rounded text-amber-300">{{ __('BACKUP_DELETE_PASSWORD') }}</code>{{ __('). This prevents ransomware or disgruntled staff from wiping backups.') }}
                 </p>
             </div>
 
             <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm border border-white/10">
                 <div class="font-semibold text-teal-300 mb-1 flex items-center gap-1.5">
-                    <x-heroicon-o-arrow-path class="w-4 h-4" /> 3. Test Restore Drills
+                    <x-heroicon-o-arrow-path class="w-4 h-4" /> {{ __('3. Test Restore Drills') }}
                 </div>
                 <p class="text-xs text-gray-300 leading-normal">
-                    Use the <strong>Restore</strong> button or <code class="bg-black/30 px-1 py-0.5 rounded text-amber-300">backup:restore</code> CLI periodically on a test system to verify recovery readiness.
+                    {{ __('Use the') }} <strong>{{ __('Restore') }}</strong> {{ __('button or') }} <code class="bg-black/30 px-1 py-0.5 rounded text-amber-300">{{ __('backup:restore') }}</code> {{ __('CLI periodically on a test system to verify recovery readiness.') }}
                 </p>
             </div>
         </div>
@@ -195,25 +195,25 @@
                         <x-heroicon-o-shield-exclamation class="w-7 h-7" />
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">Security Verification Required</h3>
-                        <p class="text-xs text-gray-500 dark:text-gray-400">Deletion of clinic backup archives is strictly protected</p>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">{{ __('Security Verification Required') }}</h3>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">{{ __('Deletion of clinic backup archives is strictly protected') }}</p>
                     </div>
                 </div>
 
                 <div class="p-4 bg-gray-50 dark:bg-gray-900/60 rounded-xl border border-gray-200 dark:border-gray-700 text-sm space-y-1">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Archive to delete</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">{{ __('Archive to delete') }}</span>
                     <p class="font-mono text-sm font-semibold text-gray-800 dark:text-gray-200 break-all">{{ $deleteFilename }}</p>
                 </div>
 
                 <div class="space-y-2">
                     <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                        Enter Unique Backup Deletion Password:
+                        {{ __('Enter Unique Backup Deletion Password:') }}
                     </label>
                     <input
                         type="password"
                         wire:model="deletePassword"
                         wire:keydown.enter="executeDelete"
-                        placeholder="Enter deletion security password..."
+                        placeholder="{{ __('Enter deletion security password...') }}"
                         class="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-red-500 focus:border-red-500 text-sm font-mono"
                         autofocus
                     />
@@ -223,13 +223,13 @@
                         </p>
                     @endif
                     <p class="text-xs text-gray-400">
-                        Default configured key: <code class="font-mono text-gray-500">BACKUP_DELETE_PASSWORD</code> in <code class="font-mono text-gray-500">.env</code>.
+                        {{ __('Default configured key:') }} <code class="font-mono text-gray-500">{{ __('BACKUP_DELETE_PASSWORD') }}</code> {{ __('in') }} <code class="font-mono text-gray-500">{{ __('.env') }}</code>.
                     </p>
                 </div>
 
                 <div class="flex items-center justify-end space-x-3 pt-3 border-t border-gray-200 dark:border-gray-700">
                     <x-filament::button wire:click="closeDeleteModal" color="gray" size="md">
-                        Cancel
+                        {{ __('Cancel') }}
                     </x-filament::button>
 
                     <x-filament::button
@@ -239,8 +239,8 @@
                         icon="heroicon-o-trash"
                         wire:loading.attr="disabled"
                     >
-                        <span wire:loading.remove wire:target="executeDelete">Confirm Permanent Delete</span>
-                        <span wire:loading wire:target="executeDelete">Verifying & Deleting...</span>
+                        <span wire:loading.remove wire:target="executeDelete">{{ __('Confirm Permanent Delete') }}</span>
+                        <span wire:loading wire:target="executeDelete">{{ __('Verifying & Deleting...') }}</span>
                     </x-filament::button>
                 </div>
             </div>
@@ -256,62 +256,62 @@
                         <x-heroicon-o-exclamation-triangle class="w-7 h-7" />
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">Live System Restore</h3>
-                        <p class="text-xs text-gray-500 dark:text-gray-400">Replaces current database and clinic files</p>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">{{ __('Live System Restore') }}</h3>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">{{ __('Replaces current database and clinic files') }}</p>
                     </div>
                 </div>
 
                 <div class="p-4 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl text-xs text-amber-900 dark:text-amber-200 space-y-2">
                     <p class="font-bold flex items-center gap-1.5">
                         <x-heroicon-s-exclamation-circle class="w-4 h-4 text-amber-600 dark:text-amber-400 flex-shrink-0" />
-                        CRITICAL WARNING
+                        {{ __('CRITICAL WARNING') }}
                     </p>
                     <p class="leading-relaxed">
-                        Restoring will overwrite your current active database tables, appointments, invoices, and clinical media files with the state captured in this backup. We strongly recommend creating a fresh backup before proceeding.
+                        {{ __('Restoring will overwrite your current active database tables, appointments, invoices, and clinical media files with the state captured in this backup. We strongly recommend creating a fresh backup before proceeding.') }}
                     </p>
                 </div>
 
                 <div class="p-3 bg-gray-50 dark:bg-gray-900/60 rounded-xl border border-gray-200 dark:border-gray-700 text-xs font-mono break-all">
-                    <span class="text-gray-400 block mb-0.5">Selected Archive:</span>
+                    <span class="text-gray-400 block mb-0.5">{{ __('Selected Archive:') }}</span>
                     <strong class="text-gray-900 dark:text-white">{{ $restoreFilename }}</strong>
                 </div>
 
                 {{-- Restoration Options --}}
                 <div class="space-y-3">
-                    <span class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">What to Restore:</span>
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ __('What to Restore:') }}</span>
                     
                     <div class="grid grid-cols-2 gap-3">
                         <label class="flex items-center space-x-2.5 p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/30 cursor-pointer">
                             <input type="checkbox" wire:model="restoreDb" class="rounded border-gray-300 text-teal-600 focus:ring-teal-500" />
-                            <span class="text-sm font-medium text-gray-800 dark:text-gray-200">Database Tables</span>
+                            <span class="text-sm font-medium text-gray-800 dark:text-gray-200">{{ __('Database Tables') }}</span>
                         </label>
 
                         <label class="flex items-center space-x-2.5 p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/30 cursor-pointer">
                             <input type="checkbox" wire:model="restoreFiles" class="rounded border-gray-300 text-teal-600 focus:ring-teal-500" />
-                            <span class="text-sm font-medium text-gray-800 dark:text-gray-200">Clinical Files & Media</span>
+                            <span class="text-sm font-medium text-gray-800 dark:text-gray-200">{{ __('Clinical Files & Media') }}</span>
                         </label>
                     </div>
 
                     <div>
                         <label class="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">
-                            Custom Decryption Key (Optional):
+                            {{ __('Custom Decryption Key (Optional):') }}
                         </label>
                         <input
                             type="text"
                             wire:model="restoreCustomKey"
-                            placeholder="Leave blank to use system encryption key"
+                            placeholder="{{ __('Leave blank to use system encryption key') }}"
                             class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white text-xs font-mono"
                         />
                     </div>
 
                     <div class="pt-2">
                         <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                            Type <strong class="text-red-600 dark:text-red-400">RESTORE</strong> to confirm:
+                            {{ __('Type') }} <strong class="text-red-600 dark:text-red-400">{{ __('RESTORE') }}</strong> {{ __('to confirm:') }}
                         </label>
                         <input
                             type="text"
                             wire:model="restoreConfirmKeyword"
-                            placeholder="Type RESTORE"
+                            placeholder="{{ __('Type RESTORE') }}"
                             class="w-full px-4 py-2.5 rounded-lg border border-red-300 dark:border-red-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white font-mono uppercase text-sm tracking-wider focus:ring-2 focus:ring-amber-500"
                         />
                     </div>
@@ -325,7 +325,7 @@
 
                 <div class="flex items-center justify-end space-x-3 pt-3 border-t border-gray-200 dark:border-gray-700">
                     <x-filament::button wire:click="closeRestoreModal" color="gray" size="md">
-                        Cancel
+                        {{ __('Cancel') }}
                     </x-filament::button>
 
                     <x-filament::button
@@ -335,8 +335,8 @@
                         icon="heroicon-o-arrow-path-rounded-square"
                         wire:loading.attr="disabled"
                     >
-                        <span wire:loading.remove wire:target="executeRestore">Proceed with Live Restore</span>
-                        <span wire:loading wire:target="executeRestore">Restoring System...</span>
+                        <span wire:loading.remove wire:target="executeRestore">{{ __('Proceed with Live Restore') }}</span>
+                        <span wire:loading wire:target="executeRestore">{{ __('Restoring System...') }}</span>
                     </x-filament::button>
                 </div>
             </div>
@@ -352,14 +352,14 @@
                         <x-heroicon-o-arrow-up-tray class="w-7 h-7" />
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">Upload External Backup</h3>
-                        <p class="text-xs text-gray-500 dark:text-gray-400">Upload a backup archive from USB drive or offsite storage</p>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">{{ __('Upload External Backup') }}</h3>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">{{ __('Upload a backup archive from USB drive or offsite storage') }}</p>
                     </div>
                 </div>
 
                 <div class="space-y-3">
                     <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                        Choose Backup Archive (.enc or .zip):
+                        {{ __('Choose Backup Archive (.enc or .zip):') }}
                     </label>
                     <input
                         type="file"
@@ -368,13 +368,13 @@
                         class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100"
                     />
                     <p class="text-xs text-gray-400">
-                        Once uploaded, the archive will be placed into the local backups folder and you will be prompted to confirm restoration.
+                        {{ __('Once uploaded, the archive will be placed into the local backups folder and you will be prompted to confirm restoration.') }}
                     </p>
                 </div>
 
                 <div class="flex items-center justify-end space-x-3 pt-3 border-t border-gray-200 dark:border-gray-700">
                     <x-filament::button wire:click="closeUploadModal" color="gray" size="md">
-                        Cancel
+                        {{ __('Cancel') }}
                     </x-filament::button>
 
                     <x-filament::button
@@ -384,8 +384,8 @@
                         icon="heroicon-o-arrow-up-tray"
                         wire:loading.attr="disabled"
                     >
-                        <span wire:loading.remove wire:target="executeUploadAndRestore">Upload & Review</span>
-                        <span wire:loading wire:target="executeUploadAndRestore">Uploading...</span>
+                        <span wire:loading.remove wire:target="executeUploadAndRestore">{{ __('Upload & Review') }}</span>
+                        <span wire:loading wire:target="executeUploadAndRestore">{{ __('Uploading...') }}</span>
                     </x-filament::button>
                 </div>
             </div>

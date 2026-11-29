@@ -46,7 +46,7 @@ export default function ToothMap({ records, proceduresByTooth, selected, onSelec
   };
 
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" dir="ltr">
       <div className="mx-auto grid w-max gap-2">
         <div className="flex items-end gap-1">
           {UPPER.slice(0, 8).map((t) => cell(t, true))}

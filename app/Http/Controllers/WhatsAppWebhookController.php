@@ -205,8 +205,8 @@ class WhatsAppWebhookController extends Controller
                 
                 $users = \App\Models\User::where('practice_id', $practiceId)->get();
                 Notification::make()
-                    ->title("Patient Accepted Reschedule")
-                    ->body("{$patient->first_name} accepted the new time for their appointment request.")
+                    ->title(__("Patient Accepted Reschedule"))
+                    ->body(__(':name accepted the new time for their appointment request.', ['name' => $patient->first_name]))
                     ->success()
                     ->sendToDatabase($users);
             } else {
@@ -245,8 +245,8 @@ class WhatsAppWebhookController extends Controller
                     
                     $users = \App\Models\User::where('practice_id', $practiceId)->get();
                     Notification::make()
-                        ->title("Patient Proposed New Time")
-                        ->body("{$patient->first_name} proposed a different time: {$date} at {$formattedTime}.")
+                        ->title(__("Patient Proposed New Time"))
+                        ->body(__(':name proposed a different time: :date at :time.', ['name' => $patient->first_name, 'date' => $date, 'time' => $formattedTime]))
                         ->warning()
                         ->sendToDatabase($users);
                 } else {
@@ -270,8 +270,8 @@ class WhatsAppWebhookController extends Controller
                 // Notify Secretary
                 $users = \App\Models\User::where('practice_id', $practiceId)->get();
                 Notification::make()
-                    ->title("Patient Requesting Human")
-                    ->body("{$patient->first_name} {$patient->last_name} ({$patient->phone}) wants to speak to a secretary via WhatsApp.")
+                    ->title(__("Patient Requesting Human"))
+                    ->body(__(':name (:phone) wants to speak to a secretary via WhatsApp.', ['name' => "{$patient->first_name} {$patient->last_name}", 'phone' => $patient->phone]))
                     ->warning()
                     ->sendToDatabase($users);
             } else {
@@ -338,8 +338,8 @@ class WhatsAppWebhookController extends Controller
                 // Notify Secretary
                 $users = \App\Models\User::where('practice_id', $practiceId)->get();
                 Notification::make()
-                    ->title("New Appointment Request")
-                    ->body("{$patient->first_name} {$patient->last_name} requested an appointment on {$date} at {$formattedTime}.")
+                    ->title(__("New Appointment Request"))
+                    ->body(__(':name requested an appointment on :date at :time.', ['name' => "{$patient->first_name} {$patient->last_name}", 'date' => $date, 'time' => $formattedTime]))
                     ->info()
                     ->sendToDatabase($users);
             } elseif ($parsed && isset($parsed['action']) && $parsed['action'] === 'api_error') {
@@ -360,7 +360,7 @@ class WhatsAppWebhookController extends Controller
 
     private function sendMenu($instanceName, $phone)
     {
-        $menuText = "DentalCare Assistant\nHow can we help you today?\n\n1️⃣ Book Appointment\n2️⃣ Speak to Secretary\n\n*(Please reply with 1 or 2)*";
+        $menuText = "DOXamigo Assistant\nHow can we help you today?\n\n1️⃣ Book Appointment\n2️⃣ Speak to Secretary\n\n*(Please reply with 1 or 2)*";
         
         SendWhatsAppMessageJob::dispatch($instanceName, $phone, $menuText);
     }

@@ -20,7 +20,7 @@ class CentralLicenseMockController extends Controller
                 'status' => 'active',
                 'clinic_id' => 1,
                 'hardware_id' => $request->input('hardware_id'),
-                'message' => 'Enrollment successful'
+                'message' => __('Enrollment successful')
             ]);
         }
 
@@ -43,7 +43,7 @@ class CentralLicenseMockController extends Controller
 
         return response()->json([
             'status' => $mockState,
-            'message' => 'Heartbeat received'
+            'message' => __('Heartbeat received')
         ]);
     }
 }

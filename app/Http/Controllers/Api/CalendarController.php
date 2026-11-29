@@ -34,7 +34,7 @@ class CalendarController extends Controller
         $practiceId = $user->practice_id;
 
         if (!$practiceId) {
-            return response()->json(['message' => 'No practice context found.'], 400);
+            return response()->json(['message' => __('No practice context found.')], 400);
         }
 
         $startDate = $request->input('start') ? Carbon::parse($request->input('start'))->startOfDay() : now()->startOfMonth();
@@ -59,7 +59,7 @@ class CalendarController extends Controller
         $appointments = $query->orderBy('start_time', 'asc')->get()->map(function ($app) {
             return [
                 'id' => $app->id,
-                'title' => ($app->patient?->full_name ?? 'Patient') . ($app->procedure_name ? " - {$app->procedure_name}" : ''),
+                'title' => ($app->patient?->full_name ?? __('Patient')) . ($app->procedure_name ? " - {$app->procedure_name}" : ''),
                 'patient_id' => $app->patient_id,
                 'patient_name' => $app->patient?->full_name ?? 'Unknown',
                 'doctor_id' => $app->doctor_id,
@@ -106,7 +106,7 @@ class CalendarController extends Controller
         $practiceId = $user->practice_id;
 
         if (!$practiceId) {
-            return response()->json(['message' => 'No practice context found.'], 400);
+            return response()->json(['message' => __('No practice context found.')], 400);
         }
 
         $validated = $request->validate([
@@ -156,7 +156,7 @@ class CalendarController extends Controller
         NotificationService::notifyAppointmentReminder($appointment);
 
         return response()->json([
-            'message' => 'Appointment scheduled successfully.',
+            'message' => __('Appointment scheduled successfully.'),
             'appointment' => $appointment->fresh(['patient', 'doctor', 'operatory']),
         ], 201);
     }
@@ -170,7 +170,7 @@ class CalendarController extends Controller
         $practiceId = $user->practice_id;
 
         if ((int) $appointment->practice_id !== (int) $practiceId) {
-            return response()->json(['message' => 'Unauthorized cross-tenant access.'], 403);
+            return response()->json(['message' => __('Unauthorized cross-tenant access.')], 403);
         }
 
         $validated = $request->validate([
@@ -198,7 +198,7 @@ class CalendarController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Appointment rescheduled successfully.',
+            'message' => __('Appointment rescheduled successfully.'),
             'appointment' => $appointment->fresh(['patient', 'doctor', 'operatory']),
         ]);
     }
@@ -211,7 +211,7 @@ class CalendarController extends Controller
         $user = $request->user();
 
         if ((int) $appointment->practice_id !== (int) $user->practice_id) {
-            return response()->json(['message' => 'Unauthorized cross-tenant access.'], 403);
+            return response()->json(['message' => __('Unauthorized cross-tenant access.')], 403);
         }
 
         $validated = $request->validate([
@@ -229,7 +229,7 @@ class CalendarController extends Controller
         }
 
         return response()->json([
-            'message' => "Appointment status updated to {$validated['status']}.",
+            'message' => __('Appointment status updated to :status.', ['status' => __($validated['status'])]),
             'appointment' => $appointment->fresh(['patient', 'doctor', 'operatory']),
         ]);
     }

@@ -122,8 +122,8 @@ class OperationTable
                     if ($conflict) {
                         Notification::make()
                             ->danger()
-                            ->title('Conflict Detected')
-                            ->body('The selected doctor is already booked during this 30-minute time slot.')
+                            ->title(__('Conflict Detected'))
+                            ->body(__('The selected doctor is already booked during this 30-minute time slot.'))
                             ->send();
 
                         throw new Halt();
@@ -133,12 +133,12 @@ class OperationTable
                     $availability = app(\App\Services\Scheduling\RoomAvailabilityService::class);
                     $assessment = $availability->assess((int) $record->practice_id, (int) $data['operatory_id'], $startTime, $endTime);
                     if ($closure = $availability->closureMessage($assessment)) {
-                        Notification::make()->danger()->title('Room closed for maintenance')->body($closure)->send();
+                        Notification::make()->danger()->title(__('Room closed for maintenance'))->body($closure)->send();
 
                         throw new Halt();
                     }
                     if ($warning = $availability->warningMessage($assessment)) {
-                        Notification::make()->warning()->title('Something will be missing in this room')->body($warning)->persistent()->send();
+                        Notification::make()->warning()->title(__('Something will be missing in this room'))->body($warning)->persistent()->send();
                     }
 
                     // Create the follow up appointment
@@ -159,7 +159,7 @@ class OperationTable
 
                     Notification::make()
                         ->success()
-                        ->title('Follow-up Booked successfully!')
+                        ->title(__('Follow-up Booked successfully!'))
                         ->send();
                 }),
             Tables\Actions\Action::make('send_whatsapp_checkup')

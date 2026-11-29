@@ -28,4 +28,9 @@ class EditUser extends EditRecord
 
         return $data;
     }
+
+    protected function afterSave(): void
+    {
+        UserResource::enforceAssignableRoles($this->record);
+    }
 }

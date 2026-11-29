@@ -16,6 +16,8 @@ use Filament\Tables\Table;
 
 class DoctorCommissionResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = DoctorCommission::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
@@ -64,7 +66,7 @@ class DoctorCommissionResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Doctor & Procedure Attribution')
+                Forms\Components\Section::make(__('Doctor & Procedure Attribution'))
                     ->schema([
                         Forms\Components\Select::make('doctor_id')
                             ->label('Doctor / Associate')
@@ -85,7 +87,7 @@ class DoctorCommissionResource extends Resource
                             ->searchable()
                             ->preload()
                             ->nullable()
-                            ->placeholder('Standalone commission or select payment...')
+                            ->placeholder(__('Standalone commission or select payment...'))
                             ->live()
                             ->afterStateUpdated(function ($state, Forms\Set $set, Forms\Get $get) {
                                 if ($state) {
@@ -100,7 +102,7 @@ class DoctorCommissionResource extends Resource
                             }),
                     ])->columns(2),
 
-                Forms\Components\Section::make('Commission Calculations & Lab Split')
+                Forms\Components\Section::make(__('Commission Calculations & Lab Split'))
                     ->schema([
                         Forms\Components\TextInput::make('gross_amount')
                             ->label('Gross Procedure Revenue')
@@ -137,9 +139,9 @@ class DoctorCommissionResource extends Resource
                             ->required(),
                         Forms\Components\Select::make('status')
                             ->options([
-                                'pending' => 'Pending Clearance',
-                                'accrued' => 'Accrued (Approved for Payroll)',
-                                'settled' => 'Settled / Paid Out',
+                                'pending' => __('Pending Clearance'),
+                                'accrued' => __('Accrued (Approved for Payroll)'),
+                                'settled' => __('Settled / Paid Out'),
                             ])
                             ->default('accrued')
                             ->required(),
@@ -196,12 +198,12 @@ class DoctorCommissionResource extends Resource
                     ->label('Settled Via')
                     ->badge()
                     ->color('primary')
-                    ->placeholder('Direct / Standalone')
+                    ->placeholder(__('Direct / Standalone'))
                     ->sortable(),
                 Tables\Columns\TextColumn::make('settled_at')
                     ->label('Paid On')
                     ->date()
-                    ->placeholder('Unsettled')
+                    ->placeholder(__('Unsettled'))
                     ->sortable(),
             ])
             ->filters([
@@ -210,9 +212,9 @@ class DoctorCommissionResource extends Resource
                     ->relationship('doctor', 'name'),
                 Tables\Filters\SelectFilter::make('status')
                     ->options([
-                        'pending' => 'Pending Clearance',
-                        'accrued' => 'Accrued (Payable)',
-                        'settled' => 'Settled (Paid)',
+                        'pending' => __('Pending Clearance'),
+                        'accrued' => __('Accrued (Payable)'),
+                        'settled' => __('Settled (Paid)'),
                     ]),
             ])
             ->actions([

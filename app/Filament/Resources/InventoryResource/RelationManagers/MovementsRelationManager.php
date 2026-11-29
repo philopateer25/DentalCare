@@ -27,7 +27,7 @@ class MovementsRelationManager extends RelationManager
                     ->weight('bold'),
                 Tables\Columns\TextColumn::make('user.name')
                     ->label('Performed By')
-                    ->placeholder('System')
+                    ->placeholder(__('System'))
                     ->searchable(),
                 Tables\Columns\TextColumn::make('type')
                     ->label('Movement Type')
@@ -56,8 +56,13 @@ class MovementsRelationManager extends RelationManager
                     ->placeholder('N/A'),
                 Tables\Columns\TextColumn::make('reason')
                     ->label('Reason / Notes')
-                    ->placeholder('None'),
+                    ->placeholder(__('None')),
             ])
             ->defaultSort('created_at', 'desc');
+    }
+
+    public static function getTitle(\Illuminate\Database\Eloquent\Model $ownerRecord, string $pageClass): string
+    {
+        return __(static::$title);
     }
 }

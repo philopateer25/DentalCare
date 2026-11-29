@@ -102,6 +102,7 @@ import {
   TECHNIQUE_OPTIONS,
   MATERIAL_OPTIONS,
 } from '../../Components/Dental3D/clinicalOptions';
+import { __ } from '../../i18n';
 export {
   DIAGNOSIS_OPTIONS,
   SEVERITY_OPTIONS,
@@ -151,7 +152,7 @@ class TopErrorBoundary extends React.Component<
     if (this.state.hasError) {
       return (
         <div style={{ padding: 20, color: 'red', backgroundColor: '#fff' }}>
-          <h1>React Crashed!</h1>
+          <h1>{__("React Crashed!")}</h1>
           <pre>{this.state.error?.toString()}</pre>
           <pre>{this.state.error?.stack}</pre>
         </div>
@@ -324,7 +325,7 @@ const Test3DOdontogramInner: React.FC<Props> = ({
   /** Returns the active plan, creating a draft plan only when the doctor adds the first procedure. */
   const ensurePlan = async (): Promise<any> => {
     if (activePlan) return activePlan;
-    const res = await axios.post(`/api/patients/${patient.id}/treatment-plans`, { title: 'Comprehensive Treatment Plan' });
+    const res = await axios.post(`/api/patients/${patient.id}/treatment-plans`, { title: __("Comprehensive Treatment Plan") });
     setAllPlans((prev) => [res.data, ...prev]);
     setActivePlan(res.data);
     return res.data;
@@ -362,7 +363,7 @@ const Test3DOdontogramInner: React.FC<Props> = ({
       setTimeout(() => setSavingStatus('idle'), 2000);
     } catch (err: any) {
       console.error('Failed to add treatment', err);
-      setPlanError(err?.response?.data?.message || 'Could not add the procedure.');
+      setPlanError(err?.response?.data?.message || __("Could not add the procedure."));
       setSavingStatus('error');
     }
   };
@@ -645,7 +646,7 @@ const Test3DOdontogramInner: React.FC<Props> = ({
             className="flex items-center gap-2 px-5 py-3 bg-slate-900/90 hover:bg-slate-800 text-white font-bold rounded-xl shadow-2xl border border-slate-700 backdrop-blur-md transition-all hover:scale-105 active:scale-95"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-400"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-            Open Clinical Details
+            {__("Open Clinical Details")}
           </a>
         </div>
         
@@ -654,7 +655,7 @@ const Test3DOdontogramInner: React.FC<Props> = ({
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm transition-opacity">
             <div className="bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden">
               <div className="p-5 border-b border-slate-800 flex justify-between items-center bg-slate-950/50">
-                <h2 className="text-lg font-bold text-white">Tooth #{modalTooth} Details</h2>
+                <h2 className="text-lg font-bold text-white">{__("Tooth #")}{modalTooth} {__("Details")}</h2>
                 <button 
                   onClick={() => setModalTooth(null)}
                   className="text-slate-400 hover:text-white transition-colors"
@@ -673,7 +674,7 @@ const Test3DOdontogramInner: React.FC<Props> = ({
                 </div>
                 <div className="p-6 flex flex-col gap-5 bg-slate-900/50">
                   <div>
-                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2">Main Condition</label>
+                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2">{__("Main Condition")}</label>
                     <div className="flex items-center gap-2">
                       <span
                         className="w-3 h-3 rounded-full"
@@ -685,7 +686,7 @@ const Test3DOdontogramInner: React.FC<Props> = ({
                     </div>
                   </div>
                   <div className="bg-slate-950/50 p-4 rounded-xl border border-slate-800/80">
-                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-3">Surface Breakdown</label>
+                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-3">{__("Surface Breakdown")}</label>
                     <div className="grid grid-cols-2 gap-y-3 gap-x-6">
                       {(['mesial', 'occlusal', 'distal', 'buccal', 'lingual'] as const).map((surface) => {
                         const sCond = teethRecords[modalTooth]?.surfaces?.[surface] || 'healthy';
@@ -707,30 +708,30 @@ const Test3DOdontogramInner: React.FC<Props> = ({
                   {plannedProcedures[modalTooth] && plannedProcedures[modalTooth].length > 0 && (
                     <div className="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800 flex flex-col gap-2">
                       <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                        Procedures ({plannedProcedures[modalTooth].length})
+                        {__("Procedures (")}{plannedProcedures[modalTooth].length})
                       </label>
                       {plannedProcedures[modalTooth].map((proc: any, idx: number) => (
                         <div key={idx} className="p-2.5 rounded-lg bg-slate-900 border border-slate-800/80 flex flex-col gap-1 text-xs">
                           <div className="flex items-center justify-between">
-                            <span className="font-semibold text-slate-100">{proc.procedure_code?.title || 'Procedure'}</span>
+                            <span className="font-semibold text-slate-100">{proc.procedure_code?.title || __("Procedure")}</span>
                             <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${proc.status === 'completed' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-purple-500/20 text-purple-400'}`}>
                               {proc.status}
                             </span>
                           </div>
                           {proc.anesthetic_agent && (
                             <div className="text-emerald-400 font-medium text-[11px]">
-                              💉 Anesthesia: {proc.anesthetic_agent} ({proc.anesthetic_dosage || '1 carpule'}) - {proc.anesthetic_technique || 'Infiltration'}
+                              {__("💉 Anesthesia:")} {proc.anesthetic_agent} ({proc.anesthetic_dosage || __("1 carpule")}) - {proc.anesthetic_technique || __("Infiltration")}
                             </div>
                           )}
                           {proc.materials_used_json && (
                             <div className="text-slate-300 text-[11px]">
-                              <span className="text-slate-400">Materials: </span>
+                              <span className="text-slate-400">{__("Materials:")} </span>
                               {Array.isArray(proc.materials_used_json) ? proc.materials_used_json.join(', ') : proc.materials_used_json}
                             </div>
                           )}
                           {proc.tools_used_json && (
                             <div className="text-slate-300 text-[11px]">
-                              <span className="text-slate-400">Tools: </span>
+                              <span className="text-slate-400">{__("Tools:")} </span>
                               {Array.isArray(proc.tools_used_json) ? proc.tools_used_json.join(', ') : proc.tools_used_json}
                             </div>
                           )}
@@ -741,7 +742,7 @@ const Test3DOdontogramInner: React.FC<Props> = ({
 
                   {teethRecords[modalTooth]?.notes && (
                     <div>
-                      <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2">Clinical Notes</label>
+                      <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2">{__("Clinical Notes")}</label>
                       <div className="bg-slate-800/50 border border-slate-700/50 rounded-lg p-3 text-sm text-slate-300 italic whitespace-pre-wrap">
                         "{teethRecords[modalTooth]?.notes}"
                       </div>
@@ -759,7 +760,7 @@ const Test3DOdontogramInner: React.FC<Props> = ({
                   className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition-all shadow-lg flex items-center gap-1.5 active:scale-95"
                 >
                   <Mic className="w-3.5 h-3.5" />
-                  Send WhatsApp Voice Note
+                  {__("Send WhatsApp Voice Note")}
                 </button>
 
                 <div className="flex items-center gap-2">
@@ -770,13 +771,13 @@ const Test3DOdontogramInner: React.FC<Props> = ({
                     }}
                     className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold rounded-xl border border-slate-700 transition-colors"
                   >
-                    Edit Tooth
+                    {__("Edit Tooth")}
                   </button>
                   <button 
                     onClick={() => setModalTooth(null)}
                     className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl transition-colors"
                   >
-                    Close
+                    {__("Close")}
                   </button>
                 </div>
               </div>

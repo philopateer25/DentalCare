@@ -23,7 +23,7 @@ class AnalyticsController extends Controller
         $practiceId = $user->practice_id;
 
         if (!$practiceId) {
-            return response()->json(['message' => 'No practice context found.'], 400);
+            return response()->json(['message' => __('No practice context found.')], 400);
         }
 
         $startDate = $request->filled('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : now()->subMonths(5)->startOfMonth();

@@ -33,7 +33,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('DOXamigo')
             ->brandLogo(fn () => view('filament.brand.logo'))
             ->brandLogoHeight('2.25rem')
-            ->favicon(asset('images/icon-512x512.png'))
+            ->favicon(asset('favicon.svg'))
             ->font('DM Sans')
             // DOXamigo brand kit: blue #3859a8, teal #009e83, red #d82c1e
             ->colors([
@@ -52,25 +52,30 @@ class AdminPanelProvider extends PanelProvider
             ->databaseNotifications()
             ->databaseNotificationsPolling('30s')
             ->navigationGroups([
-                'Clinical Management',
-                'Finance & Treasury',
-                'Lab & Prosthetics',
-                'Insurance & Claims',
-                'Staff & HR Management',
-                'Clinic Operations',
-                'Settings',
+                \Filament\Navigation\NavigationGroup::make(fn (): string => __('Clinical Management')),
+                \Filament\Navigation\NavigationGroup::make(fn (): string => __('Finance & Treasury')),
+                \Filament\Navigation\NavigationGroup::make(fn (): string => __('Lab & Prosthetics')),
+                \Filament\Navigation\NavigationGroup::make(fn (): string => __('Insurance & Claims')),
+                \Filament\Navigation\NavigationGroup::make(fn (): string => __('Staff & HR Management')),
+                \Filament\Navigation\NavigationGroup::make(fn (): string => __('Clinic Operations')),
+                \Filament\Navigation\NavigationGroup::make(fn (): string => __('Settings')),
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
                 // Custom widgets are auto-discovered from app/Filament/Widgets
             ])
             ->renderHook(
+                \Filament\View\PanelsRenderHook::HEAD_START,
+                // i18n payload for the React islands (calendar, chart workspace) — see resources/js/i18n.js
+                fn () => view('partials.i18n-script')
+            )
+            ->renderHook(
                 \Filament\View\PanelsRenderHook::USER_MENU_BEFORE,
                 fn () => view('filament.components.language-switch')
             )
             ->renderHook(
                 \Filament\View\PanelsRenderHook::HEAD_END,
-                fn (): string => '<link rel="manifest" href="/manifest.json">'
+                fn () => view('partials.favicons')
             )
             ->renderHook(
                 \Filament\View\PanelsRenderHook::HEAD_END,
@@ -83,7 +88,7 @@ class AdminPanelProvider extends PanelProvider
                 function (): string {
                     $vite = app(\Illuminate\Foundation\Vite::class);
 
-                    return ($vite->reactRefresh()?->toHtml() ?? '')
+                    return (string) ($vite->reactRefresh() ?? '')
                         .$vite(['resources/css/chart-workspace.css', 'resources/js/filament/chart-workspace.jsx'])->toHtml();
                 },
                 // Loaded on every page (SPA navigation): mounts only where a chart element exists.
@@ -98,7 +103,7 @@ class AdminPanelProvider extends PanelProvider
                 function (): string {
                     $vite = app(\Illuminate\Foundation\Vite::class);
 
-                    return ($vite->reactRefresh()?->toHtml() ?? '')
+                    return (string) ($vite->reactRefresh() ?? '')
                         .$vite(['resources/css/filament-calendar.css', 'resources/js/filament/appointments-calendar.jsx'])->toHtml();
                 },
                 // Loaded on every page (SPA navigation does not re-run page-scoped <head> hooks);
@@ -110,6 +115,7 @@ class AdminPanelProvider extends PanelProvider
                 fn (): string => '<style>.dark .dc-callout[data-tone=danger]{color:rgb(var(--danger-300))!important}.dark .dc-callout[data-tone=warning]{color:rgb(var(--warning-300))!important}</style>'
             )
             ->middleware([
+                \App\Http\Middleware\SecurityHeaders::class,
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,

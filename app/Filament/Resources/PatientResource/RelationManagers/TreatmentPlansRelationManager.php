@@ -26,7 +26,7 @@ class TreatmentPlansRelationManager extends RelationManager
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Plan Details')->schema([
+                Forms\Components\Section::make(__('Plan Details'))->schema([
                     Forms\Components\TextInput::make('title')
                         ->required()
                         ->maxLength(255),
@@ -36,11 +36,11 @@ class TreatmentPlansRelationManager extends RelationManager
                         ->label('Assigned Doctor'),
                     Forms\Components\Select::make('status')
                         ->options([
-                            'draft' => 'Draft / Proposed',
-                            'approved' => 'Approved',
-                            'in_progress' => 'In Progress',
-                            'completed' => 'Completed',
-                            'cancelled' => 'Cancelled',
+                            'draft' => __('Draft / Proposed'),
+                            'approved' => __('Approved'),
+                            'in_progress' => __('In Progress'),
+                            'completed' => __('Completed'),
+                            'cancelled' => __('Cancelled'),
                         ])
                         ->default('draft')
                         ->required(),
@@ -48,7 +48,7 @@ class TreatmentPlansRelationManager extends RelationManager
                         ->label('Associated Lab Orders')
                         ->content(function ($record) {
                             if (!$record || !$record->labOrders || $record->labOrders->isEmpty()) {
-                                return 'No lab orders associated with this treatment plan.';
+                                return __('No lab orders associated with this treatment plan.');
                             }
                             
                             $html = '<ul class="list-disc pl-5">';
@@ -101,22 +101,22 @@ class TreatmentPlansRelationManager extends RelationManager
                                     ->nullable(),
                                 Forms\Components\Select::make('surface')
                                     ->options([
-                                        'M' => 'Mesial (M)',
-                                        'O' => 'Occlusal (O)',
-                                        'D' => 'Distal (D)',
-                                        'B' => 'Buccal (B)',
-                                        'L' => 'Lingual (L)',
-                                        'I' => 'Incisal (I)',
-                                        'ROOT' => 'Root',
-                                        'WHOLE' => 'Whole Tooth',
+                                        'M' => __('Mesial (M)'),
+                                        'O' => __('Occlusal (O)'),
+                                        'D' => __('Distal (D)'),
+                                        'B' => __('Buccal (B)'),
+                                        'L' => __('Lingual (L)'),
+                                        'I' => __('Incisal (I)'),
+                                        'ROOT' => __('Root'),
+                                        'WHOLE' => __('Whole Tooth'),
                                     ])
                                     ->default('WHOLE'),
                                 Forms\Components\Select::make('status')
                                     ->options([
-                                        'planned' => 'Planned',
-                                        'in_progress' => 'In Progress',
-                                        'completed' => 'Completed',
-                                        'cancelled' => 'Cancelled',
+                                        'planned' => __('Planned'),
+                                        'in_progress' => __('In Progress'),
+                                        'completed' => __('Completed'),
+                                        'cancelled' => __('Cancelled'),
                                     ])
                                     ->default('planned')
                                     ->required(),
@@ -142,39 +142,39 @@ class TreatmentPlansRelationManager extends RelationManager
                                     ->numeric()
                                     ->required()
                                     ->readOnly(),
-                                Forms\Components\Section::make('Clinical Execution & Anesthesia')
+                                Forms\Components\Section::make(__('Clinical Execution & Anesthesia'))
                                     ->schema([
                                         Forms\Components\Select::make('anesthetic_agent')
                                             ->label('Local Anesthetic')
                                             ->options(\App\Services\ClinicalPresets::anestheticAgents())
                                             ->searchable()
                                             ->preload()
-                                            ->placeholder('Select Anesthetic...'),
+                                            ->placeholder(__('Select Anesthetic...')),
 
                                         Forms\Components\Select::make('anesthetic_dosage')
                                             ->label('Carpule Dosage')
                                             ->options(\App\Services\ClinicalPresets::anestheticDosages())
                                             ->searchable()
                                             ->preload()
-                                            ->placeholder('Select Dosage / Carpules...'),
+                                            ->placeholder(__('Select Dosage / Carpules...')),
 
                                         Forms\Components\Select::make('anesthetic_technique')
                                             ->label('Injection Technique')
                                             ->options(\App\Services\ClinicalPresets::anestheticTechniques())
                                             ->searchable()
                                             ->preload()
-                                            ->placeholder('Select Technique...'),
+                                            ->placeholder(__('Select Technique...')),
 
                                         Forms\Components\TagsInput::make('tools_used_json')
                                             ->label('Equipment & Tools Used')
                                             ->suggestions(\App\Services\ClinicalPresets::toolsAndEquipment())
-                                            ->placeholder('Add tool...')
+                                            ->placeholder(__('Add tool...'))
                                             ->columnSpan(2),
 
                                         Forms\Components\TagsInput::make('materials_used_json')
                                             ->label('Materials & Shade')
                                             ->suggestions(\App\Services\ClinicalPresets::clinicalMaterials())
-                                            ->placeholder('Add material/shade...')
+                                            ->placeholder(__('Add material/shade...'))
                                             ->columnSpan(2),
 
                                         Forms\Components\Toggle::make('hemostasis_achieved')
@@ -183,7 +183,7 @@ class TreatmentPlansRelationManager extends RelationManager
 
                                         Forms\Components\TextInput::make('chairside_notes')
                                             ->label('Execution / Chairside Notes')
-                                            ->placeholder('e.g. Well tolerated, clean margin')
+                                            ->placeholder(__('e.g. Well tolerated, clean margin'))
                                             ->columnSpan(2),
                                     ])
                                     ->columns(3)
@@ -196,13 +196,13 @@ class TreatmentPlansRelationManager extends RelationManager
                             ->columns(4)
                             ->columnSpanFull()
                             ->itemLabel(fn (?array $state): ?string => ($state['tooth_number_fdi'] ?? null) ? "Tooth {$state['tooth_number_fdi']}" : null)
-                            ->addActionLabel('Add Procedure')
+                            ->addActionLabel(__('Add Procedure'))
                             ->collapsible(),
                     ])
                     ->columns(2)
                     ->columnSpanFull()
                     ->itemLabel(fn (?array $state): ?string => $state['name'] ?? null)
-                    ->addActionLabel('Add Phase')
+                    ->addActionLabel(__('Add Phase'))
                     ->collapsible(),
             ]);
     }
@@ -266,12 +266,12 @@ class TreatmentPlansRelationManager extends RelationManager
                         try {
                             $invoice = $service->generateInvoiceFromPlan($record);
                             \Filament\Notifications\Notification::make()
-                                ->title("Invoice {$invoice->invoice_number} Generated Successfully")
+                                ->title(__('Invoice :number Generated Successfully', ['number' => $invoice->invoice_number]))
                                 ->success()
                                 ->send();
                         } catch (\InvalidArgumentException $e) {
                             \Filament\Notifications\Notification::make()
-                                ->title('Invoice Generation Failed')
+                                ->title(__('Invoice Generation Failed'))
                                 ->body($e->getMessage())
                                 ->danger()
                                 ->send();
@@ -316,7 +316,7 @@ class TreatmentPlansRelationManager extends RelationManager
                         ]);
                         
                         \Filament\Notifications\Notification::make()
-                            ->title('Prescription Drafted')
+                            ->title(__('Prescription Drafted'))
                             ->success()
                             ->send();
                     }),

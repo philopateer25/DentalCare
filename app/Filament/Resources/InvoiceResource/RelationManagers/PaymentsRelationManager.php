@@ -27,17 +27,17 @@ class PaymentsRelationManager extends RelationManager
                 Forms\Components\Select::make('payment_method')
                     ->label('Payment Method')
                     ->options([
-                        'cash' => 'Cash',
-                        'card_pos' => 'Credit / Debit Card (POS)',
-                        'instapay' => 'InstaPay / Instant Bank Wire',
-                        'bank_transfer' => 'Bank Transfer / ACH',
-                        'insurance_tpa' => 'Insurance / TPA Direct Reimbursement',
+                        'cash' => __('Cash'),
+                        'card_pos' => __('Credit / Debit Card (POS)'),
+                        'instapay' => __('InstaPay / Instant Bank Wire'),
+                        'bank_transfer' => __('Bank Transfer / ACH'),
+                        'insurance_tpa' => __('Insurance / TPA Direct Reimbursement'),
                     ])
                     ->default('cash')
                     ->required(),
                 Forms\Components\TextInput::make('transaction_reference')
                     ->label('Reference / POS Auth Code / Receipt #')
-                    ->placeholder('e.g. POS-88491, IP-339219'),
+                    ->placeholder(__('e.g. POS-88491, IP-339219')),
                 Forms\Components\DateTimePicker::make('paid_at')
                     ->label('Payment Date & Time')
                     ->default(now())
@@ -68,7 +68,7 @@ class PaymentsRelationManager extends RelationManager
                     ->placeholder('N/A'),
                 Tables\Columns\TextColumn::make('loggedBy.name')
                     ->label('Cashier / Staff')
-                    ->placeholder('System'),
+                    ->placeholder(__('System')),
             ])
             ->headerActions([
                 Tables\Actions\CreateAction::make()

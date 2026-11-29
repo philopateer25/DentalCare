@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ __('Dental chart') }} – {{ trim($patient->first_name.' '.$patient->last_name) }}</title>
+    @include('partials.favicons')
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=dm-sans:400,500,600,700" rel="stylesheet">
     <style>
@@ -43,7 +44,7 @@
 <div class="page">
     <header>
         <div>
-            <div class="brand"><span class="dox">DOX</span><span class="amigo">amigo</span></div>
+            <div class="brand"><span class="dox">{{ __('DOX') }}</span><span class="amigo">{{ __('amigo') }}</span></div>
             <div class="clinic">{{ $practice?->name }}</div>
         </div>
         <div class="meta" style="text-align:end;display:block">
@@ -118,7 +119,7 @@
         </div>
     @endif
 
-    <footer><span>© {{ now()->year }} DOXamigo Clinical Systems</span><span>{{ __('This summary is for the patient\'s information.') }}</span></footer>
+    <footer><span>© {{ now()->year }} {{ __('DOXamigo Clinical Systems') }}</span><span>{{ __('This summary is for the patient\'s information.') }}</span></footer>
 </div>
 </body>
 </html>

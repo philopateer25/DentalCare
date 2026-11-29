@@ -6,25 +6,22 @@ use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\Api\PracticeFeatureController;
 
-Route::get('/', function () {
-    return Inertia::render('Welcome/Welcome');
-})->name('home');
+Route::get('/', \App\Http\Controllers\WelcomeController::class)
+    ->middleware(\App\Http\Middleware\ContentSecurityPolicy::class)
+    ->name('home');
 
 Route::get('/login', fn () => redirect()->route('filament.admin.auth.login'))->name('login');
-Route::get('/register', fn () => redirect('/quick-login'));
-Route::get('/auth/Register', fn () => redirect('/quick-login'));
-Route::get('/auth/Login', fn () => redirect('/quick-login'));
+Route::get('/register', fn () => redirect()->route('filament.admin.auth.login'));
+Route::get('/auth/Register', fn () => redirect()->route('filament.admin.auth.login'));
+Route::get('/auth/Login', fn () => redirect()->route('filament.admin.auth.login'));
 
-Route::get('/quick-login', function (\Illuminate\Http\Request $request) {
-    $user = \App\Models\User::where('email', 'admin@clinic.com')->first() 
-        ?? \App\Models\User::where('email', 'doctor@dentalcare.com')->first()
-        ?? \App\Models\User::first();
-    auth()->login($user);
-    $request->session()->regenerate();
-    
-    $redirect = $request->query('redirect', '/admin/1/patients/1');
-    return redirect($redirect);
-})->name('quick-login');
+Route::post('/logout', function (\Illuminate\Http\Request $request) {
+    \Illuminate\Support\Facades\Auth::guard('web')->logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect()->route('filament.admin.auth.login');
+})->middleware('auth')->name('logout');
 
 // Clinic Onboarding Routes
 Route::middleware('auth')->group(function () {

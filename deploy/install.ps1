@@ -488,6 +488,11 @@ if ($RetryCount -ge $MaxRetries) {
     Write-Host "      WARNING: Database seeding timed out. You may need to run it manually." -ForegroundColor Yellow
 } else {
     Write-Host "      Database initialized successfully!" -ForegroundColor Green
+    # The production seeder generates the first admin's password and prints it once.
+    $SeedResult -split "`n" | Where-Object { $_ -match "INITIAL ADMIN" } | ForEach-Object {
+        Write-Host ("      " + $_.Trim()) -ForegroundColor Yellow
+    }
+    Write-Host "      Save these credentials now. Change the password after first login." -ForegroundColor Yellow
 }
 
 

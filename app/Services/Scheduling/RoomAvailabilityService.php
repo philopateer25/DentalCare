@@ -177,11 +177,11 @@ class RoomAvailabilityService
         return [
             'id' => $record->id,
             'title' => $record->title,
-            'category' => MaintenanceRecord::CATEGORIES[$record->category] ?? $record->category,
+            'category' => __(MaintenanceRecord::CATEGORIES[$record->category] ?? $record->category),
             'equipment_name' => $record->equipment_name,
             'unavailable_items' => $record->unavailable_items,
             'impact' => $record->impact,
-            'impact_label' => MaintenanceRecord::IMPACTS[$record->impact] ?? $record->impact,
+            'impact_label' => __(MaintenanceRecord::IMPACTS[$record->impact] ?? $record->impact),
             'status' => $record->status,
             'starts_at' => $record->starts_at?->toIso8601String(),
             'ends_at' => $record->ends_at?->toIso8601String(),

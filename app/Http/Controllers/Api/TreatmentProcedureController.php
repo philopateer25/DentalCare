@@ -96,7 +96,7 @@ class TreatmentProcedureController extends Controller
         });
 
         return response()->json([
-            'message' => 'Completed',
+            'message' => __('Completed'),
             'procedure' => $procedure->fresh(),
             'condition' => OdontogramRules::conditionAfterProcedure($procedure->procedureCode?->code),
         ]);

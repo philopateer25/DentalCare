@@ -39,7 +39,7 @@ class ProcedureCompletedNotification extends Notification
             'procedure_name' => $procedureName,
             'practice_id' => $practiceId,
             'patient_name' => $patientName,
-            'title' => 'Procedure Completed',
+            'title' => __('Procedure Completed'),
             'message' => $msg,
             'dedup_key' => "procedure_completed_{$this->procedure->id}",
         ];
@@ -55,7 +55,7 @@ class ProcedureCompletedNotification extends Notification
         $data = $this->toArray($notifiable);
         return (new WebPushMessage)
             ->title($data['title'])
-            ->icon('/images/icon-512x512.png')
+            ->icon('/images/icons/icon-192.png')
             ->body($data['message']);
     }
 }

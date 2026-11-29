@@ -74,14 +74,14 @@ class AppointmentsCalendarWidget extends Widget
         $user = auth()->user();
 
         if ($this->isDoctorOnly()) {
-            return 'My Appointments Calendar';
+            return __('My Appointments Calendar');
         }
 
         if ($user && $user->hasRole('secretary') && ! $user->hasAnyRole(['clinic_admin', 'super_admin', 'developer'])) {
-            return 'Reception & Clinic Calendar';
+            return __('Reception & Clinic Calendar');
         }
 
-        return 'Clinic Appointments Calendar';
+        return __('Clinic Appointments Calendar');
     }
 
     /** Static config handed to React via a data attribute. */
@@ -94,7 +94,7 @@ class AppointmentsCalendarWidget extends Widget
             'isDoctorOnly' => $this->isDoctorOnly(),
             'currentUserId' => auth()->id(),
             'canBook' => true,
-            'statuses' => self::STATUSES,
+            'statuses' => \App\Services\LanguageHelper::labels(self::STATUSES),
             'transitions' => self::TRANSITIONS,
             'locale' => app()->getLocale(),
             'urls' => [
@@ -222,7 +222,7 @@ class AppointmentsCalendarWidget extends Widget
 
                 return [
                     'id' => 'm-'.$m->id,
-                    'title' => ($m->closesRoom() ? 'Closed: ' : 'Maintenance: ').$m->title,
+                    'title' => ($m->closesRoom() ? __('Closed') : __('Maintenance')).': '.$m->title,
                     'start' => $m->starts_at->toIso8601String(),
                     'end' => $m->ends_at->toIso8601String(),
                     'display' => 'background',
@@ -231,7 +231,7 @@ class AppointmentsCalendarWidget extends Widget
                         'kind' => 'maintenance',
                         'maintenanceId' => $m->id,
                         'impact' => $m->impact,
-                        'impactLabel' => MaintenanceRecord::IMPACTS[$m->impact] ?? $m->impact,
+                        'impactLabel' => __(MaintenanceRecord::IMPACTS[$m->impact] ?? $m->impact),
                         'rooms' => $rooms,
                         'equipment' => $m->equipment_name,
                         'unavailable' => $m->unavailable_items,
@@ -287,7 +287,7 @@ class AppointmentsCalendarWidget extends Widget
         $operatory = Operatory::whereHas('branch', fn ($q) => $q->where('practice_id', $practiceId))->find($data['operatory_id'] ?? null);
 
         if (! $patient || ! $doctor || ! $operatory || empty($data['start'])) {
-            return ['ok' => false, 'message' => 'Please choose a patient, doctor, room and time.'];
+            return ['ok' => false, 'message' => __('Please choose a patient, doctor, room and time.')];
         }
 
         $start = RoomAvailabilityService::parse($data['start']);
@@ -296,7 +296,7 @@ class AppointmentsCalendarWidget extends Widget
             : $start->copy()->addMinutes(max(5, (int) ($data['duration'] ?? 30)));
 
         if ($end->lte($start)) {
-            return ['ok' => false, 'message' => 'End time must be after the start time.'];
+            return ['ok' => false, 'message' => __('End time must be after the start time.')];
         }
 
         if ($blocked = $this->guard($practiceId, $operatory->id, $start, $end, $doctor->id, null, $acknowledged)) {
@@ -315,7 +315,7 @@ class AppointmentsCalendarWidget extends Widget
             'status' => 'booked',
         ]);
 
-        return ['ok' => true, 'message' => 'Appointment booked', 'id' => $appointment->id];
+        return ['ok' => true, 'message' => __('Appointment booked'), 'id' => $appointment->id];
     }
 
     #[Renderless]
@@ -326,7 +326,7 @@ class AppointmentsCalendarWidget extends Widget
         $endAt = RoomAvailabilityService::parse($end);
 
         if ($endAt->lte($startAt)) {
-            return ['ok' => false, 'message' => 'End time must be after the start time.'];
+            return ['ok' => false, 'message' => __('End time must be after the start time.')];
         }
 
         if ($blocked = $this->guard($this->practiceId(), (int) $appointment->operatory_id, $startAt, $endAt, (int) $appointment->doctor_id, $appointment->id, $acknowledged)) {
@@ -335,7 +335,7 @@ class AppointmentsCalendarWidget extends Widget
 
         $appointment->update(['start_time' => $startAt, 'end_time' => $endAt]);
 
-        return ['ok' => true, 'message' => 'Appointment moved to '.$startAt->format('D d M, h:i A')];
+        return ['ok' => true, 'message' => __('Appointment moved to :time', ['time' => $startAt->translatedFormat('D d M, h:i A')])];
     }
 
     #[Renderless]
@@ -344,12 +344,12 @@ class AppointmentsCalendarWidget extends Widget
         $appointment = $this->ownedAppointment($id);
 
         if (! in_array($status, self::TRANSITIONS[$appointment->status] ?? [], true)) {
-            return ['ok' => false, 'message' => 'That status change is not allowed.'];
+            return ['ok' => false, 'message' => __('That status change is not allowed.')];
         }
 
         $appointment->update(['status' => $status]);
 
-        return ['ok' => true, 'message' => 'Status updated to '.(self::STATUSES[$status] ?? $status)];
+        return ['ok' => true, 'message' => __('Status updated to :status', ['status' => __(self::STATUSES[$status] ?? $status)])];
     }
 
     protected function ownedAppointment(int $id): Appointment

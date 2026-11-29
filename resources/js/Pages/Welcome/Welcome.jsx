@@ -3,6 +3,7 @@ import { Head } from '@inertiajs/react';
 import {
     Activity,
     ArrowRight,
+    Bell,
     Building2,
     Calculator,
     CalendarClock,
@@ -10,6 +11,7 @@ import {
     Check,
     ChevronDown,
     Clock,
+    Coins,
     DatabaseBackup,
     FileText,
     FlaskConical,
@@ -49,7 +51,8 @@ import { __ } from '../../i18n';
 const NAV = [
     { href: '#product', label: __("Product") },
     { href: '#modules', label: __("Modules") },
-    { href: '#pricing', label: __("Pricing") },
+    { href: '#scale', label: __("Clinics & groups") },
+    { href: '#pricing', label: __("Plans") },
     { href: '#security', label: __("Security") },
     { href: '#faq', label: __("FAQ") },
 ];
@@ -138,26 +141,64 @@ const MODULES = [
     { icon: Package, title: __("Inventory"), text: __("Batches, consumption per procedure and low-stock alerts before you run out.") },
     { icon: Users, title: __("Staff & commissions"), text: __("Gross, net or tiered doctor splits flowing straight into payroll slips.") },
     { icon: Mic, title: __("AI voice notes"), text: __("Dictate chairside notes and keep both hands on the patient.") },
+    { icon: FileText, title: __("Prescriptions & printouts"), text: __("Branded prescriptions, dental charts and invoices ready to print or send as PDF.") },
+    { icon: TrendingUp, title: __("Analytics & branch reports"), text: __("Production, collections, receivables and patients for the whole group or one branch.") },
+    { icon: Bell, title: __("Live notifications"), text: __("Appointment, invoice, procedure and low-stock alerts pushed straight to your browser.") },
+];
+
+/** One patient visit, end to end — mirrors the real appointment and finance flow. */
+const VISIT_FLOW = [
+    { icon: MessageCircle, title: __("Booked"), text: __("By WhatsApp or at the desk, with a confirmation") },
+    { icon: User, title: __("Arrived"), text: __("Reception checks the patient into the live queue") },
+    { icon: Stethoscope, title: __("In chair"), text: __("The doctor charts findings and the treatment plan") },
+    { icon: Receipt, title: __("Invoiced"), text: __("Completed procedures land on the invoice by themselves") },
+    { icon: Wallet, title: __("Paid"), text: __("Cash, card, InstaPay, insurance or installments") },
+    { icon: Coins, title: __("Commission"), text: __("The doctor’s share is calculated for payroll") },
+];
+
+/** Clinic sizes DOXamigo is positioned for. */
+const SCALE = [
+    {
+        icon: Smile,
+        title: __("Solo clinic"),
+        text: __("One or two chairs and a small team that needs to move off paper fast."),
+        points: [__("Dental chart, appointments and billing"), __("Patient files and printouts"), __("Up and running in your first month")],
+    },
+    {
+        icon: Users,
+        title: __("Multi-chair practice"),
+        text: __("Several doctors, a busy reception and real numbers to manage."),
+        points: [__("Chair and room scheduling with no double booking"), __("Doctor commissions and payroll"), __("Insurance, labs and inventory")],
+    },
+    {
+        icon: Building2,
+        title: __("Multi-branch group"),
+        text: __("Clinics across cities or countries, run from one owner’s view."),
+        points: [__("Reports for every branch or the whole group"), __("Role-based access for every staff member"), __("EGP, SAR, AED and USD")],
+    },
+];
+
+const FACTS = [
+    { value: '12', label: __("connected modules") },
+    { value: '6', label: __("staff roles with their own access") },
+    { value: '4', label: __("currencies: EGP, SAR, AED, USD") },
+    { value: '2', label: __("languages, with full right-to-left Arabic") },
 ];
 
 const PLANS = [
     {
         name: 'amigo',
         tone: 'teal',
-        monthly: 40,
-        yearly: 450,
-        demo: 7,
-        chairs: '2',
+        fit: __("For a solo clinic getting started"),
+        chairs: __("Up to 2"),
         xray: '—',
         features: { '3D model': false, Finance: false, Insurance: true, Inventory: false, 'Online Doc': true, Staff: true, WhatsApp: false, 'AI integration': false },
     },
     {
         name: 'amigo Pro',
         tone: 'blue',
-        monthly: 55,
-        yearly: 550,
-        demo: 10,
-        chairs: '3 (+1: $15)',
+        fit: __("For a growing clinic with a full team"),
+        chairs: __("3, expandable"),
         xray: '1',
         featured: true,
         features: { '3D model': false, Finance: true, Insurance: true, Inventory: false, 'Online Doc': true, Staff: true, WhatsApp: true, 'AI integration': false },
@@ -165,11 +206,9 @@ const PLANS = [
     {
         name: 'amigo Ultra',
         tone: 'red',
-        monthly: 60,
-        yearly: 600,
-        demo: 10,
-        chairs: '5 (+1: $20)',
-        xray: '3 (+1: $10)',
+        fit: __("For advanced multi-chair clinics"),
+        chairs: __("5, expandable"),
+        xray: __("3, expandable"),
         features: { '3D model': true, Finance: true, Insurance: true, Inventory: true, 'Online Doc': true, Staff: true, WhatsApp: true, 'AI integration': true },
     },
 ];
@@ -202,11 +241,13 @@ const STEPS = [
 
 const FAQ = [
     { q: __("Can I see DOXamigo before I pay anything?"), a: __("Yes. Book a free demo on WhatsApp and we’ll walk you through DOXamigo with sample clinic data, using the screens your team would use every day.") },
-    { q: __("How does the first month work?"), a: __("The first month is a low-cost demo of your chosen plan with no installation needed. After that you pay the package price plus a one-time installation fee and team training.") },
+    { q: __("How much does DOXamigo cost?"), a: __("It depends on your plan, how many chairs and X-ray PCs you run, and how many branches you have. Message us on WhatsApp with your clinic’s size and we’ll send you a quote.") },
+    { q: __("How does the first month work?"), a: __("You start on a demo version of your chosen plan for one month, with no installation needed. After that we install DOXamigo at your clinic and train your team.") },
+    { q: __("Can DOXamigo run several branches?"), a: __("Yes. Each branch has its own chairs, rooms and appointments, and owners can see reports for one branch or the whole group. Tell us about your group and we’ll plan the rollout with you.") },
     { q: __("Is training included?"), a: __("Yes. After the first month we install DOXamigo at your clinic and train your whole team — doctors, reception and accounts — with follow-up support from the DOXamigo team.") },
     { q: __("Does it work in Arabic?"), a: __("Yes. Every screen is available in Arabic and English, with full right-to-left layout. Each team member can choose their own language.") },
     { q: __("Where is my clinic’s data stored?"), a: __("On a server inside your clinic, protected by encrypted backups and a mirrored drive. You stay in control of your patient data.") },
-    { q: __("Can I add more chairs later?"), a: __("Yes. Pro clinics can add chairs for $15 each per month, and Ultra clinics for $20 each. Ultra can also add X-ray PCs for $10 each.") },
+    { q: __("Can I add more chairs later?"), a: __("Yes. Pro and Ultra clinics can add chairs at any time, and Ultra clinics can add more X-ray PCs. We’ll include them in your quote.") },
     { q: __("Which payment methods can I record?"), a: __("Cash, InstaPay, POS card, bank transfer, insurance / TPA and installment plans, in EGP, SAR, AED or USD.") },
 ];
 
@@ -220,7 +261,7 @@ function demoHref(contact, plan = null) {
     if (contact?.whatsapp) {
         const text = encodeURIComponent(
             plan
-                ? `Hello DOXamigo, I would like to book a free demo of the ${plan} plan for my clinic.`
+                ? `Hello DOXamigo, I would like a demo and a quote for the ${plan} plan for my clinic.`
                 : 'Hello DOXamigo, I would like to book a free demo for my clinic.',
         );
         return { href: `https://wa.me/${contact.whatsapp}?text=${text}`, external: true };
@@ -466,11 +507,11 @@ function Hero({ demo }) {
                         href="#pricing"
                         className={`group inline-flex min-h-12 items-center gap-1.5 rounded-full px-6 text-base font-semibold text-brand-blue hover:bg-brand-blue/5 ${focusRing}`}
                     >
-                        {__("See plans from $40/month")}
+                        {__("Compare plans")}
                         <ArrowRight className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5 rtl:-scale-x-100" aria-hidden="true" />
                     </a>
                 </div>
-                <p data-reveal data-reveal-delay="3" className="mt-4 text-sm text-slate-600">{__("Free walkthrough on WhatsApp · First month from $7 · No installation needed to start")}</p>
+                <p data-reveal data-reveal-delay="3" className="mt-4 text-sm text-slate-600">{__("Free walkthrough on WhatsApp · From solo clinics to multi-branch groups · No installation needed to start")}</p>
 
                 <div data-reveal="zoom" data-reveal-delay="4" className="relative mx-auto mt-16 max-w-5xl">
                     <div aria-hidden="true" className="absolute -inset-x-6 -bottom-6 top-10 -z-10 rounded-[2.5rem] bg-gradient-to-l from-brand-blue to-brand-teal opacity-90" />
@@ -703,43 +744,110 @@ function HowItWorks() {
     );
 }
 
+function VisitFlow() {
+    return (
+        <section className="py-20 sm:py-28" aria-labelledby="flow-title">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6">
+                <SectionHeading
+                    eyebrow={__("One visit, start to finish")}
+                    title={<span id="flow-title">{__("From the first message to the doctor’s commission")}</span>}
+                    lead={__("Every step of a patient visit is connected, so your team never re-types what the last person already entered.")}
+                />
+                <ol className="relative mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+                    {VISIT_FLOW.map(({ icon: Icon, title, text }, i) => (
+                        <li key={title} data-reveal data-reveal-delay={i % 4} className="relative rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-900/10">
+                            <div className="flex items-center gap-3">
+                                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-l from-brand-blue to-brand-teal text-white">
+                                    <Icon className="h-5 w-5" aria-hidden="true" />
+                                </span>
+                                <span className="text-sm font-semibold text-slate-500">{String(i + 1).padStart(2, '0')}</span>
+                            </div>
+                            <h3 className="mt-4 text-lg font-semibold text-brand-ink">{title}</h3>
+                            <p className="mt-1.5 text-[0.95rem] leading-relaxed text-slate-600">{text}</p>
+                        </li>
+                    ))}
+                </ol>
+            </div>
+        </section>
+    );
+}
+
+function Scale({ demo }) {
+    return (
+        <section id="scale" className="scroll-mt-20 bg-brand-ink py-20 text-white sm:py-28" aria-labelledby="scale-title">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6">
+                <div data-reveal className="max-w-3xl">
+                    <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5fd3bd]">{__("Built to scale")}</p>
+                    <h2 id="scale-title" className="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-[2.6rem] sm:leading-[1.1]">
+                        {__("From a single chair to a dental group across the region")}
+                    </h2>
+                    <p className="mt-4 text-lg leading-relaxed text-slate-300">
+                        {__("Start with one clinic and add chairs, doctors and branches as you grow. Your patients, history and numbers move with you.")}
+                    </p>
+                </div>
+                <ul className="mt-14 grid gap-6 md:grid-cols-3">
+                    {SCALE.map(({ icon: Icon, title, text, points }, i) => (
+                        <li key={title} data-reveal data-reveal-delay={i} className="flex flex-col rounded-3xl bg-white/[0.06] p-8 ring-1 ring-white/10">
+                            <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10">
+                                <Icon className="h-6 w-6" aria-hidden="true" />
+                            </span>
+                            <h3 className="mt-5 text-xl font-semibold">{title}</h3>
+                            <p className="mt-2 leading-relaxed text-slate-300">{text}</p>
+                            <ul className="mt-6 space-y-3 border-t border-white/10 pt-6">
+                                {points.map((p) => (
+                                    <li key={p} className="flex gap-2.5 text-[0.95rem] text-white/90">
+                                        <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#5fd3bd]" aria-hidden="true" />
+                                        {p}
+                                    </li>
+                                ))}
+                            </ul>
+                        </li>
+                    ))}
+                </ul>
+                <dl className="mt-16 grid gap-8 border-t border-white/10 pt-12 sm:grid-cols-2 lg:grid-cols-4">
+                    {FACTS.map(({ value, label }) => (
+                        <div key={label} data-reveal>
+                            <dt className="sr-only">{label}</dt>
+                            <dd>
+                                <span className="block bg-gradient-to-l from-[#7f9be0] to-[#5fd3bd] bg-clip-text text-5xl font-bold tracking-tight text-transparent">{value}</span>
+                                <span className="mt-2 block text-slate-300">{label}</span>
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
+                <div data-reveal className="mt-14 flex flex-col items-start gap-4 rounded-3xl bg-gradient-to-l from-brand-blue to-brand-teal p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+                    <div>
+                        <h3 className="text-2xl font-bold text-balance">{__("Running a dental group or chain?")}</h3>
+                        <p className="mt-2 max-w-xl text-white/90">{__("Talk to the DOXamigo owners directly. We’ll plan the rollout, training and pricing around your branches.")}</p>
+                    </div>
+                    <ExtLink
+                        {...demo}
+                        className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-white px-7 text-base font-semibold text-brand-blue shadow-lg transition hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                        <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                        {__("Talk to the owners")}
+                    </ExtLink>
+                </div>
+            </div>
+        </section>
+    );
+}
+
 function Pricing({ contact }) {
-    const [yearly, setYearly] = useState(false);
     return (
         <section id="pricing" className="scroll-mt-20 py-20 sm:py-28" aria-labelledby="pricing-title">
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
                 <div data-reveal className="mx-auto max-w-2xl text-center">
-                    <Eyebrow>{__("Plans & pricing")}</Eyebrow>
+                    <Eyebrow>{__("Plans")}</Eyebrow>
                     <h2 id="pricing-title" className="mt-3 text-3xl font-bold tracking-tight text-brand-ink text-balance sm:text-[2.6rem] sm:leading-[1.1]">
-                        {__("Simple plans that grow with your clinic")}
+                        {__("A plan for every size of clinic")}
                     </h2>
                     <p className="mt-4 text-lg leading-relaxed text-slate-600">
-                        <strong className="font-semibold text-brand-blue">{__("First month:")}</strong> {__("demo version, no installation needed.")}{' '}
-                        <strong className="font-semibold text-brand-blue">{__("Then:")}</strong> {__("package price + installation fee + training.")}
+                        {__("Every clinic is different, so we price each one around its chairs, X-ray PCs and branches. Pick the plan that sounds like you and we’ll send a quote.")}
                     </p>
                 </div>
 
-                <div className="mt-10 flex justify-center">
-                    <div role="group" aria-label={__("Billing period")} className="inline-flex rounded-full bg-slate-900/5 p-1">
-                        {[
-                            { v: false, l: 'Monthly' },
-                            { v: true, l: 'Yearly' },
-                        ].map(({ v, l }) => (
-                            <button
-                                key={l}
-                                type="button"
-                                aria-pressed={yearly === v}
-                                onClick={() => setYearly(v)}
-                                className={`min-h-10 rounded-full px-5 text-sm font-semibold transition ${focusRing} ${yearly === v ? 'bg-white text-brand-ink shadow-sm' : 'text-slate-600 hover:text-brand-ink'
-                                    }`}
-                            >
-                                {l}
-                            </button>
-                        ))}
-                    </div>
-                </div>
-
-                <ul className="mt-12 grid items-start gap-6 lg:grid-cols-3">
+                <ul className="mt-14 grid items-start gap-6 lg:grid-cols-3">
                     {PLANS.map((plan, i) => {
                         const t = TONES[plan.tone];
                         return (
@@ -754,21 +862,9 @@ function Pricing({ contact }) {
                                     {plan.featured && <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold">{__("Most popular")}</span>}
                                 </div>
                                 <div className="p-7">
-                                    <div className="flex items-end justify-between gap-4">
-                                        <p>
-                                            <span className="text-5xl font-bold tracking-tight text-brand-ink">${yearly ? plan.yearly : plan.monthly}</span>
-                                            <span className="ms-1 text-slate-600">/{yearly ? 'year' : 'month'}</span>
-                                        </p>
-                                        <p className="rounded-2xl bg-brand-teal/10 px-3 py-2 text-end text-sm text-brand-teal-ink">
-                                            {__("First month")}
-                                            <span className="block text-lg font-bold">${plan.demo} {__("demo")}</span>
-                                        </p>
-                                    </div>
-                                    <p className="mt-1 text-sm text-slate-600">
-                                        {yearly ? `or $${plan.monthly}/month` : `or $${plan.yearly}/year`}
-                                    </p>
+                                    <p className="text-lg font-semibold text-brand-ink">{plan.fit}</p>
 
-                                    <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-200 pt-5 text-sm">
+                                    <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-slate-200 pt-5 text-sm">
                                         <div>
                                             <dt className="text-slate-600">{__("Chairs")}</dt>
                                             <dd className="font-semibold text-brand-ink">{plan.chairs}</dd>
@@ -797,10 +893,11 @@ function Pricing({ contact }) {
 
                                     <ExtLink
                                         {...demoHref(contact, plan.name)}
-                                        className={`mt-7 flex min-h-12 items-center justify-center rounded-full text-base font-semibold transition ${focusRing} ${plan.featured ? 'bg-brand-blue text-white hover:bg-[#2f4c90]' : 'bg-slate-900/5 text-brand-ink hover:bg-slate-900/10'
+                                        className={`mt-7 flex min-h-12 items-center justify-center gap-2 rounded-full text-base font-semibold transition ${focusRing} ${plan.featured ? 'bg-brand-blue text-white hover:bg-[#2f4c90]' : 'bg-slate-900/5 text-brand-ink hover:bg-slate-900/10'
                                             }`}
                                     >
-                                        {__("Book a demo of")} {plan.name}
+                                        <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                                        {__("Get a quote")}
                                     </ExtLink>
                                 </div>
                             </li>
@@ -808,22 +905,9 @@ function Pricing({ contact }) {
                     })}
                 </ul>
 
-                <div data-reveal className="mx-auto mt-12 max-w-xl">
-                    <h3 className="text-lg font-semibold text-brand-ink">{__("Add-ons")}</h3>
-                    <dl className="mt-3 divide-y divide-slate-200 text-[0.95rem]">
-                        {[
-                            ['Extra chair (Pro)', '$15'],
-                            ['Extra chair (Ultra)', '$20'],
-                            ['Extra X-ray PC (Ultra)', '$10'],
-                        ].map(([k, v]) => (
-                            <div key={k} className="flex justify-between py-3">
-                                <dt className="text-slate-700">{k}</dt>
-                                <dd className="font-semibold text-brand-blue">{v}<span className="font-normal text-slate-500">{__("/month")}</span></dd>
-                            </div>
-                        ))}
-                    </dl>
-                    <p className="mt-3 text-sm text-slate-500">{__("All prices in USD.")}</p>
-                </div>
+                <p data-reveal className="mx-auto mt-10 max-w-2xl text-center text-slate-600">
+                    {__("Every plan starts with a one-month demo version — no installation needed. After that we install DOXamigo at your clinic and train your team.")}
+                </p>
             </div>
         </section>
     );
@@ -934,7 +1018,7 @@ function Contact({ contact, demo }) {
                             <MessageCircle className="h-5 w-5" aria-hidden="true" />
                             {__("Book your free demo")}
                         </ExtLink>
-                        <p className="mt-3 text-sm text-white/85">{__("No commitment · First month from $7 · Arabic & English support")}</p>
+                        <p className="mt-3 text-sm text-white/85">{__("No commitment · Quotes for single clinics and groups · Arabic & English support")}</p>
                     </div>
                     {items.length > 0 && (
                         <ul className="space-y-3">
@@ -1035,8 +1119,10 @@ export default function Welcome({ contact = {} }) {
                     <Hero demo={demo} />
                     <Problems />
                     <Reasons />
+                    <VisitFlow />
                     <Showcase demo={demo} />
                     <Roles />
+                    <Scale demo={demo} />
                     <Modules />
                     <HowItWorks />
                     <Pricing contact={contact} />

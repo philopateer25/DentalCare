@@ -92,12 +92,12 @@ class DashboardCalendarWidget extends BaseWidget
                     ->label('Chair / Room')
                     ->badge()
                     ->color('gray')
-                    ->placeholder('Unassigned'),
+                    ->placeholder(__('Unassigned')),
 
                 Tables\Columns\TextColumn::make('chief_complaint')
                     ->label('Procedure / Reason')
                     ->limit(35)
-                    ->placeholder('General Consultation'),
+                    ->placeholder(__('General Consultation')),
 
                 Tables\Columns\TextColumn::make('status')
                     ->label('Status')
@@ -124,14 +124,14 @@ class DashboardCalendarWidget extends BaseWidget
             ->filters([
                 Tables\Filters\SelectFilter::make('time_frame')
                     ->label('Calendar Period')
-                    ->placeholder('All Time (All Records)')
+                    ->placeholder(__('All Time (All Records)'))
                     ->options([
-                        'all' => 'All Records (Full History & Future)',
-                        'today' => 'Today (' . Carbon::today()->format('d M') . ')',
-                        'tomorrow' => 'Tomorrow (' . Carbon::tomorrow()->format('d M') . ')',
-                        'this_week' => 'This Week',
-                        'upcoming' => 'All Upcoming',
-                        'past' => 'Past Appointments',
+                        'all' => __('All Records (Full History & Future)'),
+                        'today' => __('Today') . ' (' . Carbon::today()->translatedFormat('d M') . ')',
+                        'tomorrow' => __('Tomorrow') . ' (' . Carbon::tomorrow()->translatedFormat('d M') . ')',
+                        'this_week' => __('This Week'),
+                        'upcoming' => __('All Upcoming'),
+                        'past' => __('Past Appointments'),
                     ])
                     ->default('today')
                     ->query(function (Builder $query, array $data) {
@@ -152,7 +152,7 @@ class DashboardCalendarWidget extends BaseWidget
 
                 Tables\Filters\SelectFilter::make('doctor_id')
                     ->label('Doctor')
-                    ->placeholder('All Doctors')
+                    ->placeholder(__('All Doctors'))
                     ->options(fn () => User::where('practice_id', \Filament\Facades\Filament::getTenant()?->id ?? auth()->user()?->practice_id)
                         ->whereHas('roles', fn ($rq) => $rq->where('name', 'doctor'))
                         ->pluck('name', 'id')
@@ -169,14 +169,14 @@ class DashboardCalendarWidget extends BaseWidget
 
                 Tables\Filters\SelectFilter::make('status')
                     ->label('Status')
-                    ->placeholder('All Statuses')
+                    ->placeholder(__('All Statuses'))
                     ->options([
-                        'booked' => 'Booked',
-                        'arrived' => 'Arrived (Waiting)',
-                        'in_chair' => 'In Chair (Active)',
-                        'completed' => 'Completed',
-                        'cancelled' => 'Cancelled',
-                        'no_show' => 'No Show',
+                        'booked' => __('Booked'),
+                        'arrived' => __('Arrived (Waiting)'),
+                        'in_chair' => __('In Chair (Active)'),
+                        'completed' => __('Completed'),
+                        'cancelled' => __('Cancelled'),
+                        'no_show' => __('No Show'),
                     ])
                     ->query(function (Builder $query, array $data) {
                         if (! empty($data['value'])) {
@@ -193,7 +193,7 @@ class DashboardCalendarWidget extends BaseWidget
                     ->visible(fn (Appointment $record) => $record->status === 'booked')
                     ->action(function (Appointment $record) {
                         $record->update(['status' => 'arrived']);
-                        Notification::make()->title('Patient marked as arrived in waiting room')->success()->send();
+                        Notification::make()->title(__('Patient marked as arrived in waiting room'))->success()->send();
                     }),
 
                 // Quick transition: Arrived -> In Chair
@@ -204,7 +204,7 @@ class DashboardCalendarWidget extends BaseWidget
                     ->visible(fn (Appointment $record) => $record->status === 'arrived')
                     ->action(function (Appointment $record) {
                         $record->update(['status' => 'in_chair']);
-                        Notification::make()->title('Patient seated in chair for treatment')->success()->send();
+                        Notification::make()->title(__('Patient seated in chair for treatment'))->success()->send();
                     }),
 
                 // Quick transition: In Chair -> Completed
@@ -215,7 +215,7 @@ class DashboardCalendarWidget extends BaseWidget
                     ->visible(fn (Appointment $record) => $record->status === 'in_chair')
                     ->action(function (Appointment $record) {
                         $record->update(['status' => 'completed']);
-                        Notification::make()->title('Appointment marked as completed')->success()->send();
+                        Notification::make()->title(__('Appointment marked as completed'))->success()->send();
                     }),
 
                 Tables\Actions\EditAction::make()
@@ -270,18 +270,18 @@ class DashboardCalendarWidget extends BaseWidget
                         Forms\Components\Select::make('duration_minutes')
                             ->label('Visit Duration')
                             ->options([
-                                '15' => '15 minutes',
-                                '30' => '30 minutes (Standard)',
-                                '45' => '45 minutes',
-                                '60' => '1 hour',
-                                '90' => '1.5 hours',
+                                '15' => __('15 minutes'),
+                                '30' => __('30 minutes (Standard)'),
+                                '45' => __('45 minutes'),
+                                '60' => __('1 hour'),
+                                '90' => __('1.5 hours'),
                             ])
                             ->default('30')
                             ->required(),
 
                         Forms\Components\TextInput::make('chief_complaint')
                             ->label('Reason / Chief Complaint')
-                            ->placeholder('e.g. Toothache, Scaling, Routine Checkup')
+                            ->placeholder(__('e.g. Toothache, Scaling, Routine Checkup'))
                             ->maxLength(255),
                     ])
                     ->action(function (array $data) use ($practiceId, $user, $isDoctorOnly): void {
@@ -305,7 +305,7 @@ class DashboardCalendarWidget extends BaseWidget
                         ]);
 
                         Notification::make()
-                            ->title('Appointment Booked Successfully')
+                            ->title(__('Appointment Booked Successfully'))
                             ->success()
                             ->send();
                     }),
@@ -316,8 +316,8 @@ class DashboardCalendarWidget extends BaseWidget
                     ->color('gray')
                     ->url(\App\Filament\Resources\AppointmentResource::getUrl('index')),
             ])
-            ->emptyStateHeading('No Appointments Found')
-            ->emptyStateDescription('There are no appointments scheduled for this period. Use the period filter above or click "Book Appointment" to add one.')
+            ->emptyStateHeading(__('No Appointments Found'))
+            ->emptyStateDescription(__('There are no appointments scheduled for this period. Use the period filter above or click "Book Appointment" to add one.'))
             ->emptyStateIcon('heroicon-o-calendar-days')
             ->poll('30s')
             ->paginated([10, 25, 50])

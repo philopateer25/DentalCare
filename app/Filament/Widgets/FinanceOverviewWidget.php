@@ -27,20 +27,20 @@ class FinanceOverviewWidget extends BaseWidget
         $outstanding = $service->getOutstandingBalance($practiceId);
 
         return [
-            Stat::make('Gross Production', CurrencyHelper::format($grossProduction))
-                ->description('Sum of all issued procedure invoices')
+            Stat::make(__('Gross Production'), CurrencyHelper::format($grossProduction))
+                ->description(__('Sum of all issued procedure invoices'))
                 ->icon('heroicon-o-document-chart-bar')
                 ->color('primary')
                 ->url(\App\Filament\Resources\InvoiceResource::getUrl('index')),
 
-            Stat::make('Collections This Month', CurrencyHelper::format($collections))
-                ->description('Collected revenue in current month')
+            Stat::make(__('Collections This Month'), CurrencyHelper::format($collections))
+                ->description(__('Collected revenue in current month'))
                 ->icon('heroicon-o-banknotes')
                 ->color('success')
                 ->url(\App\Filament\Resources\PaymentResource::getUrl('index', ['tableFilters[mtd][isActive]' => 1])),
 
-            Stat::make('Outstanding AR Balance', CurrencyHelper::format($outstanding))
-                ->description('Unpaid balance due on active invoices')
+            Stat::make(__('Outstanding AR Balance'), CurrencyHelper::format($outstanding))
+                ->description(__('Unpaid balance due on active invoices'))
                 ->icon('heroicon-o-exclamation-circle')
                 ->color($outstanding > 0 ? 'warning' : 'success')
                 ->url(\App\Filament\Resources\InvoiceResource::getUrl('index', ['tableFilters[unsettled][isActive]' => 1])),

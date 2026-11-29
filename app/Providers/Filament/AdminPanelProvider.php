@@ -52,18 +52,23 @@ class AdminPanelProvider extends PanelProvider
             ->databaseNotifications()
             ->databaseNotificationsPolling('30s')
             ->navigationGroups([
-                'Clinical Management',
-                'Finance & Treasury',
-                'Lab & Prosthetics',
-                'Insurance & Claims',
-                'Staff & HR Management',
-                'Clinic Operations',
-                'Settings',
+                \Filament\Navigation\NavigationGroup::make(fn (): string => __('Clinical Management')),
+                \Filament\Navigation\NavigationGroup::make(fn (): string => __('Finance & Treasury')),
+                \Filament\Navigation\NavigationGroup::make(fn (): string => __('Lab & Prosthetics')),
+                \Filament\Navigation\NavigationGroup::make(fn (): string => __('Insurance & Claims')),
+                \Filament\Navigation\NavigationGroup::make(fn (): string => __('Staff & HR Management')),
+                \Filament\Navigation\NavigationGroup::make(fn (): string => __('Clinic Operations')),
+                \Filament\Navigation\NavigationGroup::make(fn (): string => __('Settings')),
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
                 // Custom widgets are auto-discovered from app/Filament/Widgets
             ])
+            ->renderHook(
+                \Filament\View\PanelsRenderHook::HEAD_START,
+                // i18n payload for the React islands (calendar, chart workspace) — see resources/js/i18n.js
+                fn () => view('partials.i18n-script')
+            )
             ->renderHook(
                 \Filament\View\PanelsRenderHook::USER_MENU_BEFORE,
                 fn () => view('filament.components.language-switch')

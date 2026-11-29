@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import { __ } from '../../i18n';
 
 /** DOXamigo ring mark: teal → navy, heavier on the right (brand kit "Icon & Watermark"). */
 export function BrandMark({ className = 'h-7 w-auto', title }) {
@@ -48,8 +49,8 @@ export default function BrandLogo({ className = '', compact = false }) {
 export function Wordmark({ className = '' }) {
     return (
         <span className={`font-brand leading-none tracking-tight ${className}`} translate="no">
-            <span className="font-normal text-brand-ink">DOX</span>
-            <span className="font-bold text-brand-red">amigo</span>
+            <span className="font-normal text-brand-ink">{__("DOX")}</span>
+            <span className="font-bold text-brand-red">{__("amigo")}</span>
         </span>
     );
 }

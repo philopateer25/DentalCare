@@ -5,6 +5,7 @@ import Button from '../Components/Button';
 import TextInput from '../Components/TextInput';
 import InputLabel from '../Components/InputLabel';
 import { Building2, MapPin, Stethoscope, User, Settings, CheckCircle2, ChevronRight, ChevronLeft } from 'lucide-react';
+import { __ } from '../i18n';
 
 export default function Onboarding({
     step: initialStep = 1,
@@ -128,8 +129,8 @@ export default function Onboarding({
         <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl mx-auto w-full">
                 <div className="text-center mb-8">
-                    <h1 className="text-3xl font-bold text-teal-400">DentalCare Clinic Setup</h1>
-                    <p className="mt-2 text-slate-400">Complete your clinic profile in a few quick steps</p>
+                    <h1 className="text-3xl font-bold text-teal-400">{__("DentalCare Clinic Setup")}</h1>
+                    <p className="mt-2 text-slate-400">{__("Complete your clinic profile in a few quick steps")}</p>
                 </div>
 
                 {/* Progress Bar */}
@@ -165,7 +166,7 @@ export default function Onboarding({
                     {/* Step 1 */}
                     {activeStep === 1 && (
                         <div className="space-y-6">
-                            <h2 className="text-xl font-bold text-slate-100 border-b border-slate-700 pb-3">Step 1: Practice Basics</h2>
+                            <h2 className="text-xl font-bold text-slate-100 border-b border-slate-700 pb-3">{__("Step 1: Practice Basics")}</h2>
                             <div>
                                 <InputLabel value="Clinic / Practice Name" className="text-slate-300" />
                                 <TextInput
@@ -173,7 +174,7 @@ export default function Onboarding({
                                     className="w-full mt-1 bg-slate-900 border-slate-700 text-slate-100"
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
-                                    placeholder="e.g. Bright Smile Dental Clinic"
+                                    placeholder={__("e.g. Bright Smile Dental Clinic")}
                                 />
                                 {errors.name && <p className="text-rose-400 text-xs mt-1">{errors.name[0]}</p>}
                             </div>
@@ -184,7 +185,7 @@ export default function Onboarding({
                                     className="w-full mt-1 bg-slate-900 border-slate-700 text-slate-100"
                                     value={taxId}
                                     onChange={(e) => setTaxId(e.target.value)}
-                                    placeholder="e.g. TAX-987654321"
+                                    placeholder={__("e.g. TAX-987654321")}
                                 />
                             </div>
                         </div>
@@ -193,7 +194,7 @@ export default function Onboarding({
                     {/* Step 2 */}
                     {activeStep === 2 && (
                         <div className="space-y-6">
-                            <h2 className="text-xl font-bold text-slate-100 border-b border-slate-700 pb-3">Step 2: Primary Branch</h2>
+                            <h2 className="text-xl font-bold text-slate-100 border-b border-slate-700 pb-3">{__("Step 2: Primary Branch")}</h2>
                             <div>
                                 <InputLabel value="Branch Name" className="text-slate-300" />
                                 <TextInput
@@ -238,7 +239,7 @@ export default function Onboarding({
                     {/* Step 3 */}
                     {activeStep === 3 && (
                         <div className="space-y-6">
-                            <h2 className="text-xl font-bold text-slate-100 border-b border-slate-700 pb-3">Step 3: Operatories / Dental Chairs</h2>
+                            <h2 className="text-xl font-bold text-slate-100 border-b border-slate-700 pb-3">{__("Step 3: Operatories / Dental Chairs")}</h2>
                             <div className="space-y-2">
                                 {operatoryList.map((op, idx) => (
                                     <div key={idx} className="flex items-center justify-between bg-slate-900 p-3 rounded-lg border border-slate-700">
@@ -248,7 +249,7 @@ export default function Onboarding({
                                                 onClick={() => removeOperatory(idx)}
                                                 className="text-rose-400 text-xs hover:underline"
                                             >
-                                                Remove
+                                                {__("Remove")}
                                             </button>
                                         )}
                                     </div>
@@ -261,10 +262,10 @@ export default function Onboarding({
                                     className="flex-1 bg-slate-900 border-slate-700 text-slate-100"
                                     value={newOperatory}
                                     onChange={(e) => setNewOperatory(e.target.value)}
-                                    placeholder="Add operatory (e.g. Chair 3 - Ortho)"
+                                    placeholder={__("Add operatory (e.g. Chair 3 - Ortho)")}
                                 />
                                 <Button onClick={addOperatory} type="button" className="bg-slate-700 hover:bg-slate-600">
-                                    Add
+                                    {__("Add")}
                                 </Button>
                             </div>
                         </div>
@@ -273,7 +274,7 @@ export default function Onboarding({
                     {/* Step 4 */}
                     {activeStep === 4 && (
                         <div className="space-y-6">
-                            <h2 className="text-xl font-bold text-slate-100 border-b border-slate-700 pb-3">Step 4: Primary Doctor Profile</h2>
+                            <h2 className="text-xl font-bold text-slate-100 border-b border-slate-700 pb-3">{__("Step 4: Primary Doctor Profile")}</h2>
                             <div>
                                 <InputLabel value="Specialty" className="text-slate-300" />
                                 <TextInput
@@ -310,7 +311,7 @@ export default function Onboarding({
                     {/* Step 5 */}
                     {activeStep === 5 && (
                         <div className="space-y-6">
-                            <h2 className="text-xl font-bold text-slate-100 border-b border-slate-700 pb-3">Step 5: Currency & Preferences</h2>
+                            <h2 className="text-xl font-bold text-slate-100 border-b border-slate-700 pb-3">{__("Step 5: Currency & Preferences")}</h2>
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
                                     <InputLabel value="Default Currency" className="text-slate-300" />
@@ -346,9 +347,9 @@ export default function Onboarding({
                             <div className="w-16 h-16 bg-teal-500/20 text-teal-400 rounded-full flex items-center justify-center mx-auto">
                                 <CheckCircle2 className="w-10 h-10" />
                             </div>
-                            <h2 className="text-2xl font-bold text-slate-100">Setup Complete!</h2>
+                            <h2 className="text-2xl font-bold text-slate-100">{__("Setup Complete!")}</h2>
                             <p className="text-slate-400 max-w-md mx-auto">
-                                Your clinic environment has been successfully configured and is ready for use.
+                                {__("Your clinic environment has been successfully configured and is ready for use.")}
                             </p>
                         </div>
                     )}
@@ -361,7 +362,7 @@ export default function Onboarding({
                                 onClick={() => setActiveStep(activeStep - 1)}
                                 className="bg-slate-700 hover:bg-slate-600 text-slate-200"
                             >
-                                <ChevronLeft className="w-4 h-4 mr-1 inline" /> Back
+                                <ChevronLeft className="w-4 h-4 mr-1 inline" /> {__("Back")}
                             </Button>
                         )}
                         {activeStep < 6 ? (
@@ -371,7 +372,7 @@ export default function Onboarding({
                                 onClick={handleNext}
                                 className="ml-auto bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold"
                             >
-                                {loading ? 'Saving...' : 'Next Step'} <ChevronRight className="w-4 h-4 ml-1 inline" />
+                                {loading ? __("Saving...") : __("Next Step")} <ChevronRight className="w-4 h-4 ml-1 inline" />
                             </Button>
                         ) : (
                             <Button
@@ -380,7 +381,7 @@ export default function Onboarding({
                                 onClick={handleComplete}
                                 className="w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-lg py-3"
                             >
-                                {loading ? 'Launching Dashboard...' : 'Enter Dashboard'}
+                                {loading ? __("Launching Dashboard...") : __("Enter Dashboard")}
                             </Button>
                         )}
                     </div>

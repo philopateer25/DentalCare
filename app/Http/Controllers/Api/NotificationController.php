@@ -16,7 +16,7 @@ class NotificationController extends Controller
         $user = $request->user();
 
         if (!$user) {
-            return response()->json(['message' => 'Unauthenticated.'], 401);
+            return response()->json(['message' => __('Unauthenticated.')], 401);
         }
 
         $unreadCount = $user->unreadNotifications()->count();
@@ -52,13 +52,13 @@ class NotificationController extends Controller
         $notification = $user->notifications()->where('id', $id)->first();
 
         if (!$notification) {
-            return response()->json(['message' => 'Notification not found or unauthorized.'], 404);
+            return response()->json(['message' => __('Notification not found or unauthorized.')], 404);
         }
 
         $notification->markAsRead();
 
         return response()->json([
-            'message' => 'Notification marked as read.',
+            'message' => __('Notification marked as read.'),
             'unread_count' => $user->unreadNotifications()->count(),
         ]);
     }
@@ -73,7 +73,7 @@ class NotificationController extends Controller
         $user->unreadNotifications->markAsRead();
 
         return response()->json([
-            'message' => 'All notifications marked as read.',
+            'message' => __('All notifications marked as read.'),
             'unread_count' => 0,
         ]);
     }

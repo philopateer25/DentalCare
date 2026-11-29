@@ -11,6 +11,7 @@ import { http, errorMessage, type ChartRecord, type Status, type Suggestion, typ
 import ToothMap from './ToothMap';
 import SurfaceDiagram, { SURFACE_OPTIONS } from './SurfaceDiagram';
 import PerioChart from './PerioChart';
+import { __ } from '../../i18n';
 
 const Viewer3DPanel = React.lazy(() => import('./Viewer3DPanel'));
 
@@ -18,39 +19,39 @@ type Tab = 'findings' | 'diagnosis' | 'treatment' | 'history';
 
 const CONDITIONS = ['healthy', 'active_caries', 'composite_filled', 'root_canal', 'crown', 'missing', 'implant', 'custom'];
 const STATUS_META: Record<Status, { label: string; on: string }> = {
-  existing: { label: 'Existing', on: 'bg-brand-teal text-white' },
-  needs_treatment: { label: 'Needs care', on: 'bg-brand-red text-white' },
-  watch: { label: 'Watch', on: 'bg-amber-500 text-white' },
+  existing: { label: __("Existing"), on: 'bg-brand-teal text-white' },
+  needs_treatment: { label: __("Needs care"), on: 'bg-brand-red text-white' },
+  watch: { label: __("Watch"), on: 'bg-amber-500 text-white' },
 };
 
 /** Condition-specific technical fields (stored in clinical_details). */
 const TECH_FIELDS: Record<string, { key: string; label: string; options: { value: string; label: string }[] }[]> = {
   active_caries: [
-    { key: 'caries_depth', label: 'Caries depth', options: CARIES_DEPTH_OPTIONS },
-    { key: 'caries_class', label: 'G.V. Black class', options: CARIES_CLASS_OPTIONS },
+    { key: 'caries_depth', label: __("Caries depth"), options: CARIES_DEPTH_OPTIONS },
+    { key: 'caries_class', label: __("G.V. Black class"), options: CARIES_CLASS_OPTIONS },
   ],
   crown: [
-    { key: 'crown_material', label: 'Crown material', options: CROWN_MATERIAL_OPTIONS },
-    { key: 'crown_margin_fit', label: 'Margin fit', options: CROWN_MARGIN_OPTIONS },
+    { key: 'crown_material', label: __("Crown material"), options: CROWN_MATERIAL_OPTIONS },
+    { key: 'crown_margin_fit', label: __("Margin fit"), options: CROWN_MARGIN_OPTIONS },
   ],
   root_canal: [
-    { key: 'pulp_diagnosis', label: 'Pulp diagnosis', options: PULP_DIAGNOSIS_OPTIONS },
-    { key: 'periapical_diagnosis', label: 'Periapical diagnosis', options: PERIAPICAL_DIAGNOSIS_OPTIONS },
-    { key: 'canals_count', label: 'Canals', options: CANALS_COUNT_OPTIONS },
+    { key: 'pulp_diagnosis', label: __("Pulp diagnosis"), options: PULP_DIAGNOSIS_OPTIONS },
+    { key: 'periapical_diagnosis', label: __("Periapical diagnosis"), options: PERIAPICAL_DIAGNOSIS_OPTIONS },
+    { key: 'canals_count', label: __("Canals"), options: CANALS_COUNT_OPTIONS },
   ],
   implant: [
-    { key: 'implant_brand', label: 'Implant system', options: IMPLANT_BRAND_OPTIONS },
-    { key: 'implant_diameter', label: 'Diameter', options: IMPLANT_DIAMETER_OPTIONS },
-    { key: 'implant_length', label: 'Length', options: IMPLANT_LENGTH_OPTIONS },
+    { key: 'implant_brand', label: __("Implant system"), options: IMPLANT_BRAND_OPTIONS },
+    { key: 'implant_diameter', label: __("Diameter"), options: IMPLANT_DIAMETER_OPTIONS },
+    { key: 'implant_length', label: __("Length"), options: IMPLANT_LENGTH_OPTIONS },
   ],
-  missing: [{ key: 'extraction_reason', label: 'Reason missing', options: EXTRACTION_REASON_OPTIONS }],
+  missing: [{ key: 'extraction_reason', label: __("Reason missing"), options: EXTRACTION_REASON_OPTIONS }],
 };
 
 const DIAGNOSIS_FIELDS = [
-  { key: 'diagnosis', label: 'Clinical diagnosis', options: DIAGNOSIS_OPTIONS },
-  { key: 'severity', label: 'Severity / stage', options: SEVERITY_OPTIONS },
-  { key: 'urgency', label: 'Urgency', options: URGENCY_OPTIONS },
-  { key: 'mobility', label: 'Mobility grade', options: MOBILITY_OPTIONS },
+  { key: 'diagnosis', label: __("Clinical diagnosis"), options: DIAGNOSIS_OPTIONS },
+  { key: 'severity', label: __("Severity / stage"), options: SEVERITY_OPTIONS },
+  { key: 'urgency', label: __("Urgency"), options: URGENCY_OPTIONS },
+  { key: 'mobility', label: __("Mobility grade"), options: MOBILITY_OPTIONS },
 ];
 
 const EMPTY: ChartRecord = { condition: 'healthy', status: 'existing', clinical_details: {}, notes: null, surfaces: {} };
@@ -181,7 +182,7 @@ export default function ChartWorkspace({ config }: { config: any }) {
   // ---------- Treatment ----------
   const ensurePlan = async () => {
     if (activePlan) return activePlan;
-    const res = await http.post(`/api/patients/${config.patientId}/treatment-plans`, { title: 'Comprehensive Treatment Plan' });
+    const res = await http.post(`/api/patients/${config.patientId}/treatment-plans`, { title: __("Comprehensive Treatment Plan") });
     setPlans((prev) => [res.data, ...prev]);
     return res.data;
   };
@@ -235,7 +236,7 @@ export default function ChartWorkspace({ config }: { config: any }) {
   };
 
   const newExam = async () => {
-    if (!confirm('Start a new examination? The current chart is carried forward and you update what changed.')) return;
+    if (!confirm(__("Start a new examination? The current chart is carried forward and you update what changed."))) return;
     const res = await http.post(`/api/patients/${config.patientId}/examinations`, { type: 'periodic' });
     setExams((prev) => [res.data, ...prev]);
     setCurrentExamId(res.data.id);
@@ -280,7 +281,7 @@ export default function ChartWorkspace({ config }: { config: any }) {
   const viewer3dRecords = useMemo(() => records as any, [records]);
 
   if (loadError) return <div className={`${card} p-6 text-sm text-brand-red`}>{loadError}</div>;
-  if (!data) return <div className="dxw-skeleton">Loading dental chart…</div>;
+  if (!data) return <div className="dxw-skeleton">{__("Loading dental chart…")}</div>;
 
   const p = data.patient;
 
@@ -291,12 +292,12 @@ export default function ChartWorkspace({ config }: { config: any }) {
         <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-deep via-brand-teal to-brand-red" />
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <a href={config.patientUrl} className="text-xs font-semibold text-brand hover:underline dark:text-indigo-300">← Patient file</a>
-            <h1 className="mt-0.5 text-[22px] font-bold leading-tight tracking-tight">Dental chart · {p.name}</h1>
+            <a href={config.patientUrl} className="text-xs font-semibold text-brand hover:underline dark:text-indigo-300">{__("← Patient file")}</a>
+            <h1 className="mt-0.5 text-[22px] font-bold leading-tight tracking-tight">{__("Dental chart ·")} {p.name}</h1>
             <p className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-slate-500 dark:text-slate-400">
               {p.file_number && <span>#{p.file_number}</span>}
               {(p.gender || p.age) && <span>{[p.gender && p.gender[0].toUpperCase() + p.gender.slice(1), p.age && `${p.age} yrs`].filter(Boolean).join(', ')}</span>}
-              {p.blood_type && <span>Blood {p.blood_type}</span>}
+              {p.blood_type && <span>{__("Blood")} {p.blood_type}</span>}
             </p>
             {data.alerts.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -318,20 +319,20 @@ export default function ChartWorkspace({ config }: { config: any }) {
               ))}
             </div>
             <span className={`text-xs font-semibold ${saving === 'error' ? 'text-brand-red' : saving === 'saving' ? 'text-slate-500' : 'text-brand-teal'}`}>
-              {saving === 'saving' ? 'Saving…' : saving === 'error' ? 'Not saved' : saving === 'saved' ? '✓ Saved' : ''}
+              {saving === 'saving' ? __("Saving…") : saving === 'error' ? __("Not saved") : saving === 'saved' ? __("✓ Saved") : ''}
             </span>
             {config.has3d && view === 'teeth' && (
               <button type="button" onClick={toggle2d} className="min-h-[40px] rounded-lg bg-slate-100 px-3 text-xs font-bold text-brand-deep hover:bg-slate-200 dark:bg-slate-800 dark:text-indigo-200">
-                {mode2d ? '3D view' : '2D view (light)'}
+                {mode2d ? __("3D view") : __("2D view (light)")}
               </button>
             )}
             <a href={config.printUrl} target="_blank" rel="noopener" className="flex min-h-[40px] items-center rounded-lg bg-brand-deep px-3 text-xs font-bold text-white hover:bg-brand">
-              Export PDF
+              {__("Export PDF")}
             </a>
             {config.whatsappUrl && (
-              <a href={config.whatsappUrl} target="_blank" rel="noopener" title="Opens WhatsApp with a message; attach the exported PDF and send"
+              <a href={config.whatsappUrl} target="_blank" rel="noopener" title={__("Opens WhatsApp with a message; attach the exported PDF and send")}
                 className="flex min-h-[40px] items-center rounded-lg bg-brand-teal px-3 text-xs font-bold text-white hover:opacity-90">
-                WhatsApp
+                {__("WhatsApp")}
               </a>
             )}
           </div>
@@ -339,7 +340,7 @@ export default function ChartWorkspace({ config }: { config: any }) {
 
         {/* Exam timeline */}
         <div className="mt-3 flex items-center gap-1.5 overflow-x-auto">
-          <span className={label}>Exams</span>
+          <span className={label}>{__("Exams")}</span>
           {[...exams].sort((a, b) => a.id - b.id).map((e) => (
             <button
               key={e.id}
@@ -351,13 +352,13 @@ export default function ChartWorkspace({ config }: { config: any }) {
             </button>
           ))}
           <button type="button" onClick={newExam} className="min-h-[34px] shrink-0 rounded-lg border border-dashed border-brand px-2.5 text-xs font-bold text-brand dark:border-indigo-400 dark:text-indigo-300">
-            + New exam
+            {__("+ New exam")}
           </button>
         </div>
         {readOnly && (
           <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-950 dark:text-amber-200">
-            Viewing a past exam (read-only).{' '}
-            <button type="button" className="font-bold underline" onClick={() => currentExamId && viewExam(currentExamId)}>Back to current exam</button>
+            {__("Viewing a past exam (read-only).")}{' '}
+            <button type="button" className="font-bold underline" onClick={() => currentExamId && viewExam(currentExamId)}>{__("Back to current exam")}</button>
           </p>
         )}
         {message && <p className="mt-2 text-xs font-semibold text-brand-red">{message}</p>}
@@ -374,8 +375,8 @@ export default function ChartWorkspace({ config }: { config: any }) {
         {/* Chart */}
         <div className="flex min-w-0 flex-col gap-4">
           <div className={`${card} flex flex-wrap gap-1.5 p-3`}>
-            {needsCare > 0 && <span className="rounded-full bg-brand-red px-2.5 py-1 text-[11px] font-bold text-white">{needsCare} need treatment</span>}
-            {watchCount > 0 && <span className="rounded-full bg-amber-500 px-2.5 py-1 text-[11px] font-bold text-white">{watchCount} watch</span>}
+            {needsCare > 0 && <span className="rounded-full bg-brand-red px-2.5 py-1 text-[11px] font-bold text-white">{needsCare} {__("need treatment")}</span>}
+            {watchCount > 0 && <span className="rounded-full bg-amber-500 px-2.5 py-1 text-[11px] font-bold text-white">{watchCount} {__("watch")}</span>}
             {CONDITIONS.filter((c) => c !== 'healthy' && counts[c]).map((c) => (
               <span key={c} className="flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold dark:bg-slate-800">
                 <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: (CONDITION_COLORS as any)[c] }} />
@@ -383,13 +384,13 @@ export default function ChartWorkspace({ config }: { config: any }) {
               </span>
             ))}
             <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-              {32 - charted} healthy / not charted
+              {32 - charted} {__("healthy / not charted")}
             </span>
           </div>
 
           {!mode2d && (
             <div className={`${card} dxw-viewer relative h-[58vh] min-h-[380px] overflow-hidden !bg-slate-950`}>
-              <Suspense fallback={<div className="grid h-full place-items-center text-sm text-slate-400">Loading 3D engine…</div>}>
+              <Suspense fallback={<div className="grid h-full place-items-center text-sm text-slate-400">{__("Loading 3D engine…")}</div>}>
                 <Viewer3DPanel
                   teethRecords={viewer3dRecords}
                   plannedProcedures={procs}
@@ -404,8 +405,8 @@ export default function ChartWorkspace({ config }: { config: any }) {
 
           <div className={`${card} p-3`}>
             <div className="mb-2 flex items-center justify-between">
-              <span className={label}>Tooth map (FDI)</span>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400">Red dot = needs care · amber = watch · blue ring = planned</span>
+              <span className={label}>{__("Tooth map (FDI)")}</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">{__("Red dot = needs care · amber = watch · blue ring = planned")}</span>
             </div>
             <ToothMap records={records} proceduresByTooth={procs} selected={selected} onSelect={setSelected} large={mode2d} />
           </div>
@@ -417,7 +418,7 @@ export default function ChartWorkspace({ config }: { config: any }) {
             <div className="flex items-center gap-2">
               <span className="h-4 w-4 rounded" style={{ backgroundColor: (CONDITION_COLORS as any)[rec.condition] }} />
               <div>
-                <p className="text-lg font-bold leading-tight">Tooth #{selected}</p>
+                <p className="text-lg font-bold leading-tight">{__("Tooth #")}{selected}</p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">{condLabel(rec.condition)}</p>
               </div>
             </div>
@@ -441,7 +442,7 @@ export default function ChartWorkspace({ config }: { config: any }) {
             {tab === 'findings' && (
               <>
                 <div>
-                  <p className={label}>Status</p>
+                  <p className={label}>{__("Status")}</p>
                   <div className="mt-1.5 grid grid-cols-3 gap-1">
                     {(Object.keys(STATUS_META) as Status[]).map((s) => (
                       <button key={s} type="button" disabled={readOnly} onClick={() => setStatus(s)}
@@ -454,20 +455,20 @@ export default function ChartWorkspace({ config }: { config: any }) {
 
                 {suggestion && suggestion.tooth === selected && rec.status === 'needs_treatment' && !readOnly && (
                   <div className="rounded-lg border border-sky-200 bg-sky-50 p-3 dark:border-sky-900 dark:bg-sky-950/60">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">Suggested treatment</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">{__("Suggested treatment")}</p>
                     <p className="mt-0.5 text-sm font-semibold">{suggestion.code} · {suggestion.title}</p>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">{suggestion.reason} Fee {money(suggestion.fee)}</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400">{suggestion.reason} {__("Fee")} {money(suggestion.fee)}</p>
                     <div className="mt-2 flex gap-1.5">
                       <button type="button" onClick={() => addProcedure(suggestion.code, suggestion.tooth)} className="min-h-[40px] flex-1 rounded-lg bg-sky-600 text-xs font-bold text-white hover:bg-sky-500">
-                        Add to {activePlan ? 'plan' : 'a new plan'}
+                        {__("Add to")} {activePlan ? 'plan' : __("a new plan")}
                       </button>
-                      <button type="button" onClick={() => setSuggestion(null)} className="min-h-[40px] rounded-lg px-3 text-xs font-semibold text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800">Dismiss</button>
+                      <button type="button" onClick={() => setSuggestion(null)} className="min-h-[40px] rounded-lg px-3 text-xs font-semibold text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800">{__("Dismiss")}</button>
                     </div>
                   </div>
                 )}
 
                 <div>
-                  <p className={label}>Condition</p>
+                  <p className={label}>{__("Condition")}</p>
                   <div className="mt-1.5 grid grid-cols-4 gap-1">
                     {CONDITIONS.map((c) => (
                       <button key={c} type="button" disabled={readOnly} onClick={() => setCondition(c)} title={(CONDITION_LABELS as any)[c]?.description}
@@ -480,11 +481,11 @@ export default function ChartWorkspace({ config }: { config: any }) {
                 </div>
 
                 <div>
-                  <p className={label}>Surfaces</p>
+                  <p className={label}>{__("Surfaces")}</p>
                   <div className="mt-1.5 flex flex-wrap items-center gap-3">
                     <SurfaceDiagram tooth={selected} surfaces={rec.surfaces || {}} brush={brush} disabled={readOnly} onPaint={paintSurface} />
                     <div className="flex flex-1 flex-col gap-1">
-                      <span className="text-[11px] text-slate-500 dark:text-slate-400">Pick, then tap a surface:</span>
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400">{__("Pick, then tap a surface:")}</span>
                       {SURFACE_OPTIONS.map((o) => (
                         <button key={o.value} type="button" disabled={readOnly} onClick={() => setBrush(o.value)}
                           className={`flex min-h-[34px] items-center gap-2 rounded-lg px-2 text-xs font-semibold disabled:opacity-50 ${brush === o.value ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
@@ -498,7 +499,7 @@ export default function ChartWorkspace({ config }: { config: any }) {
 
                 {(TECH_FIELDS[rec.condition] || []).length > 0 && (
                   <div className="grid gap-2">
-                    <p className={label}>{condLabel(rec.condition)} details</p>
+                    <p className={label}>{condLabel(rec.condition)} {__("details")}</p>
                     {TECH_FIELDS[rec.condition].map((f) => (
                       <label key={f.key} className="grid gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
                         {f.label}
@@ -511,13 +512,13 @@ export default function ChartWorkspace({ config }: { config: any }) {
                 )}
 
                 <label className="grid gap-1">
-                  <span className={label}>Notes</span>
+                  <span className={label}>{__("Notes")}</span>
                   <textarea
                     rows={3}
                     disabled={readOnly}
                     value={rec.notes || ''}
                     onChange={(e) => update({ notes: e.target.value })}
-                    placeholder="Free-text clinical notes for this tooth"
+                    placeholder={__("Free-text clinical notes for this tooth")}
                     className={`${select} min-h-[84px] py-2`}
                   />
                 </label>
@@ -534,15 +535,15 @@ export default function ChartWorkspace({ config }: { config: any }) {
                     </select>
                   </label>
                 ))}
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">Stored as structured data, separate from the tooth notes.</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">{__("Stored as structured data, separate from the tooth notes.")}</p>
               </div>
             )}
 
             {tab === 'treatment' && (
               <>
                 <div>
-                  <p className={label}>Procedures on #{selected}</p>
-                  {toothProcs.length === 0 && <p className="mt-1 text-xs text-slate-500">None yet.</p>}
+                  <p className={label}>{__("Procedures on #")}{selected}</p>
+                  {toothProcs.length === 0 && <p className="mt-1 text-xs text-slate-500">{__("None yet.")}</p>}
                   <ul className="mt-1.5 grid gap-1.5">
                     {toothProcs.map((x) => (
                       <li key={x.id} className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs dark:bg-slate-800/70">
@@ -551,11 +552,11 @@ export default function ChartWorkspace({ config }: { config: any }) {
                           <span className="block text-slate-500">{money(x.net_amount ?? x.fee)}</span>
                         </span>
                         {x.status === 'completed' ? (
-                          <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">Done</span>
+                          <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">{__("Done")}</span>
                         ) : (
                           <span className="flex shrink-0 gap-1">
-                            <button type="button" title="Post-op voice note" onClick={() => setVoice({ tooth: selected, proc: x })} className="min-h-[36px] rounded-lg bg-slate-200 px-2 dark:bg-slate-700">🎙</button>
-                            <button type="button" onClick={() => completeProcedure(x.id, selected)} className="min-h-[36px] rounded-lg bg-brand-teal px-3 font-bold text-white">Done</button>
+                            <button type="button" title={__("Post-op voice note")} onClick={() => setVoice({ tooth: selected, proc: x })} className="min-h-[36px] rounded-lg bg-slate-200 px-2 dark:bg-slate-700">🎙</button>
+                            <button type="button" onClick={() => completeProcedure(x.id, selected)} className="min-h-[36px] rounded-lg bg-brand-teal px-3 font-bold text-white">{__("Done")}</button>
                           </span>
                         )}
                       </li>
@@ -564,8 +565,8 @@ export default function ChartWorkspace({ config }: { config: any }) {
                 </div>
 
                 <div className="relative">
-                  <p className={label}>Add procedure</p>
-                  <input value={procQuery} onChange={(e) => setProcQuery(e.target.value)} placeholder="Search code or name…" className={`${select} mt-1.5`} />
+                  <p className={label}>{__("Add procedure")}</p>
+                  <input value={procQuery} onChange={(e) => setProcQuery(e.target.value)} placeholder={__("Search code or name…")} className={`${select} mt-1.5`} />
                   {matches.length > 0 && (
                     <ul className="absolute inset-x-0 top-full z-20 mt-1 max-h-60 overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900">
                       {matches.map((m) => (
@@ -581,24 +582,24 @@ export default function ChartWorkspace({ config }: { config: any }) {
                 </div>
 
                 <div className="rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60">
-                  <p className="text-sm font-bold">{activePlan ? activePlan.title : 'No active plan'}</p>
+                  <p className="text-sm font-bold">{activePlan ? activePlan.title : __("No active plan")}</p>
                   {activePlan ? (
                     <>
                       <div className="mt-2 grid grid-cols-3 gap-1.5 text-center text-xs">
-                        <div><p className="text-slate-500">Total</p><p className="font-bold">{money(planTotal)}</p></div>
-                        <div><p className="text-slate-500">Done</p><p className="font-bold text-brand-teal">{money(planDone)}</p></div>
-                        <div><p className="text-slate-500">Remaining</p><p className="font-bold">{money(planTotal - planDone)}</p></div>
+                        <div><p className="text-slate-500">{__("Total")}</p><p className="font-bold">{money(planTotal)}</p></div>
+                        <div><p className="text-slate-500">{__("Done")}</p><p className="font-bold text-brand-teal">{money(planDone)}</p></div>
+                        <div><p className="text-slate-500">{__("Remaining")}</p><p className="font-bold">{money(planTotal - planDone)}</p></div>
                       </div>
                       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
                         <div className="h-full bg-brand-teal" style={{ width: `${planTotal ? (planDone / planTotal) * 100 : 0}%` }} />
                       </div>
                     </>
                   ) : (
-                    <p className="mt-1 text-xs text-slate-500">Adding the first procedure starts a draft plan.</p>
+                    <p className="mt-1 text-xs text-slate-500">{__("Adding the first procedure starts a draft plan.")}</p>
                   )}
                 </div>
                 {data.can_edit_pricing && config.pricingUrl && (
-                  <a href={config.pricingUrl} className="text-xs font-semibold text-brand hover:underline dark:text-indigo-300">Edit fee schedule (admin) →</a>
+                  <a href={config.pricingUrl} className="text-xs font-semibold text-brand hover:underline dark:text-indigo-300">{__("Edit fee schedule (admin) →")}</a>
                 )}
               </>
             )}
@@ -610,19 +611,19 @@ export default function ChartWorkspace({ config }: { config: any }) {
                   return (
                     <li key={e.id} className="rounded-lg bg-slate-50 px-3 py-2 text-xs dark:bg-slate-800/60">
                       <p className="font-bold">{fmtDate(e.examined_at || e.created_at)} · {e.type}{e.id === currentExamId ? ' (current)' : ''}</p>
-                      {!history[e.id] ? <p className="text-slate-500">Loading…</p> : r ? (
+                      {!history[e.id] ? <p className="text-slate-500">{__("Loading…")}</p> : r ? (
                         <p className="text-slate-600 dark:text-slate-300">
                           {condLabel(r.condition)} · {STATUS_META[r.status as Status]?.label || r.status}
                           {r.clinical_details?.diagnosis ? ` · ${r.clinical_details.diagnosis}` : ''}
                           {r.notes ? ` — ${r.notes}` : ''}
                         </p>
-                      ) : <p className="text-slate-500">Not charted (healthy).</p>}
+                      ) : <p className="text-slate-500">{__("Not charted (healthy).")}</p>}
                     </li>
                   );
                 })}
                 {toothProcs.filter((x) => x.status === 'completed').map((x) => (
                   <li key={`p${x.id}`} className="rounded-lg bg-emerald-50 px-3 py-2 text-xs dark:bg-emerald-950/40">
-                    <p className="font-bold">Completed: {x.procedure_code?.code} {x.procedure_code?.title}</p>
+                    <p className="font-bold">{__("Completed:")} {x.procedure_code?.code} {x.procedure_code?.title}</p>
                     {x.completed_at && <p className="text-slate-500">{fmtDate(x.completed_at)}</p>}
                   </li>
                 ))}

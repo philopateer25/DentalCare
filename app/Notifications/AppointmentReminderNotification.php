@@ -40,7 +40,7 @@ class AppointmentReminderNotification extends Notification
             'patient_name' => $patientName,
             'doctor_name' => $this->appointment->doctor?->name,
             'start_time' => $this->appointment->start_time?->toIso8601String(),
-            'title' => 'Appointment Reminder',
+            'title' => __('Appointment Reminder'),
             'message' => $msg,
             'dedup_key' => "appointment_reminder_{$this->appointment->id}",
         ];

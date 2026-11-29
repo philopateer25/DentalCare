@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Layers, Activity } from 'lucide-react';
 import Card from './Card';
 import Badge from './Badge';
+import { __ } from '../i18n';
 
 export default function OdontogramPreview() {
     const [selectedTooth, setSelectedTooth] = useState(16);
@@ -9,13 +10,13 @@ export default function OdontogramPreview() {
     const teethUpper = [18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28];
 
     const toothDetails = {
-        16: { condition: 'Composite Restoration', surface: 'MOD', status: 'Healthy', doctor: 'Dr. Sarah Vance' },
-        24: { condition: 'Porcelain Crown', surface: 'Full', status: 'Completed', doctor: 'Dr. Alex Rivera' },
-        11: { condition: 'Enamel Whitening', surface: 'Labial', status: 'Optimal', doctor: 'Dr. Clara Hughes' },
+        16: { condition: __("Composite Restoration"), surface: 'MOD', status: 'Healthy', doctor: 'Dr. Sarah Vance' },
+        24: { condition: __("Porcelain Crown"), surface: 'Full', status: 'Completed', doctor: 'Dr. Alex Rivera' },
+        11: { condition: __("Enamel Whitening"), surface: 'Labial', status: 'Optimal', doctor: 'Dr. Clara Hughes' },
     };
 
     const currentInfo = toothDetails[selectedTooth] || {
-        condition: 'Intact Natural Enamel',
+        condition: __("Intact Natural Enamel"),
         surface: 'Sound',
         status: 'Normal',
         doctor: 'Routine Exam',
@@ -29,18 +30,18 @@ export default function OdontogramPreview() {
                         <Activity className="w-5 h-5" />
                     </div>
                     <div>
-                        <h3 className="text-sm font-bold text-white">Interactive Odontogram Chart</h3>
-                        <p className="text-xs text-teal-400">Click any FDI tooth code below to inspect records</p>
+                        <h3 className="text-sm font-bold text-white">{__("Interactive Odontogram Chart")}</h3>
+                        <p className="text-xs text-teal-400">{__("Click any FDI tooth code below to inspect records")}</p>
                     </div>
                 </div>
-                <Badge variant="teal">Live FDI System</Badge>
+                <Badge variant="teal">{__("Live FDI System")}</Badge>
             </div>
 
             {/* Tooth Grid */}
             <div className="space-y-2">
                 <div className="flex justify-between text-xs font-semibold text-slate-400">
-                    <span>Upper Maxillary Arch (FDI 11 - 28)</span>
-                    <span className="text-teal-400 font-mono">Selected: Tooth #{selectedTooth}</span>
+                    <span>{__("Upper Maxillary Arch (FDI 11 - 28)")}</span>
+                    <span className="text-teal-400 font-mono">{__("Selected: Tooth #")}{selectedTooth}</span>
                 </div>
                 <div className="grid grid-cols-8 sm:grid-cols-16 gap-1.5 p-3 bg-slate-950/80 rounded-2xl border border-slate-800/80">
                     {teethUpper.map((num) => {
@@ -70,9 +71,9 @@ export default function OdontogramPreview() {
             {/* Selected Tooth Card */}
             <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                    <div className="text-xs text-slate-400 font-medium">Tooth #{selectedTooth} Status</div>
+                    <div className="text-xs text-slate-400 font-medium">{__("Tooth #")}{selectedTooth} {__("Status")}</div>
                     <div className="text-sm font-bold text-white">{currentInfo.condition}</div>
-                    <div className="text-xs text-slate-400">Surface: {currentInfo.surface} • Provider: {currentInfo.doctor}</div>
+                    <div className="text-xs text-slate-400">{__("Surface:")} {currentInfo.surface} {__("• Provider:")} {currentInfo.doctor}</div>
                 </div>
                 <Badge variant={currentInfo.status === 'Optimal' || currentInfo.status === 'Completed' ? 'emerald' : 'teal'}>
                     {currentInfo.status}

@@ -59,8 +59,8 @@ trait GuardsRoomMaintenance
     public function maintenanceWarningAction(): Action
     {
         return Action::make('maintenanceWarning')
-            ->modalHeading('Something will be missing in this room')
-            ->modalDescription('Operatory equipment advisory')
+            ->modalHeading(__('Something will be missing in this room'))
+            ->modalDescription(__('Operatory equipment advisory'))
             ->modalIcon('heroicon-o-exclamation-triangle')
             ->modalIconColor('danger')
             ->color('danger')
@@ -70,8 +70,8 @@ trait GuardsRoomMaintenance
                 'warnings' => $this->maintenanceWarnings,
                 'room' => $this->maintenanceRoomName,
             ]))
-            ->modalSubmitActionLabel('Book anyway')
-            ->modalCancelActionLabel('Go back')
+            ->modalSubmitActionLabel(__('Book anyway'))
+            ->modalCancelActionLabel(__('Go back'))
             ->action(function () {
                 $this->maintenanceAcknowledged = true;
                 $this->resumeAfterMaintenanceAcknowledged();

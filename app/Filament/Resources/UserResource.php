@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\Builder;
 
 class UserResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = User::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-users';
@@ -87,7 +89,7 @@ class UserResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('User Account Information')
+                Forms\Components\Section::make(__('User Account Information'))
                     ->schema([
                         Forms\Components\TextInput::make('name')
                             ->required()

@@ -248,10 +248,10 @@ class PatientFinanceWidget extends BaseWidget
                             ->default(fn (Invoice $record) => $record->balance_due),
                         Forms\Components\Select::make('payment_method')
                             ->options([
-                                'cash' => 'Cash',
-                                'instapay' => 'InstaPay',
-                                'card_pos' => 'Card / POS',
-                                'bank_transfer' => 'Bank Transfer',
+                                'cash' => __('Cash'),
+                                'instapay' => __('InstaPay'),
+                                'card_pos' => __('Card / POS'),
+                                'bank_transfer' => __('Bank Transfer'),
                             ])
                             ->default('cash')
                             ->required(),

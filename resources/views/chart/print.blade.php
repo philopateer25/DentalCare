@@ -43,7 +43,7 @@
 <div class="page">
     <header>
         <div>
-            <div class="brand"><span class="dox">DOX</span><span class="amigo">amigo</span></div>
+            <div class="brand"><span class="dox">{{ __('DOX') }}</span><span class="amigo">{{ __('amigo') }}</span></div>
             <div class="clinic">{{ $practice?->name }}</div>
         </div>
         <div class="meta" style="text-align:end;display:block">
@@ -118,7 +118,7 @@
         </div>
     @endif
 
-    <footer><span>© {{ now()->year }} DOXamigo Clinical Systems</span><span>{{ __('This summary is for the patient\'s information.') }}</span></footer>
+    <footer><span>© {{ now()->year }} {{ __('DOXamigo Clinical Systems') }}</span><span>{{ __('This summary is for the patient\'s information.') }}</span></footer>
 </div>
 </body>
 </html>

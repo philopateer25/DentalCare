@@ -104,43 +104,43 @@ class DashboardWidgetEngine
         return match ($widgetKey) {
             'gross_production' => [
                 'key' => 'gross_production',
-                'title' => 'Gross Production',
+                'title' => __('Gross Production'),
                 'amount' => $this->financeWidgetService->getGrossProduction($practiceId),
             ],
             'collections_this_month' => [
                 'key' => 'collections_this_month',
-                'title' => 'Collections This Month',
+                'title' => __('Collections This Month'),
                 'amount' => $this->financeWidgetService->getCollectionsThisMonth($practiceId),
                 'total_collections' => $this->financeWidgetService->getTotalCollections($practiceId),
             ],
             'outstanding_balance' => [
                 'key' => 'outstanding_balance',
-                'title' => 'Outstanding AR Balance',
+                'title' => __('Outstanding AR Balance'),
                 'amount' => $this->financeWidgetService->getOutstandingBalance($practiceId),
             ],
             'doctor_commissions' => array_merge([
                 'key' => 'doctor_commissions',
-                'title' => 'Doctor Commissions & Top Earners',
+                'title' => __('Doctor Commissions & Top Earners'),
             ], $this->financeWidgetService->getDoctorCommissions($practiceId)),
 
             'low_stock' => array_merge([
                 'key' => 'low_stock',
-                'title' => 'Low Stock Items',
+                'title' => __('Low Stock Items'),
             ], $this->inventoryWidgetService->getLowStock($practiceId)),
 
             'expiring_soon' => array_merge([
                 'key' => 'expiring_soon',
-                'title' => 'Expiring Soon Batches (60 Days)',
+                'title' => __('Expiring Soon Batches (60 Days)'),
             ], $this->inventoryWidgetService->getExpiringSoon($practiceId, 60)),
 
             'consumption_rate' => array_merge([
                 'key' => 'consumption_rate',
-                'title' => 'Stock Consumption Rate (30 Days)',
+                'title' => __('Stock Consumption Rate (30 Days)'),
             ], $this->inventoryWidgetService->getConsumptionRate($practiceId, 30)),
 
             'inventory_valuation' => [
                 'key' => 'inventory_valuation',
-                'title' => 'Total Inventory Valuation',
+                'title' => __('Total Inventory Valuation'),
                 'amount' => $this->inventoryWidgetService->getInventoryValuation($practiceId),
             ],
 

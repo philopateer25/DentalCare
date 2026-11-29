@@ -35,7 +35,7 @@
                         </div>
                         <div class="dx-fu-actions">
                             @if ($wa = $whatsapp($r))
-                                <a href="{{ $wa }}" target="_blank" rel="noopener" class="dx-btn dx-btn-soft">WhatsApp</a>
+                                <a href="{{ $wa }}" target="_blank" rel="noopener" class="dx-btn dx-btn-soft">{{ __('WhatsApp') }}</a>
                             @endif
                             <button type="button" class="dx-btn dx-btn-tint" wire:click="mountAction('dismiss', { request: {{ $r->id }} })">{{ __("Can't book") }}</button>
                             <button type="button" class="dx-btn dx-btn-primary" wire:click="mountAction('book', { request: {{ $r->id }} })">{{ __('Book') }}</button>

@@ -22,12 +22,12 @@ class AppointmentsRelationManager extends RelationManager
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Appointment Details')
+                Forms\Components\Section::make(__('Appointment Details'))
                     ->schema([
                         Forms\Components\Select::make('type')
                             ->options([
-                                'new_visit' => 'New Visit',
-                                'follow_up' => 'Follow Up',
+                                'new_visit' => __('New Visit'),
+                                'follow_up' => __('Follow Up'),
                             ])
                             ->default('new_visit')
                             ->required()
@@ -90,12 +90,12 @@ class AppointmentsRelationManager extends RelationManager
                         Forms\Components\Select::make('duration_minutes')
                             ->label('Duration')
                             ->options([
-                                '15' => '15 minutes',
-                                '30' => '30 minutes (Standard)',
-                                '45' => '45 minutes',
-                                '60' => '1 hour',
-                                '90' => '1.5 hours',
-                                '120' => '2 hours',
+                                '15' => __('15 minutes'),
+                                '30' => __('30 minutes (Standard)'),
+                                '45' => __('45 minutes'),
+                                '60' => __('1 hour'),
+                                '90' => __('1.5 hours'),
+                                '120' => __('2 hours'),
                             ])
                             ->default('30')
                             ->dehydrated(false)
@@ -116,12 +116,12 @@ class AppointmentsRelationManager extends RelationManager
 
                         Forms\Components\Select::make('status')
                             ->options([
-                                'booked' => 'Booked',
-                                'arrived' => 'Arrived',
-                                'in_chair' => 'In Chair',
-                                'completed' => 'Completed',
-                                'no_show' => 'No Show',
-                                'cancelled' => 'Cancelled',
+                                'booked' => __('Booked'),
+                                'arrived' => __('Arrived'),
+                                'in_chair' => __('In Chair'),
+                                'completed' => __('Completed'),
+                                'no_show' => __('No Show'),
+                                'cancelled' => __('Cancelled'),
                             ])
                             ->default('booked')
                             ->required(),
@@ -215,14 +215,14 @@ class AppointmentsRelationManager extends RelationManager
                     ->icon('heroicon-o-chat-bubble-left-ellipsis')
                     ->color('success')
                     ->requiresConfirmation()
-                    ->modalHeading('Send WhatsApp Reminder')
-                    ->modalDescription('Are you sure you want to send a reminder to the patient via WhatsApp?')
+                    ->modalHeading(__('Send WhatsApp Reminder'))
+                    ->modalDescription(__('Are you sure you want to send a reminder to the patient via WhatsApp?'))
                     ->visible(fn () => \Filament\Facades\Filament::getTenant()?->hasFeature('whatsapp') ?? false)
                     ->action(function (\App\Models\Appointment $record) {
                         $phone = $record->patient->whatsapp_number ?? $record->patient->phone;
                         
                         if (empty($phone)) {
-                            \Filament\Notifications\Notification::make()->title('Missing Phone Number')->danger()->send();
+                            \Filament\Notifications\Notification::make()->title(__('Missing Phone Number'))->danger()->send();
                             return;
                         }
                         
@@ -250,7 +250,7 @@ class AppointmentsRelationManager extends RelationManager
                         $phone = $record->patient->whatsapp_number ?? $record->patient->phone;
                         
                         if (empty($phone)) {
-                            \Filament\Notifications\Notification::make()->title('Missing Phone Number')->danger()->send();
+                            \Filament\Notifications\Notification::make()->title(__('Missing Phone Number'))->danger()->send();
                             return;
                         }
                         

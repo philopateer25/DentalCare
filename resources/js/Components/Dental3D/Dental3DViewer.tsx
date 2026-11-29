@@ -30,6 +30,7 @@ import {
   Sparkles,
   CheckCircle2,
 } from 'lucide-react';
+import { __ } from '../../i18n';
 
 export type ArchMode = 'both' | 'upper' | 'lower';
 export type CameraPreset = 'default' | 'frontal' | 'upper_occlusal' | 'lower_occlusal' | 'right_bite' | 'left_bite';
@@ -579,7 +580,7 @@ const GLTFDentalArch: React.FC<{
             <div className="flex items-center justify-between border-b border-slate-800 pb-2">
               <div className="flex flex-col">
                 <span className="font-bold text-sm text-white">
-                  Tooth #{numberingSystem === 'universal' ? (hoveredManifest?.universalNumber || hoveredTooth) : hoveredTooth}
+                  {__("Tooth #")}{numberingSystem === 'universal' ? (hoveredManifest?.universalNumber || hoveredTooth) : hoveredTooth}
                 </span>
                 <span className="text-[10px] text-slate-400">
                   {numberingSystem === 'universal' ? `FDI #${hoveredTooth}` : `UN ${hoveredManifest?.universalNumber || ''}`}
@@ -638,7 +639,7 @@ const GLTFDentalArch: React.FC<{
             {activeHoverProcedures.length > 0 && (
               <div className="flex flex-col gap-1.5 pt-1 border-t border-slate-800">
                 <span className="text-[10px] font-semibold uppercase text-slate-400 tracking-wider">
-                  Procedures ({activeHoverProcedures.length}):
+                  {__("Procedures (")}{activeHoverProcedures.length}):
                 </span>
                 {activeHoverProcedures.map((proc: any, idx: number) => {
                   const isCompleted = proc.status === 'completed';
@@ -648,7 +649,7 @@ const GLTFDentalArch: React.FC<{
                       className="p-2 rounded-lg bg-slate-950/70 border border-slate-800 flex flex-col gap-1"
                     >
                       <div className="flex items-center justify-between text-[11px] font-semibold">
-                        <span className="text-slate-200">{proc.procedure_code?.title || 'Procedure'}</span>
+                        <span className="text-slate-200">{proc.procedure_code?.title || __("Procedure")}</span>
                         <span
                           className={`text-[9px] px-1.5 py-0.5 rounded font-bold uppercase ${
                             isCompleted ? 'bg-emerald-500/20 text-emerald-400' : 'bg-purple-500/20 text-purple-400'
@@ -659,7 +660,7 @@ const GLTFDentalArch: React.FC<{
                       </div>
                       {proc.anesthetic_agent && (
                         <div className="text-[10px] text-emerald-300">
-                          💉 {proc.anesthetic_agent} ({proc.anesthetic_dosage || '1 carpule'})
+                          💉 {proc.anesthetic_agent} ({proc.anesthetic_dosage || __("1 carpule")})
                         </div>
                       )}
                     </div>
@@ -669,7 +670,7 @@ const GLTFDentalArch: React.FC<{
             )}
 
             <div className="text-[9px] text-slate-500 text-center pt-1">
-              Click to select surface · Double-click for 3D inspection
+              {__("Click to select surface · Double-click for 3D inspection")}
             </div>
           </div>
         </Html>
@@ -811,7 +812,7 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
             fallback={
               <Html center>
                 <div className="p-4 rounded-xl bg-slate-900 text-rose-400 border border-slate-700">
-                  Model render fallback
+                  {__("Model render fallback")}
                 </div>
               </Html>
             }
@@ -821,8 +822,8 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
                 <Html center>
                   <div className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 backdrop-blur-md shadow-2xl text-slate-100 min-w-[220px]">
                     <div className="w-7 h-7 border-3 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
-                    <span className="text-xs font-bold tracking-wide text-emerald-400">Loading High-Res 3D Dentition...</span>
-                    <span className="text-[10px] text-slate-400">32 Discrete Anatomical Teeth</span>
+                    <span className="text-xs font-bold tracking-wide text-emerald-400">{__("Loading High-Res 3D Dentition...")}</span>
+                    <span className="text-[10px] text-slate-400">{__("32 Discrete Anatomical Teeth")}</span>
                   </div>
                 </Html>
               }
@@ -875,10 +876,10 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
               ? 'bg-sky-500/90 hover:bg-sky-400 text-white border-sky-300 ring-2 ring-sky-400/50 shadow-sky-500/30'
               : 'bg-slate-900/80 hover:bg-slate-800 text-slate-200 border-slate-700/80'
           }`}
-          title="Toggle X-Ray translucent view to inspect pulp chambers, root canals, and internal anatomy"
+          title={__("Toggle X-Ray translucent view to inspect pulp chambers, root canals, and internal anatomy")}
         >
           <Sparkles className={`w-3.5 h-3.5 ${xrayMode ? 'animate-pulse text-white' : 'text-sky-400'}`} />
-          <span>{xrayMode ? 'X-Ray / Endo Active' : 'X-Ray View'}</span>
+          <span>{xrayMode ? __("X-Ray / Endo Active") : __("X-Ray View")}</span>
         </button>
 
         {/* Anatomical Layer Toggles Dropdown */}
@@ -887,22 +888,22 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
             type="button"
             onClick={() => setShowLayerMenu(!showLayerMenu)}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border backdrop-blur-md shadow-lg bg-slate-900/80 hover:bg-slate-800 text-slate-200 border-slate-700/80 transition-all"
-            title="Toggle anatomical layers (Crowns, Roots, Dentin, Pulp)"
+            title={__("Toggle anatomical layers (Crowns, Roots, Dentin, Pulp)")}
           >
             <Layers className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Layers</span>
+            <span>{__("Layers")}</span>
           </button>
 
           {showLayerMenu && (
             <div className="absolute top-full left-0 mt-2 w-48 p-2 rounded-xl bg-slate-900/95 border border-slate-700/90 shadow-2xl backdrop-blur-md flex flex-col gap-1 z-30">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1">
-                Anatomy Visibility:
+                {__("Anatomy Visibility:")}
               </span>
               {[
-                { key: 'crowns', label: 'Enamel Crowns' },
-                { key: 'roots', label: 'Roots (Cementum)' },
-                { key: 'dentin', label: 'Internal Dentin' },
-                { key: 'pulp', label: 'Pulp & Canals' },
+                { key: 'crowns', label: __("Enamel Crowns") },
+                { key: 'roots', label: __("Roots (Cementum)") },
+                { key: 'dentin', label: __("Internal Dentin") },
+                { key: 'pulp', label: __("Pulp & Canals") },
               ].map(({ key, label }) => {
                 const k = key as keyof LayerVisibility;
                 const active = layers[k];
@@ -929,11 +930,11 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
           type="button"
           onClick={() => setNumberingSystem(numberingSystem === 'fdi' ? 'universal' : 'fdi')}
           className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border backdrop-blur-md shadow-lg bg-slate-900/80 hover:bg-slate-800 text-slate-200 border-slate-700/80 transition-all"
-          title="Switch between FDI (11-48) and Universal (#01-#32) numbering"
+          title={__("Switch between FDI (11-48) and Universal (#01-#32) numbering")}
         >
           <span className="text-amber-400 font-bold text-[11px]">{numberingSystem.toUpperCase()}</span>
           <span className="text-[11px] text-slate-300">
-            {numberingSystem === 'fdi' ? 'FDI (11-48)' : 'Universal (#1-32)'}
+            {numberingSystem === 'fdi' ? __("FDI (11-48)") : __("Universal (#1-32)")}
           </span>
         </button>
 
@@ -949,7 +950,7 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
               ? 'bg-amber-600/90 hover:bg-amber-500 text-white border-amber-400'
               : 'bg-slate-900/80 hover:bg-slate-800 text-slate-200 border-slate-700/80'
           }`}
-          title={selectedTooth ? `Isolate Tooth #${selectedTooth}` : 'Select a tooth first to isolate'}
+          title={selectedTooth ? `Isolate Tooth #${selectedTooth}` : __("Select a tooth first to isolate")}
         >
           <Crosshair className="w-3.5 h-3.5" />
           <span>{isolateTooth ? `Solo Tooth #${selectedTooth}` : `Isolate #${selectedTooth || '--'}`}</span>
@@ -964,7 +965,7 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
               archMode === 'both' ? 'bg-emerald-600 text-white shadow' : 'text-slate-300 hover:text-white'
             }`}
           >
-            Both Arches
+            {__("Both Arches")}
           </button>
           <button
             type="button"
@@ -972,9 +973,9 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
             className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${
               archMode === 'upper' ? 'bg-emerald-600 text-white shadow' : 'text-slate-300 hover:text-white'
             }`}
-            title="Maxillary Arch (FDI 11-28)"
+            title={__("Maxillary Arch (FDI 11-28)")}
           >
-            Upper (Maxilla)
+            {__("Upper (Maxilla)")}
           </button>
           <button
             type="button"
@@ -982,9 +983,9 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
             className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${
               archMode === 'lower' ? 'bg-emerald-600 text-white shadow' : 'text-slate-300 hover:text-white'
             }`}
-            title="Mandibular Arch (FDI 31-48)"
+            title={__("Mandibular Arch (FDI 31-48)")}
           >
-            Lower (Mandible)
+            {__("Lower (Mandible)")}
           </button>
         </div>
       </div>
@@ -993,7 +994,7 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
       <div className="absolute bottom-3 left-3 z-20 flex flex-wrap items-center gap-1.5 bg-slate-900/85 border border-slate-700/80 p-1.5 rounded-xl backdrop-blur-md shadow-xl text-[11px]">
         <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 flex items-center gap-1">
           <Camera className="w-3 h-3 text-emerald-400" />
-          Views:
+          {__("Views:")}
         </span>
         <button
           type="button"
@@ -1002,7 +1003,7 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
             cameraPreset === 'frontal' ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800'
           }`}
         >
-          Frontal
+          {__("Frontal")}
         </button>
         <button
           type="button"
@@ -1010,9 +1011,9 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
           className={`px-2 py-1 rounded-lg font-medium transition-colors ${
             cameraPreset === 'upper_occlusal' ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800'
           }`}
-          title="Upper biting surfaces"
+          title={__("Upper biting surfaces")}
         >
-          Upper Occlusal
+          {__("Upper Occlusal")}
         </button>
         <button
           type="button"
@@ -1020,9 +1021,9 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
           className={`px-2 py-1 rounded-lg font-medium transition-colors ${
             cameraPreset === 'lower_occlusal' ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800'
           }`}
-          title="Lower biting surfaces"
+          title={__("Lower biting surfaces")}
         >
-          Lower Occlusal
+          {__("Lower Occlusal")}
         </button>
         <button
           type="button"
@@ -1031,7 +1032,7 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
             cameraPreset === 'right_bite' ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800'
           }`}
         >
-          Right Bite
+          {__("Right Bite")}
         </button>
         <button
           type="button"
@@ -1040,7 +1041,7 @@ export const Dental3DViewer: React.FC<Dental3DViewerProps> = ({
             cameraPreset === 'left_bite' ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800'
           }`}
         >
-          Left Bite
+          {__("Left Bite")}
         </button>
       </div>
     </div>

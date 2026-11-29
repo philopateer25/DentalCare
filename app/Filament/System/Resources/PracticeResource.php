@@ -15,6 +15,8 @@ use Filament\Tables\Table;
 
 class PracticeResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = Practice::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-building-office-2';
@@ -26,11 +28,11 @@ class PracticeResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Clinic Information')
+                Forms\Components\Section::make(__('Clinic Information'))
                     ->schema([
                         Forms\Components\Select::make('type')
                             ->label('Clinic Type')
-                            ->options(Practice::TYPES)
+                            ->options(\App\Services\LanguageHelper::labels(Practice::TYPES))
                             ->default('dental')
                             ->required()
                             ->live()
@@ -65,7 +67,7 @@ class PracticeResource extends Resource
                             ->default(true),
                     ])->columns(2),
 
-                Forms\Components\Section::make('SaaS Licensing & Tier')
+                Forms\Components\Section::make(__('SaaS Licensing & Tier'))
                     ->schema([
                         Forms\Components\Select::make('package_tier')
                             ->label('Subscription Tier / Package')
@@ -85,8 +87,8 @@ class PracticeResource extends Resource
                             }),
                         Forms\Components\Select::make('license_status')
                             ->options([
-                                'active' => 'Active',
-                                'suspended' => 'Suspended (Payment Due)',
+                                'active' => __('Active'),
+                                'suspended' => __('Suspended (Payment Due)'),
                             ])
                             ->required()
                             ->default('active')
@@ -102,14 +104,14 @@ class PracticeResource extends Resource
                             ->minValue(1)
                             ->default(5)
                             ->required()
-                            ->helperText('amigo: 2 | Pro: 3 (+1/$15) | Ultra: 5 (+1/$20)'),
+                            ->helperText(__('amigo: 2 | Pro: 3 (+1/$15) | Ultra: 5 (+1/$20)')),
                         Forms\Components\TextInput::make('xray_limit')
                             ->label('Max Allowed X-Ray Workstations')
                             ->numeric()
                             ->minValue(0)
                             ->default(3)
                             ->required()
-                            ->helperText('amigo: 0 | Pro: 1 | Ultra: 3 (+1/$10)'),
+                            ->helperText(__('amigo: 0 | Pro: 1 | Ultra: 3 (+1/$10)')),
                         Forms\Components\CheckboxList::make('features')
                             ->label('Active Feature Flags (Overrides / Customizations)')
                             ->options(FeatureManager::getOptions())

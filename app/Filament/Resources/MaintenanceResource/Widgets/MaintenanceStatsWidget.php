@@ -39,20 +39,20 @@ class MaintenanceStatsWidget extends BaseWidget
             ->sum('cost');
 
         return [
-            Stat::make('Active jobs', $active)
-                ->description($inProgress.' in progress')
+            Stat::make(__('Active jobs'), $active)
+                ->description(__(':count in progress', ['count' => $inProgress]))
                 ->descriptionIcon('heroicon-m-wrench-screwdriver')
                 ->color('primary'),
-            Stat::make('Closures right now', $closingNow)
+            Stat::make(__('Closures right now'), $closingNow)
                 ->description($closingNow ? 'Rooms blocked for booking' : 'All rooms bookable')
                 ->descriptionIcon($closingNow ? 'heroicon-m-no-symbol' : 'heroicon-m-check-circle')
                 ->color($closingNow ? 'danger' : 'success'),
-            Stat::make('Next scheduled', $next ? $next->starts_at->format('D, M j H:i') : '—')
+            Stat::make(__('Next scheduled'), $next ? $next->starts_at->format('D, M j H:i') : '—')
                 ->description($next?->title ?? 'Nothing scheduled')
                 ->descriptionIcon('heroicon-m-calendar-days')
                 ->color('info'),
-            Stat::make('Spent this month', CurrencyHelper::format($monthCost))
-                ->description('Completed jobs')
+            Stat::make(__('Spent this month'), CurrencyHelper::format($monthCost))
+                ->description(__('Completed jobs'))
                 ->descriptionIcon('heroicon-m-banknotes')
                 ->color('warning'),
         ];

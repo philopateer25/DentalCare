@@ -2,6 +2,7 @@ import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { CONDITION_COLORS, CONDITION_LABELS } from '../../Components/Dental3D/types';
 import { http, errorMessage, type WorkspaceData } from './api';
 import ToothMap from './ToothMap';
+import { __ } from '../../i18n';
 
 const Viewer3DPanel = React.lazy(() => import('./Viewer3DPanel'));
 
@@ -48,17 +49,17 @@ export default function ChartPreview({ config }: { config: any }) {
     <div ref={ref} className="dxw-root flex flex-col gap-3 text-slate-900 dark:text-slate-100">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-1.5">
-          {needs > 0 && <span className="rounded-full bg-brand-red px-2.5 py-1 text-[11px] font-bold text-white">{needs} need treatment</span>}
+          {needs > 0 && <span className="rounded-full bg-brand-red px-2.5 py-1 text-[11px] font-bold text-white">{needs} {__("need treatment")}</span>}
           {Object.entries(counts).map(([c, n]) => (
             <span key={c} className="flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold dark:bg-slate-800">
               <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: (CONDITION_COLORS as any)[c] }} />{n} {condLabel(c)}
             </span>
           ))}
-          {data && needs === 0 && Object.keys(counts).length === 0 && <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">No findings charted</span>}
+          {data && needs === 0 && Object.keys(counts).length === 0 && <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">{__("No findings charted")}</span>}
         </div>
         <div className="flex gap-2">
-          <a href={`${config.chartUrl}?view=perio`} className="flex min-h-[40px] items-center rounded-lg bg-slate-100 px-3 text-xs font-bold text-brand-deep hover:bg-slate-200 dark:bg-slate-800 dark:text-indigo-200">Gum chart</a>
-          <a href={`${config.chartUrl}?tooth=${selected}`} className="flex min-h-[40px] items-center rounded-lg bg-brand-deep px-3 text-xs font-bold text-white hover:bg-brand">Open dental chart</a>
+          <a href={`${config.chartUrl}?view=perio`} className="flex min-h-[40px] items-center rounded-lg bg-slate-100 px-3 text-xs font-bold text-brand-deep hover:bg-slate-200 dark:bg-slate-800 dark:text-indigo-200">{__("Gum chart")}</a>
+          <a href={`${config.chartUrl}?tooth=${selected}`} className="flex min-h-[40px] items-center rounded-lg bg-brand-deep px-3 text-xs font-bold text-white hover:bg-brand">{__("Open dental chart")}</a>
         </div>
       </div>
 
@@ -67,17 +68,17 @@ export default function ChartPreview({ config }: { config: any }) {
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_260px]">
         <div className="dxw-viewer relative h-[52vh] min-h-[360px] overflow-hidden rounded-xl bg-slate-950">
           {visible && data && config.has3d ? (
-            <Suspense fallback={<div className="grid h-full place-items-center text-sm text-slate-400">Loading 3D engine…</div>}>
+            <Suspense fallback={<div className="grid h-full place-items-center text-sm text-slate-400">{__("Loading 3D engine…")}</div>}>
               <Viewer3DPanel teethRecords={records as any} plannedProcedures={procs} selectedTooth={selected} onSelectTooth={setSelected} onVoiceNote={() => {}} modelUrl={config.modelUrl} />
             </Suspense>
           ) : (
-            <div className="grid h-full place-items-center text-sm text-slate-400">{config.has3d ? 'Loading chart…' : '3D view is not enabled for this clinic.'}</div>
+            <div className="grid h-full place-items-center text-sm text-slate-400">{config.has3d ? __("Loading chart…") : __("3D view is not enabled for this clinic.")}</div>
           )}
         </div>
 
         <div className="rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-base font-bold">Tooth #{selected}</p>
+            <p className="text-base font-bold">{__("Tooth #")}{selected}</p>
             {rec && <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-bold dark:bg-slate-900">{STATUS[rec.status] || rec.status}</span>}
           </div>
           <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
@@ -85,13 +86,13 @@ export default function ChartPreview({ config }: { config: any }) {
             {condLabel(rec?.condition || 'healthy')}{rec?.clinical_details?.diagnosis ? ` · ${rec.clinical_details.diagnosis}` : ''}
           </p>
           {rec?.notes && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{rec.notes}</p>}
-          <p className="mt-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">Procedures</p>
-          {toothProcs.length === 0 ? <p className="text-xs text-slate-500">None.</p> : (
+          <p className="mt-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">{__("Procedures")}</p>
+          {toothProcs.length === 0 ? <p className="text-xs text-slate-500">{__("None.")}</p> : (
             <ul className="mt-1 grid gap-1">
               {toothProcs.map((p) => (
                 <li key={p.id} className="flex justify-between gap-2 rounded-md bg-white px-2 py-1.5 text-xs dark:bg-slate-900">
                   <span className="min-w-0 truncate"><b>{p.procedure_code?.code}</b> {p.procedure_code?.title}</span>
-                  <span className={`shrink-0 font-bold ${p.status === 'completed' ? 'text-brand-teal' : 'text-brand'}`}>{p.status === 'completed' ? 'Done' : 'Planned'}</span>
+                  <span className={`shrink-0 font-bold ${p.status === 'completed' ? 'text-brand-teal' : 'text-brand'}`}>{p.status === 'completed' ? __("Done") : __("Planned")}</span>
                 </li>
               ))}
             </ul>

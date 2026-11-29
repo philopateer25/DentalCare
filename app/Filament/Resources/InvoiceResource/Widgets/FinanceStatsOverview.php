@@ -39,28 +39,28 @@ class FinanceStatsOverview extends BaseWidget
         $collectionRate = $totalProduction > 0 ? round(($totalCollections / $totalProduction) * 100, 1) : 0;
 
         return [
-            Stat::make('Gross Invoiced (Production)', \App\Services\CurrencyHelper::format($totalProduction))
-                ->description('Total clinical procedure billing')
+            Stat::make(__('Gross Invoiced (Production)'), \App\Services\CurrencyHelper::format($totalProduction))
+                ->description(__('Total clinical procedure billing'))
                 ->icon('heroicon-o-document-text')
                 ->color('primary'),
 
-            Stat::make('Net Cash Collections', \App\Services\CurrencyHelper::format($totalCollections))
-                ->description("Collection Efficiency: {$collectionRate}%")
+            Stat::make(__('Net Cash Collections'), \App\Services\CurrencyHelper::format($totalCollections))
+                ->description(__('Collection Efficiency: :rate%', ['rate' => $collectionRate]))
                 ->icon('heroicon-o-banknotes')
                 ->color('success'),
 
-            Stat::make('Outstanding Accounts Receivable (A/R)', \App\Services\CurrencyHelper::format($totalOutstandingAR))
+            Stat::make(__('Outstanding Accounts Receivable (A/R)'), \App\Services\CurrencyHelper::format($totalOutstandingAR))
                 ->description($totalOutstandingAR > 0 ? 'Pending patient & insurance balances' : 'Zero outstanding balance')
                 ->icon('heroicon-o-clock')
                 ->color($totalOutstandingAR > 0 ? 'warning' : 'success'),
 
-            Stat::make('Total Operating Expenses', \App\Services\CurrencyHelper::format($totalExpenses))
-                ->description('Overhead: ' . \App\Services\CurrencyHelper::format($clinicExpenses) . ' | Payroll: ' . \App\Services\CurrencyHelper::format($payrollExpenses) . ' | Splits: ' . \App\Services\CurrencyHelper::format($commissionExpenses))
+            Stat::make(__('Total Operating Expenses'), \App\Services\CurrencyHelper::format($totalExpenses))
+                ->description(__('Overhead') . ': ' . \App\Services\CurrencyHelper::format($clinicExpenses) . ' | ' . __('Payroll') . ': ' . \App\Services\CurrencyHelper::format($payrollExpenses) . ' | ' . __('Splits') . ': ' . \App\Services\CurrencyHelper::format($commissionExpenses))
                 ->icon('heroicon-o-receipt-percent')
                 ->color('danger'),
 
-            Stat::make('Net Operating Cash Profit', \App\Services\CurrencyHelper::format($netProfit))
-                ->description('Collections minus expenses (including payroll & doctor splits)')
+            Stat::make(__('Net Operating Cash Profit'), \App\Services\CurrencyHelper::format($netProfit))
+                ->description(__('Collections minus expenses (including payroll & doctor splits)'))
                 ->icon('heroicon-o-chart-bar')
                 ->color($netProfit >= 0 ? 'success' : 'danger'),
         ];

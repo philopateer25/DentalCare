@@ -13,6 +13,8 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class BackupManager extends Page
 {
+    use \App\Filament\Concerns\TranslatesPageLabels;
+
     use WithFileUploads;
 
     protected static ?string $navigationIcon = 'heroicon-o-shield-check';
@@ -87,9 +89,9 @@ class BackupManager extends Page
                 ->icon('heroicon-o-arrow-path')
                 ->color('primary')
                 ->requiresConfirmation()
-                ->modalHeading('Generate Immediate Encrypted Backup')
-                ->modalDescription('This will create an atomic snapshot of the entire database and all clinic files (patient documents, voice notes, license, configs) encrypted with AES-256. Proceed?')
-                ->modalSubmitActionLabel('Start Backup')
+                ->modalHeading(__('Generate Immediate Encrypted Backup'))
+                ->modalDescription(__('This will create an atomic snapshot of the entire database and all clinic files (patient documents, voice notes, license, configs) encrypted with AES-256. Proceed?'))
+                ->modalSubmitActionLabel(__('Start Backup'))
                 ->action('createBackupNow'),
 
             Action::make('openUploadModal')
@@ -107,14 +109,14 @@ class BackupManager extends Page
             $result = $backupService->createBackup();
 
             Notification::make()
-                ->title('Backup Created Successfully')
-                ->body("Archive: {$result['filename']} ({$result['size_formatted']})")
+                ->title(__('Backup Created Successfully'))
+                ->body(__('Archive') . ": {$result['filename']} ({$result['size_formatted']})")
                 ->success()
                 ->duration(10000)
                 ->send();
         } catch (\Throwable $e) {
             Notification::make()
-                ->title('Backup Generation Failed')
+                ->title(__('Backup Generation Failed'))
                 ->body($e->getMessage())
                 ->danger()
                 ->send();
@@ -128,15 +130,15 @@ class BackupManager extends Page
             $filePath = $backupService->getDownloadPath($filename);
 
             Notification::make()
-                ->title('Download Initiated')
-                ->body("Downloading {$filename}...")
+                ->title(__('Download Initiated'))
+                ->body(__('Downloading :file...', ['file' => $filename]))
                 ->info()
                 ->send();
 
             return response()->download($filePath);
         } catch (\Throwable $e) {
             Notification::make()
-                ->title('Download Failed')
+                ->title(__('Download Failed'))
                 ->body($e->getMessage())
                 ->danger()
                 ->send();
@@ -170,8 +172,8 @@ class BackupManager extends Page
         if (! $backupService->verifyDeletePassword($this->deletePassword)) {
             $this->deleteErrorMessage = 'Incorrect security password. Deletion rejected.';
             Notification::make()
-                ->title('Deletion Rejected')
-                ->body('The security password entered is incorrect.')
+                ->title(__('Deletion Rejected'))
+                ->body(__('The security password entered is incorrect.'))
                 ->danger()
                 ->send();
 
@@ -184,14 +186,14 @@ class BackupManager extends Page
             $this->closeDeleteModal();
 
             Notification::make()
-                ->title('Backup Permanently Deleted')
-                ->body("Archive {$deletedFile} was safely removed.")
+                ->title(__('Backup Permanently Deleted'))
+                ->body(__('Archive :file was safely removed.', ['file' => $deletedFile]))
                 ->success()
                 ->send();
         } catch (\Throwable $e) {
             $this->deleteErrorMessage = $e->getMessage();
             Notification::make()
-                ->title('Deletion Failed')
+                ->title(__('Deletion Failed'))
                 ->body($e->getMessage())
                 ->danger()
                 ->send();
@@ -241,15 +243,19 @@ class BackupManager extends Page
             $this->closeRestoreModal();
 
             Notification::make()
-                ->title('System Restored Successfully!')
-                ->body("Backup {$restoredFile} was restored. Database: ".($result['database_restored'] ? 'Restored' : 'Skipped')." | Files: {$result['files_restored_count']}. Refresh the page to see updated data.")
+                ->title(__('System Restored Successfully!'))
+                ->body(__('Backup :file was restored. Database: :database | Files: :files. Refresh the page to see updated data.', [
+                    'file' => $restoredFile,
+                    'database' => $result['database_restored'] ? __('Restored') : __('Skipped'),
+                    'files' => $result['files_restored_count'],
+                ]))
                 ->success()
                 ->persistent()
                 ->send();
         } catch (\Throwable $e) {
             $this->restoreErrorMessage = $e->getMessage();
             Notification::make()
-                ->title('System Restore Failed')
+                ->title(__('System Restore Failed'))
                 ->body($e->getMessage())
                 ->danger()
                 ->persistent()
@@ -275,8 +281,8 @@ class BackupManager extends Page
     {
         if (! $this->uploadedBackup) {
             Notification::make()
-                ->title('No File Selected')
-                ->body('Please choose an encrypted (.enc) or ZIP (.zip) backup file.')
+                ->title(__('No File Selected'))
+                ->body(__('Please choose an encrypted (.enc) or ZIP (.zip) backup file.'))
                 ->warning()
                 ->send();
 
@@ -302,13 +308,13 @@ class BackupManager extends Page
             $this->openRestoreModal(basename($clientName));
 
             Notification::make()
-                ->title('Backup Uploaded Successfully')
-                ->body("Archive {$clientName} is ready. Confirm below to restore.")
+                ->title(__('Backup Uploaded Successfully'))
+                ->body(__('Archive :file is ready. Confirm below to restore.', ['file' => $clientName]))
                 ->info()
                 ->send();
         } catch (\Throwable $e) {
             Notification::make()
-                ->title('Upload Failed')
+                ->title(__('Upload Failed'))
                 ->body($e->getMessage())
                 ->danger()
                 ->send();

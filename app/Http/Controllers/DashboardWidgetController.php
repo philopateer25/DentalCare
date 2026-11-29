@@ -43,7 +43,7 @@ class DashboardWidgetController extends Controller
     {
         $user = auth()->user();
         if (! $user) {
-            return response()->json(['message' => 'Unauthenticated'], 401);
+            return response()->json(['message' => __('Unauthenticated')], 401);
         }
 
         $validated = $request->validate([
@@ -53,7 +53,7 @@ class DashboardWidgetController extends Controller
         $updated = $this->widgetEngine->updateUserPreferences($user, $validated['preferences']);
 
         return response()->json([
-            'message' => 'Dashboard widget preferences updated successfully.',
+            'message' => __('Dashboard widget preferences updated successfully.'),
             'preferences' => $updated,
         ]);
     }

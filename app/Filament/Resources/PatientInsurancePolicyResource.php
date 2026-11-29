@@ -16,6 +16,8 @@ use Filament\Tables\Table;
 
 class PatientInsurancePolicyResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = PatientInsurancePolicy::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-identification';
@@ -44,7 +46,7 @@ class PatientInsurancePolicyResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Policyholder & Insurance Plan')
+                Forms\Components\Section::make(__('Policyholder & Insurance Plan'))
                     ->schema([
                         Forms\Components\Select::make('patient_id')
                             ->label('Patient')
@@ -63,31 +65,31 @@ class PatientInsurancePolicyResource extends Resource
                             ->label('Member / Policy ID #')
                             ->default(fn () => 'POL-' . date('Y') . '-' . str_pad((string) (PatientInsurancePolicy::max('id') + 1), 5, '0', STR_PAD_LEFT))
                             ->required()
-                            ->placeholder('Auto-generated (e.g. POL-2026-00001)'),
+                            ->placeholder(__('Auto-generated (e.g. POL-2026-00001)')),
                         Forms\Components\TextInput::make('group_number')
                             ->label('Employer Group #')
                             ->default(fn () => 'GRP-' . str_pad((string) (PatientInsurancePolicy::max('id') + 1), 4, '0', STR_PAD_LEFT))
-                            ->placeholder('Auto-generated (e.g. GRP-0001)'),
+                            ->placeholder(__('Auto-generated (e.g. GRP-0001)')),
                         Forms\Components\TextInput::make('subscriber_name')
                             ->label('Primary Subscriber Name')
                             ->required()
-                            ->placeholder('Name as printed on insurance card'),
+                            ->placeholder(__('Name as printed on insurance card')),
                         Forms\Components\Select::make('subscriber_relationship')
                             ->label('Relationship to Subscriber')
                             ->options([
-                                'self' => 'Self (Primary Insured)',
-                                'spouse' => 'Spouse',
-                                'child' => 'Dependent Child',
-                                'other' => 'Other Dependent',
+                                'self' => __('Self (Primary Insured)'),
+                                'spouse' => __('Spouse'),
+                                'child' => __('Dependent Child'),
+                                'other' => __('Other Dependent'),
                             ])
                             ->default('self')
                             ->required(),
                         Forms\Components\Select::make('plan_type')
                             ->options([
-                                'PPO' => 'Preferred Provider (PPO)',
-                                'HMO / DMO' => 'Dental HMO / Capitation',
-                                'Indemnity' => 'Traditional Indemnity',
-                                'Direct Reimbursement' => 'Direct Reimbursement',
+                                'PPO' => __('Preferred Provider (PPO)'),
+                                'HMO / DMO' => __('Dental HMO / Capitation'),
+                                'Indemnity' => __('Traditional Indemnity'),
+                                'Direct Reimbursement' => __('Direct Reimbursement'),
                             ])
                             ->default('PPO')
                             ->required(),
@@ -97,7 +99,7 @@ class PatientInsurancePolicyResource extends Resource
                             ->required(),
                     ])->columns(3),
 
-                Forms\Components\Section::make('Financial Maximums & Co-Insurance Coverage')
+                Forms\Components\Section::make(__('Financial Maximums & Co-Insurance Coverage'))
                     ->schema([
                         Forms\Components\TextInput::make('annual_maximum')
                             ->label('Annual Benefit Maximum')
@@ -146,7 +148,7 @@ class PatientInsurancePolicyResource extends Resource
                             ->default(1500.00),
                     ])->columns(4),
 
-                Forms\Components\Section::make('Policy Term & Validity')
+                Forms\Components\Section::make(__('Policy Term & Validity'))
                     ->schema([
                         Forms\Components\DatePicker::make('effective_date')
                             ->label('Effective Date')

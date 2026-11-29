@@ -261,8 +261,8 @@ class PatientMedicalHistory360Widget extends Widget
         ];
 
         Notification::make()
-            ->title("Tooth #{$toothNumber} Updated")
-            ->body("Condition set to: " . ($labels[$condition] ?? ucfirst($condition)))
+            ->title(__('Tooth #:tooth Updated', ['tooth' => $toothNumber]))
+            ->body(__('Condition set to: :condition', ['condition' => __($labels[$condition] ?? ucfirst($condition))]))
             ->success()
             ->send();
 
@@ -348,7 +348,7 @@ class PatientMedicalHistory360Widget extends Widget
         $this->invalidateCaches();
 
         Notification::make()
-            ->title('External treatment logged')
+            ->title(__('External treatment logged'))
             ->success()
             ->send();
 
@@ -377,7 +377,7 @@ class PatientMedicalHistory360Widget extends Widget
         }
 
         Notification::make()
-            ->title('External treatment removed')
+            ->title(__('External treatment removed'))
             ->warning()
             ->send();
 
@@ -784,7 +784,7 @@ class PatientMedicalHistory360Widget extends Widget
                 if (!$plan) {
                     $plan = $this->record->treatmentPlans()->create([
                         'doctor_id' => auth()->id() ?? 1,
-                        'title' => 'Treatment Plan - 3D Odontogram Charting',
+                        'title' => __('Treatment Plan - 3D Odontogram Charting'),
                         'status' => 'draft',
                         'total_amount' => 0,
                         'discount_amount' => 0,
@@ -819,8 +819,8 @@ class PatientMedicalHistory360Widget extends Widget
         $this->openTooth3DModal($toothNumber);
 
         Notification::make()
-            ->title("Tooth #{$toothNumber} Clinical Record Updated")
-            ->body("Status: " . ucfirst(str_replace('_', ' ', $this->detailStatus)) . $procedureAddedNotice)
+            ->title(__('Tooth #:tooth Clinical Record Updated', ['tooth' => $toothNumber]))
+            ->body(__('Status') . ': ' . __(ucfirst(str_replace('_', ' ', $this->detailStatus))) . $procedureAddedNotice)
             ->success()
             ->send();
 
@@ -839,9 +839,9 @@ class PatientMedicalHistory360Widget extends Widget
         if (!$med || $med->diabetic_status === null) {
             $risks['diabetes'] = [
                 'level' => 'unknown',
-                'title' => 'Diabetes Mellitus',
+                'title' => __('Diabetes Mellitus'),
                 'badge' => 'Unassessed / Missing Data',
-                'description' => 'Diabetic status not yet recorded. Confirm blood glucose/HbA1c prior to invasive surgical procedures.',
+                'description' => __('Diabetic status not yet recorded. Confirm blood glucose/HbA1c prior to invasive surgical procedures.'),
                 'color' => 'amber',
             ];
         } elseif ($med->diabetic_status) {
@@ -854,7 +854,7 @@ class PatientMedicalHistory360Widget extends Widget
 
             $risks['diabetes'] = [
                 'level' => 'danger',
-                'title' => 'Diabetes Mellitus (Active Risk)',
+                'title' => __('Diabetes Mellitus (Active Risk)'),
                 'badge' => 'High Risk · ' . ($med->hba1c_level ?: 'Active'),
                 'description' => implode(' · ', $details),
                 'color' => 'rose',
@@ -862,9 +862,9 @@ class PatientMedicalHistory360Widget extends Widget
         } else {
             $risks['diabetes'] = [
                 'level' => 'safe',
-                'title' => 'Diabetes Mellitus',
+                'title' => __('Diabetes Mellitus'),
                 'badge' => 'Documented Negative',
-                'description' => 'Patient has confirmed no history of diabetes or blood sugar abnormalities.',
+                'description' => __('Patient has confirmed no history of diabetes or blood sugar abnormalities.'),
                 'color' => 'emerald',
             ];
         }
@@ -873,9 +873,9 @@ class PatientMedicalHistory360Widget extends Widget
         if (!$med || $med->bleeding_disorder === null) {
             $risks['bleeding'] = [
                 'level' => 'unknown',
-                'title' => 'Bleeding / Blood Thinners',
+                'title' => __('Bleeding / Blood Thinners'),
                 'badge' => 'Unassessed / Missing Data',
-                'description' => 'Coagulation status unassessed. Verify anticoagulant medications and INR before extractions.',
+                'description' => __('Coagulation status unassessed. Verify anticoagulant medications and INR before extractions.'),
                 'color' => 'amber',
             ];
         } elseif ($med->bleeding_disorder) {
@@ -884,17 +884,17 @@ class PatientMedicalHistory360Widget extends Widget
 
             $risks['bleeding'] = [
                 'level' => 'danger',
-                'title' => 'Bleeding / Anticoagulants (High Risk)',
+                'title' => __('Bleeding / Anticoagulants (High Risk)'),
                 'badge' => "Active Risk · {$drug}",
-                'description' => "{$drug} therapy active. {$inr}. Hemostasis precautions and local measures required.",
+                'description' => __(':drug therapy active. :inr. Hemostasis precautions and local measures required.', ['drug' => $drug, 'inr' => $inr]),
                 'color' => 'rose',
             ];
         } else {
             $risks['bleeding'] = [
                 'level' => 'safe',
-                'title' => 'Bleeding Disorders',
+                'title' => __('Bleeding Disorders'),
                 'badge' => 'Documented Negative',
-                'description' => 'No known bleeding disorders, coagulopathies, or current anticoagulant usage.',
+                'description' => __('No known bleeding disorders, coagulopathies, or current anticoagulant usage.'),
                 'color' => 'emerald',
             ];
         }
@@ -903,26 +903,26 @@ class PatientMedicalHistory360Widget extends Widget
         if (!$med || $med->bisphosphonate_therapy === null) {
             $risks['bisphosphonates'] = [
                 'level' => 'unknown',
-                'title' => 'Bisphosphonate Therapy (MRONJ)',
+                'title' => __('Bisphosphonate Therapy (MRONJ)'),
                 'badge' => 'Unassessed / Missing Data',
-                'description' => 'Bone antiresorptive therapy history not recorded. Screen before extractions or implant placement.',
+                'description' => __('Bone antiresorptive therapy history not recorded. Screen before extractions or implant placement.'),
                 'color' => 'amber',
             ];
         } elseif ($med->bisphosphonate_therapy) {
             $details = $med->bisphosphonate_details ?: 'Antiresorptive Bone Therapy Active';
             $risks['bisphosphonates'] = [
                 'level' => 'danger',
-                'title' => 'MRONJ High Risk Alert',
+                'title' => __('MRONJ High Risk Alert'),
                 'badge' => 'CRITICAL · Bisphosphonates Active',
-                'description' => "High risk of Medication-Related Osteonecrosis of the Jaw. Details: {$details}. Strictly avoid elective bone trauma.",
+                'description' => __('High risk of Medication-Related Osteonecrosis of the Jaw. Details: :details. Strictly avoid elective bone trauma.', ['details' => $details]),
                 'color' => 'rose',
             ];
         } else {
             $risks['bisphosphonates'] = [
                 'level' => 'safe',
-                'title' => 'Bisphosphonates (MRONJ)',
+                'title' => __('Bisphosphonates (MRONJ)'),
                 'badge' => 'Documented Cleared',
-                'description' => 'No history of oral or IV bisphosphonate or antiresorptive medication use.',
+                'description' => __('No history of oral or IV bisphosphonate or antiresorptive medication use.'),
                 'color' => 'slate',
             ];
         }
@@ -959,25 +959,25 @@ class PatientMedicalHistory360Widget extends Widget
         if (!empty($allergiesPositive)) {
             $risks['allergies'] = [
                 'level' => 'danger',
-                'title' => 'Allergies: Documented Positive',
+                'title' => __('Allergies: Documented Positive'),
                 'badge' => 'ALLERGY ALERT',
-                'description' => 'Confirmed Allergies: ' . implode(', ', $allergiesPositive),
+                'description' => __('Confirmed Allergies: :list', ['list' => implode(', ', array_map('__', $allergiesPositive))]),
                 'color' => 'rose',
             ];
         } elseif (!empty($allergiesUnknown)) {
             $risks['allergies'] = [
                 'level' => 'unknown',
-                'title' => 'Allergies: Partial Data',
+                'title' => __('Allergies: Partial Data'),
                 'badge' => 'Unassessed: ' . implode(', ', $allergiesUnknown),
-                'description' => 'Confirm allergy status for ' . implode(', ', $allergiesUnknown) . ' prior to administration.',
+                'description' => __('Confirm allergy status for :list prior to administration.', ['list' => implode(', ', array_map('__', $allergiesUnknown))]),
                 'color' => 'amber',
             ];
         } else {
             $risks['allergies'] = [
                 'level' => 'safe',
-                'title' => 'Allergies Cleared',
+                'title' => __('Allergies Cleared'),
                 'badge' => 'No Known Allergies',
-                'description' => 'Patient has confirmed no known allergies to Penicillin, Latex, or Local Anesthetics.',
+                'description' => __('Patient has confirmed no known allergies to Penicillin, Latex, or Local Anesthetics.'),
                 'color' => 'emerald',
             ];
         }
@@ -990,9 +990,9 @@ class PatientMedicalHistory360Widget extends Widget
 
             $risks['cardiac'] = [
                 'level' => 'danger',
-                'title' => 'Infective Endocarditis Risk',
+                'title' => __('Infective Endocarditis Risk'),
                 'badge' => 'ANTIBIOTIC PROPHYLAXIS REQUIRED',
-                'description' => "Administer prophylactic antibiotics (e.g., 2g Amoxicillin or 600mg Clindamycin) 30–60 min prior to bacteremic procedures. Indication: {$conditions}.",
+                'description' => __('Administer prophylactic antibiotics (e.g., 2g Amoxicillin or 600mg Clindamycin) 30–60 min prior to bacteremic procedures. Indication: :conditions.', ['conditions' => $conditions]),
                 'color' => 'rose',
             ];
         } elseif ($med && !empty($med->cardiac_conditions_json)) {
@@ -1002,9 +1002,9 @@ class PatientMedicalHistory360Widget extends Widget
 
             $risks['cardiac'] = [
                 'level' => 'warning',
-                'title' => 'Cardiovascular History',
+                'title' => __('Cardiovascular History'),
                 'badge' => 'Cardiac Caution',
-                'description' => "Conditions on record: {$conditions}. Monitor vitals and limit epinephrine as indicated.",
+                'description' => __('Conditions on record: :conditions. Monitor vitals and limit epinephrine as indicated.', ['conditions' => $conditions]),
                 'color' => 'amber',
             ];
         }
@@ -1015,17 +1015,17 @@ class PatientMedicalHistory360Widget extends Widget
             $bpReading = $med->typical_blood_pressure ? "BP: {$med->typical_blood_pressure}" : $bpStage;
             $risks['hypertension'] = [
                 'level' => 'danger',
-                'title' => 'Hypertension & Anesthetic Protocol',
+                'title' => __('Hypertension & Anesthetic Protocol'),
                 'badge' => "Caution · {$bpReading}",
-                'description' => "Hypertension active. Vasoconstrictor safety protocol: Limit epinephrine to max 0.04 mg (≤ 2 carpules 1:100,000) or utilize 3% Mepivacaine plain without vasoconstrictor.",
+                'description' => __("Hypertension active. Vasoconstrictor safety protocol: Limit epinephrine to max 0.04 mg (≤ 2 carpules 1:100,000) or utilize 3% Mepivacaine plain without vasoconstrictor."),
                 'color' => 'rose',
             ];
         } elseif ($med && $med->hypertension_status === false) {
             $risks['hypertension'] = [
                 'level' => 'safe',
-                'title' => 'Blood Pressure / Hypertension',
+                'title' => __('Blood Pressure / Hypertension'),
                 'badge' => 'Documented Normal',
-                'description' => 'Patient has normal blood pressure with no documented hypertensive disease.',
+                'description' => __('Patient has normal blood pressure with no documented hypertensive disease.'),
                 'color' => 'emerald',
             ];
         }
@@ -1037,7 +1037,7 @@ class PatientMedicalHistory360Widget extends Widget
             $anxNote = ($med->dental_anxiety_level && $med->dental_anxiety_level !== 'low') ? 'Sedation protocol / nitrous oxide advised.' : '';
             $risks['anxiety_reflex'] = [
                 'level' => 'warning',
-                'title' => 'Dental Anxiety & Gag Reflex',
+                'title' => __('Dental Anxiety & Gag Reflex'),
                 'badge' => $anxLabel,
                 'description' => trim("{$gagNote}{$anxNote}"),
                 'color' => 'amber',
@@ -1049,9 +1049,9 @@ class PatientMedicalHistory360Widget extends Widget
             $trim = ucwords(str_replace('_', ' ', $med->pregnancy_trimester));
             $risks['pregnancy'] = [
                 'level' => 'warning',
-                'title' => 'Pregnancy Protocol',
+                'title' => __('Pregnancy Protocol'),
                 'badge' => "{$trim} Trimester",
-                'description' => "Strict maternal/fetal safety: Avoid non-urgent radiographs (double apron if required). Strictly avoid NSAIDs in 3rd trimester. Safe local anesthetic: 2% Lidocaine with 1:100,000 epi.",
+                'description' => __("Strict maternal/fetal safety: Avoid non-urgent radiographs (double apron if required). Strictly avoid NSAIDs in 3rd trimester. Safe local anesthetic: 2% Lidocaine with 1:100,000 epi."),
                 'color' => 'amber',
             ];
         }
@@ -1084,16 +1084,16 @@ class PatientMedicalHistory360Widget extends Widget
         $teeth = [];
 
         $conditionLabels = [
-            'missing' => ['label' => 'Missing Tooth', 'color' => 'slate'],
-            'crown' => ['label' => 'Crown', 'color' => 'amber'],
-            'implant' => ['label' => 'Implant', 'color' => 'cyan'],
-            'root_canal' => ['label' => 'Root Canal (Endo)', 'color' => 'purple'],
-            'active_caries' => ['label' => 'Active Caries', 'color' => 'rose'],
-            'caries' => ['label' => 'Active Caries', 'color' => 'rose'],
-            'composite_filled' => ['label' => 'Composite Filling', 'color' => 'blue'],
-            'restoration' => ['label' => 'Restoration', 'color' => 'blue'],
-            'healthy' => ['label' => 'Healthy / Sound', 'color' => 'emerald'],
-            'custom' => ['label' => 'Custom Finding', 'color' => 'indigo'],
+            'missing' => ['label' => __('Missing Tooth'), 'color' => 'slate'],
+            'crown' => ['label' => __('Crown'), 'color' => 'amber'],
+            'implant' => ['label' => __('Implant'), 'color' => 'cyan'],
+            'root_canal' => ['label' => __('Root Canal (Endo)'), 'color' => 'purple'],
+            'active_caries' => ['label' => __('Active Caries'), 'color' => 'rose'],
+            'caries' => ['label' => __('Active Caries'), 'color' => 'rose'],
+            'composite_filled' => ['label' => __('Composite Filling'), 'color' => 'blue'],
+            'restoration' => ['label' => __('Restoration'), 'color' => 'blue'],
+            'healthy' => ['label' => __('Healthy / Sound'), 'color' => 'emerald'],
+            'custom' => ['label' => __('Custom Finding'), 'color' => 'indigo'],
         ];
 
         // 1. Patient Teeth Conditions (from patient_teeth table - fresh DB query)
@@ -1124,7 +1124,7 @@ class PatientMedicalHistory360Widget extends Widget
                     'id' => $pt->id,
                     'source' => 'charting',
                     'type' => 'condition',
-                    'title' => 'Documented Condition: ' . $condInfo['label'],
+                    'title' => __('Documented Condition: :condition', ['condition' => __($condInfo['label'])]),
                     'status' => '3D Odontogram',
                     'doctor' => 'Clinical Charting',
                     'date' => $pt->updated_at ? Carbon::parse($pt->updated_at)->format('M Y') : null,
@@ -1180,7 +1180,7 @@ class PatientMedicalHistory360Widget extends Widget
                     'id' => $finding->id,
                     'source' => 'charting',
                     'type' => 'condition',
-                    'title' => 'Clinical Finding: ' . $condInfo['label'] . ($surfaceNames ? " ({$surfaceNames})" : ''),
+                    'title' => __('Clinical Finding: :condition', ['condition' => __($condInfo['label'])]) . ($surfaceNames ? " ({$surfaceNames})" : ''),
                     'status' => '3D Exam',
                     'doctor' => $examDoctor,
                     'date' => $examDate,
@@ -1422,7 +1422,7 @@ class PatientMedicalHistory360Widget extends Widget
                 'tooth_number_fdi' => $ext->tooth_number_fdi,
                 'date' => $date,
                 'display_date' => $ext->performed_year ?: $ext->created_at->format('M Y'),
-                'title' => ($ext->tooth_number_fdi ? "Tooth #{$ext->tooth_number_fdi}: " : '') . $ext->procedure_title,
+                'title' => ($ext->tooth_number_fdi ? __('Tooth #:tooth', ['tooth' => $ext->tooth_number_fdi]) . ': ' : '') . $ext->procedure_title,
                 'doctor' => $ext->clinic_or_doctor_name ?: 'Outside Clinic',
                 'status' => 'Outside Treatment',
                 'details' => [
@@ -1447,7 +1447,7 @@ class PatientMedicalHistory360Widget extends Widget
                 'type' => 'prescription',
                 'tooth_number_fdi' => null,
                 'date' => Carbon::parse($date),
-                'title' => 'Prescription: ' . $rx->medication_name . ($rx->dosage ? " ({$rx->dosage})" : ''),
+                'title' => __('Prescription') . ': ' . $rx->medication_name . ($rx->dosage ? " ({$rx->dosage})" : ''),
                 'doctor' => $rx->doctor?->name ?: 'Prescribing Doctor',
                 'status' => ucfirst($rx->status ?: 'Active'),
                 'details' => [
@@ -1514,7 +1514,7 @@ class PatientMedicalHistory360Widget extends Widget
                 'type' => 'condition',
                 'tooth_number_fdi' => $finding->tooth_number_fdi,
                 'date' => Carbon::parse($date),
-                'title' => "Tooth #{$finding->tooth_number_fdi}: {$condLabel}" . ($surfaces ? " ({$surfaces})" : ''),
+                'title' => __('Tooth #:tooth', ['tooth' => $finding->tooth_number_fdi]) . ': ' . __($condLabel) . ($surfaces ? " ({$surfaces})" : ''),
                 'doctor' => $finding->examination?->doctor?->name ?: '3D Odontogram',
                 'status' => '3D Model Finding',
                 'details' => [
@@ -1554,7 +1554,7 @@ class PatientMedicalHistory360Widget extends Widget
                 'type' => 'condition',
                 'tooth_number_fdi' => $pt->tooth_number,
                 'date' => Carbon::parse($pt->updated_at ?: $pt->created_at),
-                'title' => "Tooth #{$pt->tooth_number}: {$condLabel}",
+                'title' => __('Tooth #:tooth', ['tooth' => $pt->tooth_number]) . ': ' . __($condLabel),
                 'doctor' => '3D Odontogram',
                 'status' => $statusLabel,
                 'clinical_status' => $pt->status ?? 'existing',
@@ -1582,7 +1582,7 @@ class PatientMedicalHistory360Widget extends Widget
                 'type' => 'voice_note',
                 'tooth_number_fdi' => $vn->tooth_number_fdi,
                 'date' => Carbon::parse($vn->created_at),
-                'title' => '🎙️ Post-Op Voice Note (' . ($vn->tooth_number_fdi ? "Tooth #{$vn->tooth_number_fdi}" : 'General') . ')',
+                'title' => '🎙️ ' . __('Post-Op Voice Note') . ' (' . ($vn->tooth_number_fdi ? __('Tooth #:tooth', ['tooth' => $vn->tooth_number_fdi]) : __('General')) . ')',
                 'doctor' => $vn->user?->name ?: 'Doctor',
                 'status' => 'WhatsApp Link Prepared',
                 'details' => [

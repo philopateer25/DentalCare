@@ -68,10 +68,10 @@ class GeminiService
                 }
             } elseif ($response->status() === 429) {
                 Log::error('Gemini API Rate Limit Exceeded', $response->json());
-                return ['action' => 'api_error', 'message' => 'Rate limit exceeded'];
+                return ['action' => 'api_error', 'message' => __('Rate limit exceeded')];
             } else {
                 Log::error('Gemini API Error', $response->json());
-                return ['action' => 'api_error', 'message' => 'API Error'];
+                return ['action' => 'api_error', 'message' => __('API Error')];
             }
         } catch (\Exception $e) {
             Log::error('Gemini Service Exception', ['error' => $e->getMessage()]);

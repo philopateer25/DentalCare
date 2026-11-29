@@ -79,7 +79,7 @@ class PatientLabOrdersWidget extends BaseWidget
                             $invoice->items()->create([
                                 'invoiceable_type' => \App\Models\LabOrder::class,
                                 'invoiceable_id' => $record->id,
-                                'description' => "Lab Fee: {$record->material} ({$record->shade})",
+                                'description' => __('Lab Fee') . ": {$record->material} ({$record->shade})",
                                 'quantity' => 1,
                                 'unit_price' => $data['cost'],
                                 'total_price' => $data['cost'],

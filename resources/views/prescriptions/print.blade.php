@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prescription - {{ $prescription->patient->full_name }}</title>
+    <title>{{ __('Prescription -') }} {{ $prescription->patient->full_name }}</title>
     <style>
         @page {
             size: A4;
@@ -121,28 +121,28 @@
     @endphp
 
     @if($templateUrl)
-        <img src="{{ $templateUrl }}" class="background-template" alt="Letterhead Template">
+        <img src="{{ $templateUrl }}" class="background-template" alt="{{ __('Letterhead Template') }}">
     @endif
 
-    <button onclick="window.print()" class="print-btn no-print">Print Prescription</button>
+    <button onclick="window.print()" class="print-btn no-print">{{ __('Print Prescription') }}</button>
 
     <div class="content">
         @if(!$templateUrl)
             <!-- Fallback Header if no template is uploaded -->
             <div class="header">
                 <h1>{{ $practice->name ?? 'Dental Clinic' }}</h1>
-                <p>Prescription Document</p>
+                <p>{{ __('Prescription Document') }}</p>
             </div>
         @endif
 
         <table class="patient-info">
             <tr>
-                <td style="width: 50%;"><strong>Patient Name:</strong> {{ $prescription->patient->full_name }}</td>
-                <td style="width: 50%; text-align: right;"><strong>Date:</strong> {{ $prescription->date_prescribed ? $prescription->date_prescribed->format('d M, Y') : now()->format('d M, Y') }}</td>
+                <td style="width: 50%;"><strong>{{ __('Patient Name:') }}</strong> {{ $prescription->patient->full_name }}</td>
+                <td style="width: 50%; text-align: right;"><strong>{{ __('Date:') }}</strong> {{ $prescription->date_prescribed ? $prescription->date_prescribed->format('d M, Y') : now()->format('d M, Y') }}</td>
             </tr>
             <tr>
-                <td><strong>Age/Gender:</strong> {{ $prescription->patient->date_of_birth ? \Carbon\Carbon::parse($prescription->patient->date_of_birth)->age . ' yrs' : 'N/A' }} / {{ ucfirst($prescription->patient->gender ?? 'N/A') }}</td>
-                <td style="text-align: right;"><strong>Phone:</strong> {{ $prescription->patient->phone ?? 'N/A' }}</td>
+                <td><strong>{{ __('Age/Gender:') }}</strong> {{ $prescription->patient->date_of_birth ? \Carbon\Carbon::parse($prescription->patient->date_of_birth)->age . ' yrs' : 'N/A' }} / {{ ucfirst($prescription->patient->gender ?? 'N/A') }}</td>
+                <td style="text-align: right;"><strong>{{ __('Phone:') }}</strong> {{ $prescription->patient->phone ?? 'N/A' }}</td>
             </tr>
         </table>
 
@@ -151,18 +151,18 @@
         <div class="rx-symbol">℞</div>
 
         <div class="medication-details">
-            <p><strong>Medication:</strong> {{ $prescription->medication_name }}</p>
-            <p><strong>Dosage:</strong> {{ $prescription->dosage }}</p>
-            <p><strong>Frequency:</strong> {{ $prescription->frequency }}</p>
-            <p><strong>Duration:</strong> {{ $prescription->duration }}</p>
+            <p><strong>{{ __('Medication:') }}</strong> {{ $prescription->medication_name }}</p>
+            <p><strong>{{ __('Dosage:') }}</strong> {{ $prescription->dosage }}</p>
+            <p><strong>{{ __('Frequency:') }}</strong> {{ $prescription->frequency }}</p>
+            <p><strong>{{ __('Duration:') }}</strong> {{ $prescription->duration }}</p>
             @if($prescription->instructions)
-                <p><strong>Instructions:</strong> {{ $prescription->instructions }}</p>
+                <p><strong>{{ __('Instructions:') }}</strong> {{ $prescription->instructions }}</p>
             @endif
         </div>
 
         <div class="signature-area">
             <div class="signature-line"></div>
-            <p><strong>Dr. {{ $prescription->doctor->name ?? 'Doctor' }}</strong></p>
+            <p><strong>{{ __('Dr.') }} {{ $prescription->doctor->name ?? 'Doctor' }}</strong></p>
         </div>
     </div>
     

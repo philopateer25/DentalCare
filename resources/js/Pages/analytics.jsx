@@ -18,6 +18,7 @@ import {
     Clock,
     AlertCircle
 } from 'lucide-react';
+import { __ } from '../i18n';
 
 export default function AnalyticsDashboard({ auth }) {
     const [startDate, setStartDate] = useState('');
@@ -44,7 +45,7 @@ export default function AnalyticsDashboard({ auth }) {
             const data = await res.json();
             setMetrics(data.metrics || null);
         } catch (err) {
-            setError(err.message || 'Error fetching analytics data.');
+            setError(err.message || __("Error fetching analytics data."));
         } finally {
             setLoading(false);
         }
@@ -59,16 +60,16 @@ export default function AnalyticsDashboard({ auth }) {
     };
 
     return (
-        <AppLayout title="Clinic Analytics" auth={auth}>
+        <AppLayout title={__("Clinic Analytics")} auth={auth}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
                 {/* Header & Filter Controls */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                            <BarChart3 className="w-7 h-7 text-teal-500" /> Executive Analytics & Intelligence
+                            <BarChart3 className="w-7 h-7 text-teal-500" /> {__("Executive Analytics & Intelligence")}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Real-time KPIs, production trends, operatory utilization, and clinical performance
+                            {__("Real-time KPIs, production trends, operatory utilization, and clinical performance")}
                         </p>
                     </div>
 
@@ -98,7 +99,7 @@ export default function AnalyticsDashboard({ auth }) {
                                 value={selectedBranch}
                                 onChange={(e) => setSelectedBranch(e.target.value)}
                             >
-                                <option value="">All Branches</option>
+                                <option value="">{__("All Branches")}</option>
                                 {metrics.branches.map((b) => (
                                     <option key={b.id} value={b.id}>{b.name}</option>
                                 ))}
@@ -116,11 +117,11 @@ export default function AnalyticsDashboard({ auth }) {
                 {loading ? (
                     <div className="p-16 text-center text-slate-400 space-y-3">
                         <div className="w-8 h-8 border-4 border-teal-500 border-t-transparent rounded-full animate-spin mx-auto" />
-                        <p>Aggregating clinic performance data...</p>
+                        <p>{__("Aggregating clinic performance data...")}</p>
                     </div>
                 ) : !metrics ? (
                     <Card className="bg-slate-900 border-slate-800 p-12 text-center text-slate-400">
-                        No analytics data available for selected period.
+                        {__("No analytics data available for selected period.")}
                     </Card>
                 ) : (
                     <>
@@ -128,48 +129,48 @@ export default function AnalyticsDashboard({ auth }) {
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                             <Card className="bg-slate-900 border-slate-800 p-5 space-y-2">
                                 <div className="flex items-center justify-between text-slate-400">
-                                    <span className="text-xs font-semibold uppercase tracking-wider">Gross Production</span>
+                                    <span className="text-xs font-semibold uppercase tracking-wider">{__("Gross Production")}</span>
                                     <TrendingUp className="w-5 h-5 text-teal-400" />
                                 </div>
                                 <div className="text-2xl font-black text-slate-100">
                                     {formatCurrency(metrics.summary?.total_production)}
                                 </div>
-                                <p className="text-xs text-slate-500">Total invoiced work</p>
+                                <p className="text-xs text-slate-500">{__("Total invoiced work")}</p>
                             </Card>
 
                             <Card className="bg-slate-900 border-slate-800 p-5 space-y-2">
                                 <div className="flex items-center justify-between text-slate-400">
-                                    <span className="text-xs font-semibold uppercase tracking-wider">Collections</span>
+                                    <span className="text-xs font-semibold uppercase tracking-wider">{__("Collections")}</span>
                                     <DollarSign className="w-5 h-5 text-emerald-400" />
                                 </div>
                                 <div className="text-2xl font-black text-slate-100">
                                     {formatCurrency(metrics.summary?.total_collections)}
                                 </div>
-                                <p className="text-xs text-slate-500">Actual received payments</p>
+                                <p className="text-xs text-slate-500">{__("Actual received payments")}</p>
                             </Card>
 
                             <Card className="bg-slate-900 border-slate-800 p-5 space-y-2">
                                 <div className="flex items-center justify-between text-slate-400">
-                                    <span className="text-xs font-semibold uppercase tracking-wider">No-Show Rate</span>
+                                    <span className="text-xs font-semibold uppercase tracking-wider">{__("No-Show Rate")}</span>
                                     <Clock className="w-5 h-5 text-amber-400" />
                                 </div>
                                 <div className="text-2xl font-black text-amber-400">
                                     {metrics.no_show_stats?.no_show_rate}%
                                 </div>
                                 <p className="text-xs text-slate-500">
-                                    {metrics.no_show_stats?.no_shows} no-shows / {metrics.no_show_stats?.total_appointments} total
+                                    {metrics.no_show_stats?.no_shows} {__("no-shows /")} {metrics.no_show_stats?.total_appointments} {__("total")}
                                 </p>
                             </Card>
 
                             <Card className="bg-slate-900 border-slate-800 p-5 space-y-2">
                                 <div className="flex items-center justify-between text-slate-400">
-                                    <span className="text-xs font-semibold uppercase tracking-wider">Active Patients</span>
+                                    <span className="text-xs font-semibold uppercase tracking-wider">{__("Active Patients")}</span>
                                     <Users className="w-5 h-5 text-purple-400" />
                                 </div>
                                 <div className="text-2xl font-black text-slate-100">
                                     {metrics.summary?.total_patients}
                                 </div>
-                                <p className="text-xs text-slate-500">Registered patients</p>
+                                <p className="text-xs text-slate-500">{__("Registered patients")}</p>
                             </Card>
                         </div>
 
@@ -178,10 +179,10 @@ export default function AnalyticsDashboard({ auth }) {
                             {/* Production vs Collections Trend */}
                             <Card className="bg-slate-900 border-slate-800 p-6 space-y-4">
                                 <h2 className="text-base font-bold text-slate-100 flex items-center gap-2">
-                                    <TrendingUp className="w-5 h-5 text-teal-400" /> Production vs Collections Trend
+                                    <TrendingUp className="w-5 h-5 text-teal-400" /> {__("Production vs Collections Trend")}
                                 </h2>
                                 {metrics.production_vs_collections?.length === 0 ? (
-                                    <p className="text-xs text-slate-500 py-8 text-center">No trend data for period.</p>
+                                    <p className="text-xs text-slate-500 py-8 text-center">{__("No trend data for period.")}</p>
                                 ) : (
                                     <div className="space-y-3 pt-2">
                                         {metrics.production_vs_collections.map((item, i) => {
@@ -194,15 +195,15 @@ export default function AnalyticsDashboard({ auth }) {
                                                     <div className="flex justify-between text-xs font-medium">
                                                         <span className="text-slate-300 font-semibold">{item.month}</span>
                                                         <span className="text-slate-400">
-                                                            Prod: {formatCurrency(item.production)} | Coll: {formatCurrency(item.collections)}
+                                                            {__("Prod:")} {formatCurrency(item.production)} {__("| Coll:")} {formatCurrency(item.collections)}
                                                         </span>
                                                     </div>
                                                     <div className="space-y-1">
                                                         <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                                                            <div className="bg-teal-400 h-full rounded-full transition-all" style={{ width: `${prodPct}%` }} title="Production" />
+                                                            <div className="bg-teal-400 h-full rounded-full transition-all" style={{ width: `${prodPct}%` }} title={__("Production")} />
                                                         </div>
                                                         <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                                                            <div className="bg-emerald-400 h-full rounded-full transition-all" style={{ width: `${collPct}%` }} title="Collections" />
+                                                            <div className="bg-emerald-400 h-full rounded-full transition-all" style={{ width: `${collPct}%` }} title={__("Collections")} />
                                                         </div>
                                                     </div>
                                                 </div>
@@ -215,17 +216,17 @@ export default function AnalyticsDashboard({ auth }) {
                             {/* Chair / Operatory Utilization */}
                             <Card className="bg-slate-900 border-slate-800 p-6 space-y-4">
                                 <h2 className="text-base font-bold text-slate-100 flex items-center gap-2">
-                                    <Building2 className="w-5 h-5 text-purple-400" /> Chair & Operatory Utilization
+                                    <Building2 className="w-5 h-5 text-purple-400" /> {__("Chair & Operatory Utilization")}
                                 </h2>
                                 {metrics.operatory_utilization?.length === 0 ? (
-                                    <p className="text-xs text-slate-500 py-8 text-center">No operatories configured.</p>
+                                    <p className="text-xs text-slate-500 py-8 text-center">{__("No operatories configured.")}</p>
                                 ) : (
                                     <div className="space-y-4 pt-2">
                                         {metrics.operatory_utilization.map((op) => (
                                             <div key={op.operatory_id} className="space-y-1.5">
                                                 <div className="flex justify-between text-xs">
                                                     <span className="text-slate-200 font-bold">{op.operatory_name}</span>
-                                                    <span className="text-purple-400 font-bold">{op.utilization_rate}% ({op.booked_hours} hrs booked)</span>
+                                                    <span className="text-purple-400 font-bold">{op.utilization_rate}% ({op.booked_hours} {__("hrs booked)")}</span>
                                                 </div>
                                                 <div className="w-full bg-slate-800 h-3 rounded-full overflow-hidden">
                                                     <div
@@ -247,10 +248,10 @@ export default function AnalyticsDashboard({ auth }) {
                             {/* Top Procedures by Revenue */}
                             <Card className="bg-slate-900 border-slate-800 p-6 space-y-4">
                                 <h2 className="text-base font-bold text-slate-100 flex items-center gap-2">
-                                    <Activity className="w-5 h-5 text-amber-400" /> Top Procedures by Revenue
+                                    <Activity className="w-5 h-5 text-amber-400" /> {__("Top Procedures by Revenue")}
                                 </h2>
                                 {metrics.top_procedures_by_revenue?.length === 0 ? (
-                                    <p className="text-xs text-slate-500 py-8 text-center">No completed procedures.</p>
+                                    <p className="text-xs text-slate-500 py-8 text-center">{__("No completed procedures.")}</p>
                                 ) : (
                                     <div className="space-y-3">
                                         {metrics.top_procedures_by_revenue.map((proc, i) => (
@@ -266,10 +267,10 @@ export default function AnalyticsDashboard({ auth }) {
                             {/* Doctor Leaderboard */}
                             <Card className="bg-slate-900 border-slate-800 p-6 space-y-4">
                                 <h2 className="text-base font-bold text-slate-100 flex items-center gap-2">
-                                    <Award className="w-5 h-5 text-teal-400" /> Doctor Commission Leaderboard
+                                    <Award className="w-5 h-5 text-teal-400" /> {__("Doctor Commission Leaderboard")}
                                 </h2>
                                 {metrics.doctor_leaderboard?.length === 0 ? (
-                                    <p className="text-xs text-slate-500 py-8 text-center">No doctor commission records.</p>
+                                    <p className="text-xs text-slate-500 py-8 text-center">{__("No doctor commission records.")}</p>
                                 ) : (
                                     <div className="space-y-3">
                                         {metrics.doctor_leaderboard.map((doc, i) => (
@@ -282,7 +283,7 @@ export default function AnalyticsDashboard({ auth }) {
                                                 </div>
                                                 <div className="text-right">
                                                     <div className="text-xs font-bold text-teal-400">{formatCurrency(doc.total_commission)}</div>
-                                                    <div className="text-[10px] text-slate-500">Gross: {formatCurrency(doc.total_production)}</div>
+                                                    <div className="text-[10px] text-slate-500">{__("Gross:")} {formatCurrency(doc.total_production)}</div>
                                                 </div>
                                             </div>
                                         ))}

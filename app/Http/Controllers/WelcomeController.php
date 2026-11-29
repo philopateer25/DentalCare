@@ -25,7 +25,11 @@ class WelcomeController extends Controller
      */
     private function contact(): array
     {
-        $cfg = (array) config('doxamigo.contact', []);
+        // Strip invisible format characters (e.g. bidi marks pasted with phone numbers).
+        $cfg = array_map(
+            static fn (mixed $v): string => preg_replace('/\p{Cf}+/u', '', (string) $v) ?? '',
+            (array) config('doxamigo.contact', []),
+        );
 
         $whatsapp = preg_replace('/\D+/', '', (string) ($cfg['whatsapp'] ?? ''));
         $whatsapp = preg_match('/^\d{8,15}$/', $whatsapp) === 1 ? $whatsapp : null;

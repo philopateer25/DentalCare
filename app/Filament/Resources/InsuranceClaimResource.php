@@ -19,6 +19,8 @@ use Filament\Tables\Table;
 
 class InsuranceClaimResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = InsuranceClaim::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
@@ -47,14 +49,14 @@ class InsuranceClaimResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Claim Identification & Provider Links')
+                Forms\Components\Section::make(__('Claim Identification & Provider Links'))
                     ->schema([
                         Forms\Components\TextInput::make('claim_number')
                             ->label('Claim #')
                             ->default(fn () => 'CLM-' . date('Y') . '-' . str_pad((string) (InsuranceClaim::max('id') + 1), 5, '0', STR_PAD_LEFT))
                             ->disabled()
                             ->dehydrated()
-                            ->placeholder('Auto-generated (e.g. CLM-2026-00001)'),
+                            ->placeholder(__('Auto-generated (e.g. CLM-2026-00001)')),
                         Forms\Components\Select::make('patient_id')
                             ->label('Patient')
                             ->relationship('patient', 'first_name', fn ($query) => $query->where('practice_id', \Filament\Facades\Filament::getTenant()?->id))
@@ -79,7 +81,7 @@ class InsuranceClaimResource extends Resource
                             ->label('Active Patient Policy')
                             ->relationship('policy', 'policy_number', fn ($query) => $query->whereHas('patient', fn ($q) => $q->where('practice_id', \Filament\Facades\Filament::getTenant()?->id)))
                             ->searchable()
-                            ->placeholder('Select Policy'),
+                            ->placeholder(__('Select Policy')),
                         Forms\Components\Select::make('doctor_id')
                             ->label('Treating Dentist (NPI / Provider)')
                             ->relationship('doctor', 'name', fn ($query) => $query->where('practice_id', \Filament\Facades\Filament::getTenant()?->id))
@@ -88,8 +90,8 @@ class InsuranceClaimResource extends Resource
                             ->required(),
                         Forms\Components\Select::make('claim_type')
                             ->options([
-                                'standard_claim' => 'Standard Post-Treatment Claim',
-                                'pre_authorization' => 'Pre-Authorization / Treatment Estimate',
+                                'standard_claim' => __('Standard Post-Treatment Claim'),
+                                'pre_authorization' => __('Pre-Authorization / Treatment Estimate'),
                             ])
                             ->default('standard_claim')
                             ->required(),
@@ -99,7 +101,7 @@ class InsuranceClaimResource extends Resource
                             ->required(),
                     ])->columns(3),
 
-                Forms\Components\Section::make('Adjudication, Benefits & EOB Breakdown')
+                Forms\Components\Section::make(__('Adjudication, Benefits & EOB Breakdown'))
                     ->schema([
                         Forms\Components\TextInput::make('total_claimed_amount')
                             ->label('Total Billed / Claimed')
@@ -123,16 +125,16 @@ class InsuranceClaimResource extends Resource
                             ->default(0.00),
                         Forms\Components\TextInput::make('eob_reference_number')
                             ->label('EOB (Explanation of Benefits) Ref #')
-                            ->placeholder('e.g. EOB-99381204'),
+                            ->placeholder(__('e.g. EOB-99381204')),
                         Forms\Components\Select::make('status')
                             ->options([
-                                'draft' => 'Draft Claim',
-                                'submitted_edi' => 'Submitted via Electronic EDI',
-                                'under_review' => 'Under Carrier Review / In Adjudication',
-                                'approved_paid' => 'Approved & Paid in Full',
-                                'partially_approved' => 'Partially Approved (Adjusted)',
-                                'denied' => 'Denied / Rejected',
-                                'appealed' => 'Claim Under Appeal',
+                                'draft' => __('Draft Claim'),
+                                'submitted_edi' => __('Submitted via Electronic EDI'),
+                                'under_review' => __('Under Carrier Review / In Adjudication'),
+                                'approved_paid' => __('Approved & Paid in Full'),
+                                'partially_approved' => __('Partially Approved (Adjusted)'),
+                                'denied' => __('Denied / Rejected'),
+                                'appealed' => __('Claim Under Appeal'),
                             ])
                             ->default('submitted_edi')
                             ->required(),
@@ -143,15 +145,15 @@ class InsuranceClaimResource extends Resource
                             ->label('Payment / Settlement Date'),
                     ])->columns(4),
 
-                Forms\Components\Section::make('Clinical Narrative & Denial Management')
+                Forms\Components\Section::make(__('Clinical Narrative & Denial Management'))
                     ->schema([
                         Forms\Components\Textarea::make('treatment_summary')
                             ->label('Treatment Description & CDT Procedure Codes')
-                            ->placeholder('e.g. D2740 Porcelain/Ceramic Crown (#16), D0150 Comprehensive Oral Exam, D0210 Full Mouth X-Rays.')
+                            ->placeholder(__('e.g. D2740 Porcelain/Ceramic Crown (#16), D0150 Comprehensive Oral Exam, D0210 Full Mouth X-Rays.'))
                             ->columnSpanFull(),
                         Forms\Components\Textarea::make('denial_reason')
                             ->label('Carrier Denial / Reduction Reason (if applicable)')
-                            ->placeholder('e.g. Frequency limitation exceeded (cleaning within 6 months), Pre-op X-rays missing.')
+                            ->placeholder(__('e.g. Frequency limitation exceeded (cleaning within 6 months), Pre-op X-rays missing.'))
                             ->columnSpanFull(),
                     ])->collapsible(),
             ]);
@@ -208,18 +210,18 @@ class InsuranceClaimResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('status')
                     ->options([
-                        'submitted_edi' => 'Submitted EDI',
-                        'under_review' => 'Under Review',
-                        'approved_paid' => 'Approved & Paid',
-                        'denied' => 'Denied',
+                        'submitted_edi' => __('Submitted EDI'),
+                        'under_review' => __('Under Review'),
+                        'approved_paid' => __('Approved & Paid'),
+                        'denied' => __('Denied'),
                     ]),
                 Tables\Filters\SelectFilter::make('insurance_provider_id')
                     ->label('Carrier')
                     ->relationship('insuranceProvider', 'name'),
                 Tables\Filters\SelectFilter::make('claim_type')
                     ->options([
-                        'standard_claim' => 'Standard Claim',
-                        'pre_authorization' => 'Pre-Authorization',
+                        'standard_claim' => __('Standard Claim'),
+                        'pre_authorization' => __('Pre-Authorization'),
                     ]),
             ])
             ->actions([

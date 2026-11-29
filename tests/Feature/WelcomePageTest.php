@@ -61,6 +61,23 @@ class WelcomePageTest extends TestCase
             ->where('contact.hours', 'Sun–Thu 10:00–18:00'));
     }
 
+    public function test_default_contact_details_are_published(): void
+    {
+        $this->get('/')->assertInertia(fn (Assert $page) => $page
+            ->where('contact.email', 'doxamigo1@gmail.com')
+            ->where('contact.phone', '+20 122 827 7562')
+            ->where('contact.whatsapp', '201228277562'));
+    }
+
+    public function test_invisible_bidi_marks_are_stripped_from_phone(): void
+    {
+        config()->set('doxamigo.contact.phone', "\u{202D}+20 122 8277562\u{202C}");
+
+        $this->get('/')->assertInertia(fn (Assert $page) => $page
+            ->where('contact.phone', '+20 122 8277562')
+            ->where('contact.phoneHref', 'tel:+201228277562'));
+    }
+
     public function test_malicious_contact_values_are_dropped(): void
     {
         config()->set('doxamigo.contact', [
@@ -83,6 +100,6 @@ class WelcomePageTest extends TestCase
         $this->get('/?contact[email]=evil@example.com&dark=1"><script>')
             ->assertOk()
             ->assertDontSee('<script>alert', false)
-            ->assertInertia(fn (Assert $page) => $page->where('contact.email', null));
+            ->assertInertia(fn (Assert $page) => $page->where('contact.email', config('doxamigo.contact.email')));
     }
 }

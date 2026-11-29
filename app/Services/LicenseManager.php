@@ -70,7 +70,7 @@ class LicenseManager
                 'status'                => self::STATUS_ACTIVE,
                 'elapsed_hours'         => 0,
                 'grace_remaining_hours' => (float) config('license.grace_period_hours', 72),
-                'message'               => 'Development mode — license always active.',
+                'message'               => __('Development mode — license always active.'),
             ];
         }
 
@@ -80,7 +80,7 @@ class LicenseManager
                 'status'                => self::STATUS_TAMPERED,
                 'elapsed_hours'         => PHP_FLOAT_MAX,
                 'grace_remaining_hours' => 0,
-                'message'               => 'System integrity check failed. Please connect to the internet and re-activate your license.',
+                'message'               => __('System integrity check failed. Please connect to the internet and re-activate your license.'),
             ];
         }
 
@@ -92,7 +92,7 @@ class LicenseManager
                 'status'                => self::STATUS_INACTIVE,
                 'elapsed_hours'         => 0,
                 'grace_remaining_hours' => 0,
-                'message'               => 'No license found. Please enter your license key to activate.',
+                'message'               => __('No license found. Please enter your license key to activate.'),
             ];
         }
 
@@ -204,7 +204,7 @@ class LicenseManager
         $apiKey = config('license.api_key');
 
         if (empty($serverUrl) || empty($apiKey)) {
-            return ['success' => false, 'message' => 'License server is not configured.'];
+            return ['success' => false, 'message' => __('License server is not configured.')];
         }
 
         $fingerprint = HardwareFingerprint::generate();
@@ -247,10 +247,10 @@ class LicenseManager
 
             Log::info('License activated successfully.', ['fingerprint' => $fingerprint]);
 
-            return ['success' => true, 'message' => 'License activated successfully.'];
+            return ['success' => true, 'message' => __('License activated successfully.')];
         } catch (\Throwable $e) {
             Log::error('License activation failed.', ['error' => $e->getMessage()]);
-            return ['success' => false, 'message' => 'Could not connect to the license server. Please check your internet connection.'];
+            return ['success' => false, 'message' => __('Could not connect to the license server. Please check your internet connection.')];
         }
     }
 
@@ -269,13 +269,13 @@ class LicenseManager
         $apiKey = config('license.api_key');
 
         if (empty($serverUrl) || empty($apiKey)) {
-            return ['success' => false, 'message' => 'License server not configured.'];
+            return ['success' => false, 'message' => __('License server not configured.')];
         }
 
         $license = $this->readLicense();
 
         if ($license === null) {
-            return ['success' => false, 'message' => 'No license installed.'];
+            return ['success' => false, 'message' => __('No license installed.')];
         }
 
         $fingerprint = HardwareFingerprint::generate();
@@ -300,14 +300,14 @@ class LicenseManager
             // Handle remote suspension or revocation.
             if ($serverStatus === self::STATUS_REVOKED) {
                 $this->deleteLicense();
-                return ['success' => false, 'message' => 'License has been revoked.', 'status' => $serverStatus];
+                return ['success' => false, 'message' => __('License has been revoked.'), 'status' => $serverStatus];
             }
 
             if ($serverStatus === self::STATUS_SUSPENDED) {
                 $license['status'] = self::STATUS_SUSPENDED;
                 $license['last_server_sync_at'] = $serverTime;
                 $this->writeLicense($license);
-                return ['success' => false, 'message' => 'License has been suspended.', 'status' => $serverStatus];
+                return ['success' => false, 'message' => __('License has been suspended.'), 'status' => $serverStatus];
             }
 
             // Active — reset the grace clock.
@@ -317,10 +317,10 @@ class LicenseManager
 
             $this->clock->resetAfterSync($serverTime);
 
-            return ['success' => true, 'message' => 'Heartbeat successful. Grace period reset.', 'status' => $serverStatus];
+            return ['success' => true, 'message' => __('Heartbeat successful. Grace period reset.'), 'status' => $serverStatus];
         } catch (\Throwable $e) {
             Log::warning('Heartbeat failed — offline.', ['error' => $e->getMessage()]);
-            return ['success' => false, 'message' => 'Could not reach the license server.'];
+            return ['success' => false, 'message' => __('Could not reach the license server.')];
         }
     }
 

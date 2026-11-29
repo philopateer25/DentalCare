@@ -26,8 +26,8 @@ class ExternalTreatmentsRelationManager extends RelationManager
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('External Treatment Details')
-                    ->description('Record prior dental work performed before visiting this clinic (implants, root canals, crowns, surgeries).')
+                Forms\Components\Section::make(__('External Treatment Details'))
+                    ->description(__('Record prior dental work performed before visiting this clinic (implants, root canals, crowns, surgeries).'))
                     ->schema([
                         Forms\Components\Select::make('procedure_title')
                             ->label('Procedure Done Outside Clinic')
@@ -42,20 +42,20 @@ class ExternalTreatmentsRelationManager extends RelationManager
                             ->label('Tooth FDI No.')
                             ->numeric()
                             ->placeholder('e.g., 36, 46')
-                            ->helperText('Leave empty if full arch or general procedure'),
+                            ->helperText(__('Leave empty if full arch or general procedure')),
 
                         Forms\Components\TextInput::make('performed_year')
                             ->label('When Was It Performed?')
-                            ->placeholder('e.g., 2022 or approx 3 years ago'),
+                            ->placeholder(__('e.g., 2022 or approx 3 years ago')),
 
                         Forms\Components\TextInput::make('clinic_or_doctor_name')
                             ->label('External Clinic / Treating Doctor')
-                            ->placeholder('e.g., Cairo Dental Clinic / Dr. Sherif')
+                            ->placeholder(__('e.g., Cairo Dental Clinic / Dr. Sherif'))
                             ->columnSpan(2),
 
                         Forms\Components\Textarea::make('notes')
                             ->label('Clinical Notes / Materials / Patient Comments')
-                            ->placeholder('e.g. Straumann implant placed, crown had chipped 6 months ago, root canal had silver point...')
+                            ->placeholder(__('e.g. Straumann implant placed, crown had chipped 6 months ago, root canal had silver point...'))
                             ->columnSpanFull(),
                     ])
                     ->columns(3),

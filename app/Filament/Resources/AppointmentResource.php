@@ -12,6 +12,8 @@ use Filament\Tables\Table;
 
 class AppointmentResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = Appointment::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-calendar-days';
@@ -23,7 +25,7 @@ class AppointmentResource extends Resource
         return $form
             ->schema([
                 // Layout follows design/stitch/03-appointment-form: four numbered steps.
-                Forms\Components\Section::make('Patient details')
+                Forms\Components\Section::make(__('Patient details'))
                     ->extraAttributes(['class' => 'dx-step dx-step-first'])
                     ->schema([
                         Forms\Components\Select::make('patient_id')
@@ -44,7 +46,7 @@ class AppointmentResource extends Resource
                             ->content(fn (Forms\Get $get) => \App\Filament\Support\PatientSnapshot::render($get('patient_id'))),
                     ]),
 
-                Forms\Components\Section::make('Schedule & duration')
+                Forms\Components\Section::make(__('Schedule & duration'))
                     ->extraAttributes(['class' => 'dx-step'])
                     ->schema([
                         Forms\Components\DateTimePicker::make('start_time')
@@ -99,7 +101,7 @@ class AppointmentResource extends Resource
                             ->required(),
                     ])->columns(3),
 
-                Forms\Components\Section::make('Doctor & room assignment')
+                Forms\Components\Section::make(__('Doctor & room assignment'))
                     ->extraAttributes(['class' => 'dx-step'])
                     ->schema([
                         Forms\Components\Select::make('doctor_id')
@@ -125,12 +127,12 @@ class AppointmentResource extends Resource
                             ->required(),
                         Forms\Components\Select::make('status')
                             ->options([
-                                'booked' => 'Booked',
-                                'arrived' => 'Arrived',
-                                'in_chair' => 'In Chair',
-                                'completed' => 'Completed',
-                                'no_show' => 'No Show',
-                                'cancelled' => 'Cancelled',
+                                'booked' => __('Booked'),
+                                'arrived' => __('Arrived'),
+                                'in_chair' => __('In Chair'),
+                                'completed' => __('Completed'),
+                                'no_show' => __('No Show'),
+                                'cancelled' => __('Cancelled'),
                             ])
                             ->default('booked')
                             ->required(),
@@ -139,18 +141,18 @@ class AppointmentResource extends Resource
                         \App\Filament\Support\MaintenanceBookingFields::notice(),
                     ])->columns(3),
 
-                Forms\Components\Section::make('Clinical procedure & notes')
+                Forms\Components\Section::make(__('Clinical procedure & notes'))
                     ->extraAttributes(['class' => 'dx-step'])
                     ->schema([
                         Forms\Components\TextInput::make('procedure_name')
                             ->label('Primary procedure')
-                            ->placeholder('e.g. Crown preparation - tooth #14')
+                            ->placeholder(__('e.g. Crown preparation - tooth #14'))
                             ->prefixIcon('heroicon-o-wrench')
                             ->maxLength(255)
                             ->columnSpanFull(),
                         Forms\Components\Textarea::make('chief_complaint')
                             ->label('Chief Complaint')
-                            ->placeholder('e.g. Tooth sensitivity to cold, routine checkup...')
+                            ->placeholder(__('e.g. Tooth sensitivity to cold, routine checkup...'))
                             ->rows(3)
                             ->columnSpanFull(),
                         Forms\Components\Textarea::make('notes')
@@ -197,7 +199,7 @@ class AppointmentResource extends Resource
                     ->sortable(),
                 Tables\Columns\TextColumn::make('operatory.name')
                     ->label('Operatory / Room')
-                    ->placeholder('None'),
+                    ->placeholder(__('None')),
                 Tables\Columns\TextColumn::make('status')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
@@ -241,12 +243,12 @@ class AppointmentResource extends Resource
                     ->preload(),
                 Tables\Filters\SelectFilter::make('status')
                     ->options([
-                        'booked' => 'Booked',
-                        'arrived' => 'Arrived',
-                        'in_chair' => 'In Chair',
-                        'completed' => 'Completed',
-                        'no_show' => 'No Show',
-                        'cancelled' => 'Cancelled',
+                        'booked' => __('Booked'),
+                        'arrived' => __('Arrived'),
+                        'in_chair' => __('In Chair'),
+                        'completed' => __('Completed'),
+                        'no_show' => __('No Show'),
+                        'cancelled' => __('Cancelled'),
                     ]),
             ])
             ->actions([

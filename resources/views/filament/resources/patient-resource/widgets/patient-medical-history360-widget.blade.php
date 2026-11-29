@@ -46,15 +46,15 @@
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
                             <h2 style="color: #ffffff;" class="text-lg font-black tracking-tight">
-                                360° Comprehensive Medical & Dental Profile
+                                {{ __('360° Comprehensive Medical & Dental Profile') }}
                             </h2>
                             <span style="background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4);"
                                   class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full shrink-0">
-                                Unified Clinical View
+                                {{ __('Unified Clinical View') }}
                             </span>
                         </div>
                         <p style="color: rgba(204, 251, 241, 0.9);" class="text-xs mt-0.5">
-                            Synchronized medical risk screening, clinic procedures, outside treatments, and 3D dental mapping.
+                            {{ __('Synchronized medical risk screening, clinic procedures, outside treatments, and 3D dental mapping.') }}
                         </p>
                     </div>
                 </div>
@@ -66,7 +66,7 @@
                         wire:click="openAddExternalModal"
                         class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-teal-600 hover:bg-teal-500 active:scale-95 rounded-xl shadow-md transition-all border border-teal-400/40 cursor-pointer">
                         <x-heroicon-m-plus class="w-4 h-4 text-white" />
-                        <span>Log Outside Treatment</span>
+                        <span>{{ __('Log Outside Treatment') }}</span>
                     </button>
 
                     <a 
@@ -74,7 +74,7 @@
                         style="background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.25); color: #ffffff;"
                         class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold hover:bg-white/25 active:scale-95 rounded-xl backdrop-blur-md transition-all cursor-pointer">
                         <x-heroicon-m-sparkles class="w-4 h-4 text-amber-300" />
-                        <span>Open dental chart</span>
+                        <span>{{ __('Open dental chart') }}</span>
                     </a>
                 </div>
             </div>
@@ -86,8 +86,8 @@
                         <x-heroicon-o-check-circle class="w-5 h-5 text-emerald-300" />
                     </div>
                     <div>
-                        <span style="font-size: 0.65rem; letter-spacing: 0.05em; text-transform: uppercase; color: #5eead4; display: block; font-weight: 800;">Completed Inside</span>
-                        <strong style="font-size: 0.95rem; font-weight: 900; color: #ffffff; display: block;">{{ count(array_filter($timeline, fn($i) => ($i['source'] ?? '') === 'inside' && $i['type'] === 'procedure')) }} Procedures</strong>
+                        <span style="font-size: 0.65rem; letter-spacing: 0.05em; text-transform: uppercase; color: #5eead4; display: block; font-weight: 800;">{{ __('Completed Inside') }}</span>
+                        <strong style="font-size: 0.95rem; font-weight: 900; color: #ffffff; display: block;">{{ count(array_filter($timeline, fn($i) => ($i['source'] ?? '') === 'inside' && $i['type'] === 'procedure')) }} {{ __('Procedures') }}</strong>
                     </div>
                 </div>
 
@@ -96,8 +96,8 @@
                         <x-heroicon-o-building-office-2 class="w-5 h-5 text-teal-300" />
                     </div>
                     <div>
-                        <span style="font-size: 0.65rem; letter-spacing: 0.05em; text-transform: uppercase; color: #5eead4; display: block; font-weight: 800;">Outside / Prior Work</span>
-                        <strong style="font-size: 0.95rem; font-weight: 900; color: #ffffff; display: block;">{{ count($externalTreatments) }} Logged</strong>
+                        <span style="font-size: 0.65rem; letter-spacing: 0.05em; text-transform: uppercase; color: #5eead4; display: block; font-weight: 800;">{{ __('Outside / Prior Work') }}</span>
+                        <strong style="font-size: 0.95rem; font-weight: 900; color: #ffffff; display: block;">{{ count($externalTreatments) }} {{ __('Logged') }}</strong>
                     </div>
                 </div>
 
@@ -106,8 +106,8 @@
                         <x-heroicon-o-clipboard-document-list class="w-5 h-5 text-amber-300" />
                     </div>
                     <div>
-                        <span style="font-size: 0.65rem; letter-spacing: 0.05em; text-transform: uppercase; color: #5eead4; display: block; font-weight: 800;">Treatment Plans</span>
-                        <strong style="font-size: 0.95rem; font-weight: 900; color: #ffffff; display: block;">{{ count($allPlans) }} Total</strong>
+                        <span style="font-size: 0.65rem; letter-spacing: 0.05em; text-transform: uppercase; color: #5eead4; display: block; font-weight: 800;">{{ __('Treatment Plans') }}</span>
+                        <strong style="font-size: 0.95rem; font-weight: 900; color: #ffffff; display: block;">{{ count($allPlans) }} {{ __('Total') }}</strong>
                     </div>
                 </div>
 
@@ -116,8 +116,8 @@
                         <x-heroicon-o-sparkles class="w-5 h-5 text-cyan-300" />
                     </div>
                     <div>
-                        <span style="font-size: 0.65rem; letter-spacing: 0.05em; text-transform: uppercase; color: #5eead4; display: block; font-weight: 800;">Teeth Treated</span>
-                        <strong style="font-size: 0.95rem; font-weight: 900; color: #ffffff; display: block;">{{ count($toothHistory) }} Teeth</strong>
+                        <span style="font-size: 0.65rem; letter-spacing: 0.05em; text-transform: uppercase; color: #5eead4; display: block; font-weight: 800;">{{ __('Teeth Treated') }}</span>
+                        <strong style="font-size: 0.95rem; font-weight: 900; color: #ffffff; display: block;">{{ count($toothHistory) }} {{ __('Teeth') }}</strong>
                     </div>
                 </div>
             </div>
@@ -130,11 +130,11 @@
                     <div class="flex items-center gap-2">
                         <x-heroicon-o-sparkles class="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                         <h4 class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">
-                            Teeth With Clinical History (Click to focus 3D Model)
+                            {{ __('Teeth With Clinical History (Click to focus 3D Model)') }}
                         </h4>
                     </div>
                     <span class="text-[10px] text-gray-400 font-medium">
-                        {{ count($toothHistory) }} teeth treated inside or outside clinic
+                        {{ count($toothHistory) }} {{ __('teeth treated inside or outside clinic') }}
                     </span>
                 </div>
 
@@ -173,7 +173,7 @@
                                 </span>
                             @else
                                 <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-tight bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
-                                    Treated
+                                    {{ __('Treated') }}
                                 </span>
                             @endif
                             <span class="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-white/80 dark:bg-gray-800 shadow-xs">
@@ -192,11 +192,11 @@
                 <div class="flex items-center gap-2">
                     <x-heroicon-o-shield-check class="w-5 h-5 text-primary-600 dark:text-primary-400" />
                     <h3 class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">
-                        Critical Medical Risk & Screening Assessment
+                        {{ __('Critical Medical Risk & Screening Assessment') }}
                     </h3>
                 </div>
                 <span class="text-[10px] text-gray-500 dark:text-gray-400 font-medium">
-                    Nuanced Screening &bull; Explicit Negative vs. Missing Data
+                    {{ __('Nuanced Screening • Explicit Negative vs. Missing Data') }}
                 </span>
             </div>
 
@@ -245,8 +245,8 @@
                     <div class="flex items-center gap-2 min-w-0 flex-1">
                         <x-heroicon-o-building-office-2 class="w-5 h-5 text-indigo-500 shrink-0" />
                         <div class="min-w-0">
-                            <h4 class="text-sm font-bold text-gray-900 dark:text-white truncate">Outside Clinic History</h4>
-                            <p class="text-[11px] text-gray-500 dark:text-gray-400 truncate">External treatments & prior work</p>
+                            <h4 class="text-sm font-bold text-gray-900 dark:text-white truncate">{{ __('Outside Clinic History') }}</h4>
+                            <p class="text-[11px] text-gray-500 dark:text-gray-400 truncate">{{ __('External treatments & prior work') }}</p>
                         </div>
                     </div>
                     <button 
@@ -255,7 +255,7 @@
                         style="background-color: #4f46e5; color: #ffffff;"
                         class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg shadow-sm transition-colors cursor-pointer hover:opacity-90">
                         <x-heroicon-m-plus class="w-3.5 h-3.5" />
-                        <span>Log Record</span>
+                        <span>{{ __('Log Record') }}</span>
                     </button>
                 </div>
 
@@ -270,13 +270,13 @@
                                             type="button"
                                             wire:click.stop="openTooth3DModal('{{ $ext->tooth_number_fdi }}')"
                                             class="px-2 py-0.5 text-xs font-bold rounded bg-indigo-100 text-indigo-800 dark:bg-indigo-900/80 dark:text-indigo-200 hover:bg-indigo-200 flex items-center gap-1 shadow-xs"
-                                            title="Click to view Tooth in 3D">
+                                            title="{{ __('Click to view Tooth in 3D') }}">
                                             <span>🦷 #{{ $ext->tooth_number_fdi }}</span>
                                             <x-heroicon-m-sparkles class="w-3 h-3 text-indigo-600 dark:text-indigo-400" />
                                         </button>
                                     @else
                                         <span class="px-2 py-0.5 text-xs font-semibold rounded bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-300">
-                                            General
+                                            {{ __('General') }}
                                         </span>
                                     @endif
                                     <h5 class="text-xs font-bold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
@@ -289,7 +289,7 @@
                                     wire:click.stop="deleteExternalTreatment({{ $ext->id }})"
                                     wire:confirm="Are you sure you want to remove this external treatment record?"
                                     class="opacity-0 group-hover:opacity-100 text-gray-400 hover:text-red-500 transition-opacity p-0.5"
-                                    title="Delete record">
+                                    title="{{ __('Delete record') }}">
                                     <x-heroicon-m-trash class="w-3.5 h-3.5" />
                                 </button>
                             </div>
@@ -314,19 +314,19 @@
                             </div>
 
                             <div class="mt-2.5 pt-2 border-t border-gray-200/70 dark:border-gray-700/60 flex items-center justify-between text-[10px] text-gray-400 dark:text-gray-500">
-                                <span>Logged by: <strong class="text-gray-600 dark:text-gray-400">{{ $ext->creator?->name ?? 'Staff' }}</strong></span>
-                                <span class="text-indigo-600 dark:text-indigo-400 font-semibold group-hover:underline">View Details &rarr;</span>
+                                <span>{{ __('Logged by:') }} <strong class="text-gray-600 dark:text-gray-400">{{ $ext->creator?->name ?? 'Staff' }}</strong></span>
+                                <span class="text-indigo-600 dark:text-indigo-400 font-semibold group-hover:underline">{{ __('View Details →') }}</span>
                             </div>
                         </div>
                     @empty
                         <div class="text-center py-10 text-gray-400 dark:text-gray-500 text-xs">
                             <x-heroicon-o-document-text class="w-8 h-8 mx-auto mb-2 text-gray-300 dark:text-gray-600" />
-                            <p>No outside dental treatments logged.</p>
+                            <p>{{ __('No outside dental treatments logged.') }}</p>
                             <button 
                                 type="button" 
                                 wire:click="openAddExternalModal"
                                 class="mt-2 text-xs text-indigo-600 dark:text-indigo-400 font-bold hover:underline">
-                                + Log Prior Treatments (Crowns, Implants, RCTs)
+                                {{ __('+ Log Prior Treatments (Crowns, Implants, RCTs)') }}
                             </button>
                         </div>
                     @endforelse
@@ -347,9 +347,9 @@
                                 <x-heroicon-o-clock class="w-5 h-5" />
                             </div>
                             <div class="min-w-0 flex items-center gap-2 flex-wrap">
-                                <h4 class="text-sm font-bold text-gray-900 dark:text-white truncate">Unified Clinical Logs</h4>
+                                <h4 class="text-sm font-bold text-gray-900 dark:text-white truncate">{{ __('Unified Clinical Logs') }}</h4>
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 whitespace-nowrap {{ $hasActiveFilters ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300' }}">
-                                    {{ count($timeline) }} {{ $hasActiveFilters ? 'of ' . $filterCounts['all'] : '' }} Records
+                                    {{ count($timeline) }} {{ $hasActiveFilters ? 'of ' . $filterCounts['all'] : '' }} {{ __('Records') }}
                                 </span>
                             </div>
                         </div>
@@ -362,22 +362,22 @@
                             :class="isTimelineCollapsed ? 'bg-primary-600 text-white border-primary-600 hover:bg-primary-500 shadow-xs' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-700'">
                             <x-heroicon-m-chevron-down class="w-3.5 h-3.5" x-show="isTimelineCollapsed" />
                             <x-heroicon-m-chevron-up class="w-3.5 h-3.5" x-show="!isTimelineCollapsed" />
-                            <span x-text="isTimelineCollapsed ? 'Open Logs' : 'Close Logs'">Close Logs</span>
+                            <span x-text="isTimelineCollapsed ? 'Open Logs' : 'Close Logs'">{{ __('Close Logs') }}</span>
                         </button>
                     </div>
 
                     {{-- Row 2 (When Open): Subtitle and Detail/Maximize Controls --}}
                     <div x-show="!isTimelineCollapsed" class="flex items-center justify-between gap-2 pt-0.5">
-                        <p class="text-[11px] text-gray-500 dark:text-gray-400 truncate min-w-0 flex-1">Procedures, appointments, 3D odontogram findings & outside history</p>
+                        <p class="text-[11px] text-gray-500 dark:text-gray-400 truncate min-w-0 flex-1">{{ __('Procedures, appointments, 3D odontogram findings & outside history') }}</p>
                         
                         <div class="flex items-center gap-1.5 shrink-0">
                             <button 
                                 type="button" 
                                 @click="expandAllEntries = !expandAllEntries"
                                 class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors shadow-xs active:scale-95 cursor-pointer"
-                                title="Expand or collapse detailed inline protocol information">
+                                title="{{ __('Expand or collapse detailed inline protocol information') }}">
                                 <x-heroicon-m-arrows-pointing-out class="w-3 h-3 transition-transform duration-200" ::class="expandAllEntries ? 'rotate-180 text-emerald-500' : ''" />
-                                <span x-text="expandAllEntries ? 'Collapse' : 'Expand Details'">Expand Details</span>
+                                <span x-text="expandAllEntries ? 'Collapse' : 'Expand Details'">{{ __('Expand Details') }}</span>
                             </button>
 
                             <button 
@@ -387,7 +387,7 @@
                                 :title="isTimelineMaximized ? 'Restore to column' : 'Expand to full width'">
                                 <x-heroicon-m-arrows-pointing-in class="w-3 h-3 text-emerald-600" x-show="isTimelineMaximized" />
                                 <x-heroicon-m-arrows-pointing-out class="w-3 h-3 text-emerald-600" x-show="!isTimelineMaximized" />
-                                <span x-text="isTimelineMaximized ? 'Restore' : 'Maximize'">Maximize</span>
+                                <span x-text="isTimelineMaximized ? 'Restore' : 'Maximize'">{{ __('Maximize') }}</span>
                             </button>
                         </div>
                     </div>
@@ -397,21 +397,21 @@
                 <div x-show="isTimelineCollapsed" x-cloak class="p-4 bg-gray-50/60 dark:bg-gray-800/30 text-center flex flex-col items-center justify-center py-6 space-y-2">
                     <x-heroicon-o-bars-3-bottom-left class="w-7 h-7 text-gray-400 dark:text-gray-500" />
                     <p class="text-xs font-semibold text-gray-600 dark:text-gray-300">
-                        Unified Clinical Logs are closed ({{ count($timeline) }} entries available)
+                        {{ __('Unified Clinical Logs are closed (') }}{{ count($timeline) }} {{ __('entries available)') }}
                     </p>
                     <div class="flex items-center gap-1.5 flex-wrap justify-center text-[10px] text-gray-500">
-                        <span>💉 {{ $filterCounts['procedure'] }} Procedures</span> &bull;
-                        <span>📅 {{ $filterCounts['appointment'] }} Visits</span> &bull;
-                        <span>🦷 {{ $filterCounts['condition'] }} Findings</span> &bull;
-                        <span>💊 {{ $filterCounts['prescription'] }} Rx</span> &bull;
-                        <span>🏥 {{ $filterCounts['external'] }} Outside</span>
+                        <span>💉 {{ $filterCounts['procedure'] }} {{ __('Procedures') }}</span> &bull;
+                        <span>📅 {{ $filterCounts['appointment'] }} {{ __('Visits') }}</span> &bull;
+                        <span>🦷 {{ $filterCounts['condition'] }} {{ __('Findings') }}</span> &bull;
+                        <span>💊 {{ $filterCounts['prescription'] }} {{ __('Rx') }}</span> &bull;
+                        <span>🏥 {{ $filterCounts['external'] }} {{ __('Outside') }}</span>
                     </div>
                     <button 
                         type="button" 
                         @click="isTimelineCollapsed = false"
                         class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-primary-600 hover:bg-primary-500 rounded-lg shadow-sm transition-all active:scale-95">
                         <x-heroicon-m-chevron-down class="w-4 h-4" />
-                        <span>Expand Unified Logs</span>
+                        <span>{{ __('Expand Unified Logs') }}</span>
                     </button>
                 </div>
 
@@ -425,7 +425,7 @@
                                 type="button" 
                                 wire:click="setTypeFilter('all')"
                                 class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg whitespace-nowrap transition-all {{ $typeFilter === 'all' ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900 shadow-xs' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-100 border border-gray-200 dark:border-gray-700' }}">
-                                <span>⚡ All Types</span>
+                                <span>{{ __('⚡ All Types') }}</span>
                                 <span class="px-1.5 py-0.2 rounded-full text-[10px] font-black {{ $typeFilter === 'all' ? 'bg-white/20 text-white dark:bg-black/20 dark:text-gray-900' : 'bg-gray-100 dark:bg-gray-700 text-gray-500' }}">
                                     {{ $filterCounts['all'] }}
                                 </span>
@@ -435,7 +435,7 @@
                                 type="button" 
                                 wire:click="setTypeFilter('procedure')"
                                 class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg whitespace-nowrap transition-all {{ $typeFilter === 'procedure' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-white dark:bg-gray-800 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 border border-emerald-200 dark:border-emerald-900' }}">
-                                <span>💉 Procedures</span>
+                                <span>{{ __('💉 Procedures') }}</span>
                                 <span class="px-1.5 py-0.2 rounded-full text-[10px] font-black {{ $typeFilter === 'procedure' ? 'bg-emerald-800 text-white' : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300' }}">
                                     {{ $filterCounts['procedure'] }}
                                 </span>
@@ -445,7 +445,7 @@
                                 type="button" 
                                 wire:click="setTypeFilter('appointment')"
                                 class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg whitespace-nowrap transition-all {{ $typeFilter === 'appointment' ? 'bg-sky-600 text-white shadow-xs' : 'bg-white dark:bg-gray-800 text-sky-700 dark:text-sky-400 hover:bg-sky-50 border border-sky-200 dark:border-sky-900' }}">
-                                <span>📅 Visits</span>
+                                <span>{{ __('📅 Visits') }}</span>
                                 <span class="px-1.5 py-0.2 rounded-full text-[10px] font-black {{ $typeFilter === 'appointment' ? 'bg-sky-800 text-white' : 'bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300' }}">
                                     {{ $filterCounts['appointment'] }}
                                 </span>
@@ -455,7 +455,7 @@
                                 type="button" 
                                 wire:click="setTypeFilter('condition')"
                                 class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg whitespace-nowrap transition-all {{ $typeFilter === 'condition' ? 'bg-cyan-600 text-white shadow-xs' : 'bg-white dark:bg-gray-800 text-cyan-700 dark:text-cyan-400 hover:bg-cyan-50 border border-cyan-200 dark:border-cyan-900' }}">
-                                <span>🦷 3D Teeth</span>
+                                <span>{{ __('🦷 3D Teeth') }}</span>
                                 <span class="px-1.5 py-0.2 rounded-full text-[10px] font-black {{ $typeFilter === 'condition' ? 'bg-cyan-800 text-white' : 'bg-cyan-100 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-300' }}">
                                     {{ $filterCounts['condition'] }}
                                 </span>
@@ -465,7 +465,7 @@
                                 type="button" 
                                 wire:click="setTypeFilter('external')"
                                 class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg whitespace-nowrap transition-all {{ $typeFilter === 'external' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-white dark:bg-gray-800 text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50 border border-indigo-200 dark:border-indigo-900' }}">
-                                <span>🏥 Outside Work</span>
+                                <span>{{ __('🏥 Outside Work') }}</span>
                                 <span class="px-1.5 py-0.2 rounded-full text-[10px] font-black {{ $typeFilter === 'external' ? 'bg-indigo-800 text-white' : 'bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300' }}">
                                     {{ $filterCounts['external'] }}
                                 </span>
@@ -475,7 +475,7 @@
                                 type="button" 
                                 wire:click="setTypeFilter('prescription')"
                                 class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg whitespace-nowrap transition-all {{ $typeFilter === 'prescription' ? 'bg-amber-600 text-white shadow-xs' : 'bg-white dark:bg-gray-800 text-amber-700 dark:text-amber-400 hover:bg-amber-50 border border-amber-200 dark:border-amber-900' }}">
-                                <span>💊 Prescriptions</span>
+                                <span>{{ __('💊 Prescriptions') }}</span>
                                 <span class="px-1.5 py-0.2 rounded-full text-[10px] font-black {{ $typeFilter === 'prescription' ? 'bg-amber-800 text-white' : 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300' }}">
                                     {{ $filterCounts['prescription'] }}
                                 </span>
@@ -486,7 +486,7 @@
                                     type="button" 
                                     wire:click="setTypeFilter('voice_note')"
                                     class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg whitespace-nowrap transition-all {{ $typeFilter === 'voice_note' ? 'bg-purple-600 text-white shadow-xs' : 'bg-white dark:bg-gray-800 text-purple-700 dark:text-purple-400 hover:bg-purple-50 border border-purple-200 dark:border-purple-900' }}">
-                                    <span>🎙️ Voice Notes</span>
+                                    <span>{{ __('🎙️ Voice Notes') }}</span>
                                     <span class="px-1.5 py-0.2 rounded-full text-[10px] font-black {{ $typeFilter === 'voice_note' ? 'bg-purple-800 text-white' : 'bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-300' }}">
                                         {{ $filterCounts['voice_note'] }}
                                     </span>
@@ -502,7 +502,7 @@
                                 <input 
                                     type="text" 
                                     wire:model.live.debounce.250ms="searchQuery"
-                                    placeholder="Search procedures, crowns, notes..."
+                                    placeholder="{{ __('Search procedures, crowns, notes...') }}"
                                     class="w-full pl-8 pr-7 py-1.5 text-xs rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:ring-1 focus:ring-primary-500 focus:border-primary-500 shadow-2xs" />
                                 @if(!empty($searchQuery))
                                     <button 
@@ -519,10 +519,10 @@
                                 <select 
                                     wire:model.live="toothFilter"
                                     class="w-full py-1.5 px-2.5 text-xs rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-1 focus:ring-primary-500 focus:border-primary-500 shadow-2xs">
-                                    <option value="all">🦷 All Teeth</option>
-                                    <option value="general">General (No Tooth)</option>
+                                    <option value="all">{{ __('🦷 All Teeth') }}</option>
+                                    <option value="general">{{ __('General (No Tooth)') }}</option>
                                     @foreach($availableTeeth as $tNum)
-                                        <option value="{{ $tNum }}">Tooth #{{ $tNum }}</option>
+                                        <option value="{{ $tNum }}">{{ __('Tooth #') }}{{ $tNum }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -532,7 +532,7 @@
                                 <select 
                                     wire:model.live="doctorFilter"
                                     class="w-full py-1.5 px-2.5 text-xs rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-1 focus:ring-primary-500 focus:border-primary-500 shadow-2xs">
-                                    <option value="all">👨‍⚕️ All Doctors</option>
+                                    <option value="all">{{ __('👨‍⚕️ All Doctors') }}</option>
                                     @foreach($availableDoctors as $doc)
                                         <option value="{{ $doc }}">{{ $doc }}</option>
                                     @endforeach
@@ -547,22 +547,22 @@
                                         type="button" 
                                         wire:click="setHistoryFilter('all')"
                                         class="px-1.5 py-0.5 rounded {{ $historyFilter === 'all' ? 'bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-2xs' : 'text-gray-500 hover:text-gray-900' }}"
-                                        title="All sources">
-                                        All
+                                        title="{{ __('All sources') }}">
+                                        {{ __('All') }}
                                     </button>
                                     <button 
                                         type="button" 
                                         wire:click="setHistoryFilter('internal')"
                                         class="px-1.5 py-0.5 rounded {{ $historyFilter === 'internal' ? 'bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-2xs' : 'text-gray-500 hover:text-gray-900' }}"
-                                        title="Inside Clinic">
-                                        In
+                                        title="{{ __('Inside Clinic') }}">
+                                        {{ __('In') }}
                                     </button>
                                     <button 
                                         type="button" 
                                         wire:click="setHistoryFilter('external')"
                                         class="px-1.5 py-0.5 rounded {{ $historyFilter === 'external' ? 'bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-2xs' : 'text-gray-500 hover:text-gray-900' }}"
-                                        title="Outside Clinic">
-                                        Out
+                                        title="{{ __('Outside Clinic') }}">
+                                        {{ __('Out') }}
                                     </button>
                                 </div>
 
@@ -581,8 +581,8 @@
                                         type="button" 
                                         wire:click="resetTimelineFilters"
                                         class="px-2 py-1 text-[10px] font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-900 hover:bg-rose-100 transition-colors"
-                                        title="Clear all active filters">
-                                        Reset
+                                        title="{{ __('Clear all active filters') }}">
+                                        {{ __('Reset') }}
                                     </button>
                                 @endif
                             </div>
@@ -592,13 +592,13 @@
                         @if($hasActiveFilters)
                             <div class="flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400 pt-1 border-t border-gray-200/60 dark:border-gray-700/50">
                                 <span>
-                                    Filtered: <strong class="text-gray-800 dark:text-gray-200">{{ count($timeline) }}</strong> matching records
+                                    {{ __('Filtered:') }} <strong class="text-gray-800 dark:text-gray-200">{{ count($timeline) }}</strong> {{ __('matching records') }}
                                 </span>
                                 <button 
                                     type="button" 
                                     wire:click="resetTimelineFilters"
                                     class="text-primary-600 dark:text-primary-400 font-bold hover:underline">
-                                    Show all {{ $filterCounts['all'] }} entries &rarr;
+                                    {{ __('Show all') }} {{ $filterCounts['all'] }} {{ __('entries →') }}
                                 </button>
                             </div>
                         @endif
@@ -644,7 +644,7 @@
                                                             type="button"
                                                             wire:click.stop="openTooth3DModal('{{ $item['tooth_number_fdi'] }}')"
                                                             class="shrink-0 px-2 py-0.5 text-[10px] font-black rounded-md bg-primary-100 text-primary-900 dark:bg-primary-900/60 dark:text-primary-200 hover:bg-primary-200 flex items-center gap-0.5 shadow-2xs transition-transform active:scale-95 cursor-pointer"
-                                                            title="Click to view Tooth in 3D">
+                                                            title="{{ __('Click to view Tooth in 3D') }}">
                                                             <span>🦷 #{{ $item['tooth_number_fdi'] }}</span>
                                                         </button>
                                                     @endif
@@ -673,7 +673,7 @@
                                             </div>
 
                                             <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400 flex items-center justify-between gap-2 flex-wrap">
-                                                <span class="min-w-0 flex-1 truncate">Doctor/Source: <strong class="text-gray-700 dark:text-gray-300">{{ $item['doctor'] }}</strong></span>
+                                                <span class="min-w-0 flex-1 truncate">{{ __('Doctor/Source:') }} <strong class="text-gray-700 dark:text-gray-300">{{ $item['doctor'] }}</strong></span>
                                                 <div class="flex items-center gap-1.5 shrink-0">
                                                     <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold whitespace-nowrap {{ $isOutside ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300' }}">
                                                         {{ $item['status'] }}
@@ -683,7 +683,7 @@
                                                             type="button" 
                                                             wire:click="{{ $clickHandler }}"
                                                             class="text-[10px] font-bold text-primary-600 dark:text-primary-400 hover:underline shrink-0 cursor-pointer">
-                                                            Detail &rarr;
+                                                            {{ __('Detail →') }}
                                                         </button>
                                                     @endif
                                                 </div>
@@ -698,13 +698,13 @@
                                                  class="mt-2.5 pt-2.5 border-t border-gray-200/80 dark:border-gray-700/80 space-y-1.5 text-xs text-gray-700 dark:text-gray-300">
                                                     @if($item['type'] === 'procedure')
                                                         @if(!empty($item['details']['anesthetic']))
-                                                            <p>💉 <strong class="text-gray-800 dark:text-gray-200">Anesthetic:</strong> {{ $item['details']['anesthetic'] }}</p>
+                                                            <p>💉 <strong class="text-gray-800 dark:text-gray-200">{{ __('Anesthetic:') }}</strong> {{ $item['details']['anesthetic'] }}</p>
                                                         @endif
                                                         @if(!empty($item['details']['materials']))
-                                                            <p>🧪 <strong class="text-gray-800 dark:text-gray-200">Materials:</strong> {{ is_array($item['details']['materials']) ? implode(', ', $item['details']['materials']) : $item['details']['materials'] }}</p>
+                                                            <p>🧪 <strong class="text-gray-800 dark:text-gray-200">{{ __('Materials:') }}</strong> {{ is_array($item['details']['materials']) ? implode(', ', $item['details']['materials']) : $item['details']['materials'] }}</p>
                                                         @endif
                                                         @if(!empty($item['details']['tools']))
-                                                            <p>🔧 <strong class="text-gray-800 dark:text-gray-200">Tools:</strong> {{ is_array($item['details']['tools']) ? implode(', ', $item['details']['tools']) : $item['details']['tools'] }}</p>
+                                                            <p>🔧 <strong class="text-gray-800 dark:text-gray-200">{{ __('Tools:') }}</strong> {{ is_array($item['details']['tools']) ? implode(', ', $item['details']['tools']) : $item['details']['tools'] }}</p>
                                                         @endif
                                                         @if(!empty($item['details']['hemostasis']))
                                                             <p class="text-emerald-600 dark:text-emerald-400 font-semibold">✨ {{ $item['details']['hemostasis'] }}</p>
@@ -719,47 +719,47 @@
                                                                 type="button" 
                                                                 wire:click="{{ $clickHandler }}"
                                                                 class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold hover:underline block mt-1">
-                                                                View Complete Surgical / Clinical Record &rarr;
+                                                                {{ __('View Complete Surgical / Clinical Record →') }}
                                                             </button>
                                                         @endif
                                                     @elseif($item['type'] === 'appointment')
                                                         @if(!empty($item['details']['operatory']))
-                                                            <p>🏢 <strong class="text-gray-800 dark:text-gray-200">Operatory:</strong> {{ $item['details']['operatory'] }}</p>
+                                                            <p>🏢 <strong class="text-gray-800 dark:text-gray-200">{{ __('Operatory:') }}</strong> {{ $item['details']['operatory'] }}</p>
                                                         @endif
                                                         @if(!empty($item['details']['chief_complaint']))
                                                             <p class="italic text-gray-600 dark:text-gray-400 bg-white dark:bg-gray-800/80 p-2 rounded border border-gray-100 dark:border-gray-800">
-                                                                Chief Complaint: &ldquo;{{ $item['details']['chief_complaint'] }}&rdquo;
+                                                                {{ __('Chief Complaint: “') }}{{ $item['details']['chief_complaint'] }}&rdquo;
                                                             </p>
                                                         @endif
                                                         @if(!empty($item['details']['notes']))
-                                                            <p class="italic text-gray-500">Visit Notes: &ldquo;{{ $item['details']['notes'] }}&rdquo;</p>
+                                                            <p class="italic text-gray-500">{{ __('Visit Notes: “') }}{{ $item['details']['notes'] }}&rdquo;</p>
                                                         @endif
                                                         @if($clickHandler)
                                                             <button 
                                                                 type="button" 
                                                                 wire:click="{{ $clickHandler }}"
                                                                 class="text-[10px] text-sky-600 dark:text-sky-400 font-bold hover:underline block mt-1">
-                                                                View Clinic Visit Record &rarr;
+                                                                {{ __('View Clinic Visit Record →') }}
                                                             </button>
                                                         @endif
                                                     @elseif($item['type'] === 'condition')
                                                         <div class="flex items-center justify-between">
                                                             <div class="flex items-center gap-2">
-                                                                <span class="font-bold text-cyan-700 dark:text-cyan-300">🦷 Documented in 3D: {{ $item['details']['condition'] ?? '' }}</span>
+                                                                <span class="font-bold text-cyan-700 dark:text-cyan-300">{{ __('🦷 Documented in 3D:') }} {{ $item['details']['condition'] ?? '' }}</span>
                                                                 @php
                                                                     $cStatus = $item['details']['clinical_status'] ?? 'existing';
                                                                 @endphp
                                                                 @if($cStatus === 'needs_treatment')
                                                                     <span class="px-2 py-0.5 text-[10px] font-black rounded-md bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30">
-                                                                        ⚠️ Needs Treatment
+                                                                        {{ __('⚠️ Needs Treatment') }}
                                                                     </span>
                                                                 @elseif($cStatus === 'watch')
                                                                     <span class="px-2 py-0.5 text-[10px] font-black rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
-                                                                        👁️ Watch & Monitor
+                                                                        {{ __('👁️ Watch & Monitor') }}
                                                                     </span>
                                                                 @else
                                                                     <span class="px-2 py-0.5 text-[10px] font-black rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
-                                                                        ✓ Existing Baseline
+                                                                        {{ __('✓ Existing Baseline') }}
                                                                     </span>
                                                                 @endif
                                                             </div>
@@ -768,7 +768,7 @@
                                                                     type="button" 
                                                                     wire:click="openTooth3DModal('{{ $item['tooth_number_fdi'] }}')"
                                                                     class="text-[10px] text-cyan-600 dark:text-cyan-400 font-bold hover:underline">
-                                                                    Inspect 3D & Records &rarr;
+                                                                    {{ __('Inspect 3D & Records →') }}
                                                                 </button>
                                                             @endif
                                                         </div>
@@ -788,7 +788,7 @@
                                                         @endif
 
                                                         @if(!empty($item['details']['surfaces']))
-                                                            <p class="text-[11px] text-gray-500 mt-1">Surfaces Involved: <strong>{{ $item['details']['surfaces'] }}</strong></p>
+                                                            <p class="text-[11px] text-gray-500 mt-1">{{ __('Surfaces Involved:') }} <strong>{{ $item['details']['surfaces'] }}</strong></p>
                                                         @endif
                                                         @if(!empty($item['details']['notes']))
                                                             <p class="italic text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800/80 p-2 rounded border border-gray-100 dark:border-gray-800 mt-1">
@@ -802,23 +802,23 @@
                                                             </p>
                                                         @endif
                                                         @if(!empty($item['details']['logged_by']))
-                                                            <p class="text-[10px] text-gray-400">Recorded by: {{ $item['details']['logged_by'] }}</p>
+                                                            <p class="text-[10px] text-gray-400">{{ __('Recorded by:') }} {{ $item['details']['logged_by'] }}</p>
                                                         @endif
                                                         @if($clickHandler)
                                                             <button 
                                                                 type="button" 
                                                                 wire:click="{{ $clickHandler }}"
                                                                 class="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold hover:underline block mt-1">
-                                                                View Outside Treatment Record &rarr;
+                                                                {{ __('View Outside Treatment Record →') }}
                                                             </button>
                                                         @endif
                                                     @elseif($item['type'] === 'prescription')
                                                         @if(!empty($item['details']['frequency']))
-                                                            <p>⏰ <strong class="text-gray-800 dark:text-gray-200">Frequency:</strong> {{ $item['details']['frequency'] }} ({{ $item['details']['duration'] ?? 'Standard' }})</p>
+                                                            <p>⏰ <strong class="text-gray-800 dark:text-gray-200">{{ __('Frequency:') }}</strong> {{ $item['details']['frequency'] }} ({{ $item['details']['duration'] ?? 'Standard' }})</p>
                                                         @endif
                                                         @if(!empty($item['details']['instructions']))
                                                             <p class="italic text-gray-600 dark:text-gray-400 bg-white dark:bg-gray-800/80 p-2 rounded border border-gray-100 dark:border-gray-800">
-                                                                Instructions: &ldquo;{{ $item['details']['instructions'] }}&rdquo;
+                                                                {{ __('Instructions: “') }}{{ $item['details']['instructions'] }}&rdquo;
                                                             </p>
                                                         @endif
                                                         @if($clickHandler)
@@ -826,14 +826,14 @@
                                                                 type="button" 
                                                                 wire:click="{{ $clickHandler }}"
                                                                 class="text-[10px] text-amber-600 dark:text-amber-400 font-bold hover:underline block mt-1">
-                                                                View Medication Details &rarr;
+                                                                {{ __('View Medication Details →') }}
                                                             </button>
                                                         @endif
                                                     @elseif($item['type'] === 'voice_note')
                                                         <div class="flex items-center justify-between">
                                                             <a href="{{ $item['details']['share_url'] }}" target="_blank" wire:click.stop class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-purple-600 text-white hover:bg-purple-500 shadow-xs transition-colors">
                                                                 <x-heroicon-m-speaker-wave class="w-4 h-4" />
-                                                                <span>Listen Post-Op Audio</span>
+                                                                <span>{{ __('Listen Post-Op Audio') }}</span>
                                                             </a>
                                                             @if(!empty($item['details']['duration']))
                                                                 <span class="text-xs text-gray-500 font-semibold">⏱️ {{ $item['details']['duration'] }}</span>
@@ -848,15 +848,15 @@
                         @else
                             <div class="text-center py-12 text-gray-400 dark:text-gray-500 text-xs space-y-2">
                                 <x-heroicon-o-funnel class="w-8 h-8 mx-auto text-gray-300 dark:text-gray-600" />
-                                <p class="font-bold text-gray-700 dark:text-gray-300 text-sm">No records match your active filters</p>
-                                <p class="text-gray-500 text-xs">Try adjusting your type, tooth, doctor, or keyword search.</p>
+                                <p class="font-bold text-gray-700 dark:text-gray-300 text-sm">{{ __('No records match your active filters') }}</p>
+                                <p class="text-gray-500 text-xs">{{ __('Try adjusting your type, tooth, doctor, or keyword search.') }}</p>
                                 @if($hasActiveFilters)
                                     <button 
                                         type="button" 
                                         wire:click="resetTimelineFilters"
                                         class="mt-2 inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/40 rounded-lg hover:underline border border-primary-200 dark:border-primary-900">
                                         <x-heroicon-m-arrow-path class="w-3.5 h-3.5" />
-                                        <span>Reset All Filters</span>
+                                        <span>{{ __('Reset All Filters') }}</span>
                                     </button>
                                 @endif
                             </div>
@@ -871,12 +871,12 @@
                     <div class="flex items-center gap-2 min-w-0 flex-1">
                         <x-heroicon-o-map class="w-5 h-5 text-sky-500 shrink-0" />
                         <div class="min-w-0">
-                            <h4 class="text-sm font-bold text-gray-900 dark:text-white truncate">Roadmap & Plans</h4>
-                            <p class="text-[11px] text-gray-500 dark:text-gray-400 truncate">Next visit & all clinical treatment plans</p>
+                            <h4 class="text-sm font-bold text-gray-900 dark:text-white truncate">{{ __('Roadmap & Plans') }}</h4>
+                            <p class="text-[11px] text-gray-500 dark:text-gray-400 truncate">{{ __('Next visit & all clinical treatment plans') }}</p>
                         </div>
                     </div>
                     <span class="text-[10px] font-bold text-gray-500 dark:text-gray-400 shrink-0 whitespace-nowrap px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded-full border border-gray-200 dark:border-gray-700">
-                        {{ count($allPlans) }} Plans
+                        {{ count($allPlans) }} {{ __('Plans') }}
                     </span>
                 </div>
 
@@ -891,7 +891,7 @@
                              wire:click="openVisitModal({{ $apt->id }})">
                             <div class="flex items-center justify-between">
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">
-                                    Next Appointment
+                                    {{ __('Next Appointment') }}
                                 </span>
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-200 text-sky-900 dark:bg-sky-900 dark:text-sky-200">
                                     {{ $diff }}
@@ -901,9 +901,9 @@
                                 {{ Carbon\Carbon::parse($apt->starts_at)->format('l, M d, Y - h:i A') }}
                             </h5>
                             <div class="mt-1.5 space-y-1 text-xs text-gray-600 dark:text-gray-400">
-                                <p>👨‍⚕️ Doctor: <strong class="text-gray-800 dark:text-gray-200">{{ $apt->doctor?->name ?: 'Staff' }}</strong></p>
+                                <p>{{ __('👨‍⚕️ Doctor:') }} <strong class="text-gray-800 dark:text-gray-200">{{ $apt->doctor?->name ?: 'Staff' }}</strong></p>
                                 @if($apt->operatory)
-                                    <p>🚪 Room: {{ $apt->operatory->name }}</p>
+                                    <p>{{ __('🚪 Room:') }} {{ $apt->operatory->name }}</p>
                                 @endif
                                 @if($apt->chief_complaint)
                                     <p class="italic">&ldquo;{{ $apt->chief_complaint }}&rdquo;</p>
@@ -912,7 +912,7 @@
                         </div>
                     @else
                         <div class="p-3 rounded-lg border border-dashed border-gray-200 dark:border-gray-800 bg-gray-50/30 dark:bg-gray-800/20 text-center text-xs text-gray-400 dark:text-gray-500">
-                            <p>No upcoming appointment scheduled.</p>
+                            <p>{{ __('No upcoming appointment scheduled.') }}</p>
                         </div>
                     @endif
 
@@ -920,7 +920,7 @@
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
                             <h5 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                                Treatment Plans List (Click for details)
+                                {{ __('Treatment Plans List (Click for details)') }}
                             </h5>
                         </div>
 
@@ -948,19 +948,19 @@
                                     </span>
                                 </div>
                                 <div class="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-gray-500 dark:text-gray-400">
-                                    <span class="min-w-0 truncate">Doctor: <strong class="text-gray-700 dark:text-gray-300">{{ $plan->doctor?->name ?: 'Doctor' }}</strong></span>
-                                    <span class="shrink-0 whitespace-nowrap">{{ $plan->phases->count() }} Phases &bull; {{ $totalProcs }} Procs</span>
+                                    <span class="min-w-0 truncate">{{ __('Doctor:') }} <strong class="text-gray-700 dark:text-gray-300">{{ $plan->doctor?->name ?: 'Doctor' }}</strong></span>
+                                    <span class="shrink-0 whitespace-nowrap">{{ $plan->phases->count() }} {{ __('Phases •') }} {{ $totalProcs }} {{ __('Procs') }}</span>
                                 </div>
                                 @if($plan->total_cost)
                                     <div class="mt-2 pt-2 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between text-[11px]">
-                                        <span class="text-gray-400">Total Cost:</span>
+                                        <span class="text-gray-400">{{ __('Total Cost:') }}</span>
                                         <strong class="text-emerald-600 dark:text-emerald-400">${{ number_format($plan->total_cost, 2) }}</strong>
                                     </div>
                                 @endif
                             </div>
                         @empty
                             <div class="p-3 rounded-lg border border-dashed border-gray-200 dark:border-gray-800 bg-gray-50/30 dark:bg-gray-800/20 text-center text-xs text-gray-400 dark:text-gray-500">
-                                <p>No treatment plans recorded yet.</p>
+                                <p>{{ __('No treatment plans recorded yet.') }}</p>
                             </div>
                         @endforelse
                     </div>
@@ -987,7 +987,7 @@
                                 </span>
                             </div>
                             <p style="color: rgba(203, 213, 225, 0.9);" class="text-xs mt-0.5 truncate">
-                                Supervising Doctor: <strong style="color: #ffffff;">{{ $modalData['doctor'] }}</strong> &bull; Created: {{ $modalData['created_at'] }}
+                                {{ __('Supervising Doctor:') }} <strong style="color: #ffffff;">{{ $modalData['doctor'] }}</strong> {{ __('• Created:') }} {{ $modalData['created_at'] }}
                             </p>
                         </div>
                         <button type="button" wire:click="closeModal" class="shrink-0 text-gray-300 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-white/10 cursor-pointer">
@@ -1025,7 +1025,7 @@
                                                         @endif
                                                     </div>
                                                     @if(!empty($proc['anesthetic']))
-                                                        <p class="text-[11px] text-emerald-600 dark:text-emerald-400">💉 Anesthetic: {{ $proc['anesthetic'] }}</p>
+                                                        <p class="text-[11px] text-emerald-600 dark:text-emerald-400">{{ __('💉 Anesthetic:') }} {{ $proc['anesthetic'] }}</p>
                                                     @endif
                                                     @if(!empty($proc['notes']))
                                                         <p class="text-[11px] text-gray-500 italic">&ldquo;{{ $proc['notes'] }}&rdquo;</p>
@@ -1042,7 +1042,7 @@
                                                 </div>
                                             </div>
                                         @empty
-                                            <p class="text-xs text-gray-400 italic">No procedures recorded in this phase.</p>
+                                            <p class="text-xs text-gray-400 italic">{{ __('No procedures recorded in this phase.') }}</p>
                                         @endforelse
                                     </div>
                                 </div>
@@ -1053,14 +1053,14 @@
                     <div class="p-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between bg-gray-50/50 dark:bg-gray-800/40">
                         @if(!empty($modalData['total_cost']))
                             <div>
-                                <span class="text-xs text-gray-400">Total Plan Cost:</span>
+                                <span class="text-xs text-gray-400">{{ __('Total Plan Cost:') }}</span>
                                 <strong class="text-sm font-black text-emerald-600 ml-1">${{ number_format($modalData['total_cost'], 2) }}</strong>
                             </div>
                         @else
                             <div></div>
                         @endif
                         <button type="button" wire:click="closeModal" class="px-4 py-2 text-xs font-bold text-gray-700 dark:text-gray-300 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 rounded-xl transition-colors">
-                            Close Details
+                            {{ __('Close Details') }}
                         </button>
                     </div>
                 </div>
@@ -1081,8 +1081,8 @@
                                     wire:click="openTooth3DModal('{{ $modalData['tooth_number_fdi'] }}')"
                                     style="background: rgba(16, 185, 129, 0.25); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7;"
                                     class="shrink-0 px-3 py-1.5 text-xs font-black font-mono rounded-xl hover:bg-emerald-500/40 flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
-                                    title="Inspect in 3D Odontogram">
-                                    <span>🦷 Tooth #{{ $modalData['tooth_number_fdi'] }}</span>
+                                    title="{{ __('Inspect in 3D Odontogram') }}">
+                                    <span>{{ __('🦷 Tooth #') }}{{ $modalData['tooth_number_fdi'] }}</span>
                                     <x-heroicon-m-sparkles class="w-3.5 h-3.5 text-amber-300" />
                                 </button>
                             @else
@@ -1096,7 +1096,7 @@
                                     {{ $modalData['title'] }}
                                 </h3>
                                 <p style="color: rgba(204, 251, 241, 0.85);" class="text-[11px] mt-0.5 truncate">
-                                    Procedure Record &bull; Code: <strong>{{ $modalData['code'] ?? 'Clinical' }}</strong> &bull; {{ is_object($modalData['category']) ? ($modalData['category']->name ?? 'Operative Procedure') : (is_array($modalData['category']) ? ($modalData['category']['name'] ?? 'Operative Procedure') : ($modalData['category'] ?? 'Operative Procedure')) }}
+                                    {{ __('Procedure Record • Code:') }} <strong>{{ $modalData['code'] ?? 'Clinical' }}</strong> &bull; {{ is_object($modalData['category']) ? ($modalData['category']->name ?? 'Operative Procedure') : (is_array($modalData['category']) ? ($modalData['category']['name'] ?? 'Operative Procedure') : ($modalData['category'] ?? 'Operative Procedure')) }}
                                 </p>
                             </div>
                         </div>
@@ -1114,7 +1114,7 @@
                         {{-- Executive Status & Doctor Grid --}}
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.625rem;">
                             <div class="p-3 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700/80">
-                                <span class="text-[10px] text-gray-400 dark:text-gray-500 uppercase font-black block">Status</span>
+                                <span class="text-[10px] text-gray-400 dark:text-gray-500 uppercase font-black block">{{ __('Status') }}</span>
                                 @php
                                     $st = strtolower($modalData['status'] ?? 'completed');
                                     $stClass = match($st) {
@@ -1130,21 +1130,21 @@
                             </div>
 
                             <div class="p-3 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700/80">
-                                <span class="text-[10px] text-gray-400 dark:text-gray-500 uppercase font-black block">Attending Doctor</span>
+                                <span class="text-[10px] text-gray-400 dark:text-gray-500 uppercase font-black block">{{ __('Attending Doctor') }}</span>
                                 <strong class="text-xs font-bold text-gray-900 dark:text-white mt-1 block truncate">
                                     👨‍⚕️ {{ $modalData['doctor'] }}
                                 </strong>
                             </div>
 
                             <div class="p-3 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700/80">
-                                <span class="text-[10px] text-gray-400 dark:text-gray-500 uppercase font-black block">Completed / Date</span>
+                                <span class="text-[10px] text-gray-400 dark:text-gray-500 uppercase font-black block">{{ __('Completed / Date') }}</span>
                                 <span class="text-xs font-semibold text-gray-900 dark:text-gray-100 mt-1 block">
                                     📅 {{ $modalData['completed_at'] ?: 'Scheduled' }}
                                 </span>
                             </div>
 
                             <div class="p-3 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700/80">
-                                <span class="text-[10px] text-gray-400 dark:text-gray-500 uppercase font-black block">Treatment Plan</span>
+                                <span class="text-[10px] text-gray-400 dark:text-gray-500 uppercase font-black block">{{ __('Treatment Plan') }}</span>
                                 <span class="text-xs font-semibold text-gray-900 dark:text-gray-100 mt-1 block truncate" title="{{ $modalData['plan_title'] ?? 'Direct Procedure' }}">
                                     📋 {{ $modalData['plan_title'] ?: 'Direct Procedure' }}
                                 </span>
@@ -1157,7 +1157,7 @@
                                 <div class="p-3.5 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/20 border border-emerald-300 dark:border-emerald-900/60">
                                     <div class="flex items-center gap-1.5 mb-1 text-emerald-800 dark:text-emerald-300 font-bold">
                                         <span>💉</span>
-                                        <span class="uppercase tracking-wider text-[11px]">Local Anesthesia Protocol</span>
+                                        <span class="uppercase tracking-wider text-[11px]">{{ __('Local Anesthesia Protocol') }}</span>
                                     </div>
                                     <p class="text-xs font-semibold text-gray-900 dark:text-gray-100">
                                         {{ $modalData['anesthetic_agent'] }}
@@ -1175,7 +1175,7 @@
                                 <div class="p-3.5 rounded-xl bg-sky-50/90 dark:bg-sky-950/20 border border-sky-300 dark:border-sky-900/60">
                                     <div class="flex items-center gap-1.5 mb-1 text-sky-800 dark:text-sky-300 font-bold">
                                         <span>🧪</span>
-                                        <span class="uppercase tracking-wider text-[11px]">Clinical Materials & Biomaterials Applied</span>
+                                        <span class="uppercase tracking-wider text-[11px]">{{ __('Clinical Materials & Biomaterials Applied') }}</span>
                                     </div>
                                     <p class="text-xs font-semibold text-gray-900 dark:text-gray-100">
                                         {{ $modalData['materials_used'] }}
@@ -1187,7 +1187,7 @@
                                 <div class="p-3.5 rounded-xl bg-purple-50/90 dark:bg-purple-950/20 border border-purple-300 dark:border-purple-900/60">
                                     <div class="flex items-center gap-1.5 mb-1 text-purple-800 dark:text-purple-300 font-bold">
                                         <span>🛠️</span>
-                                        <span class="uppercase tracking-wider text-[11px]">Instruments & Handpieces</span>
+                                        <span class="uppercase tracking-wider text-[11px]">{{ __('Instruments & Handpieces') }}</span>
                                     </div>
                                     <p class="text-xs font-semibold text-gray-900 dark:text-gray-100">
                                         {{ $modalData['tools_used'] }}
@@ -1204,7 +1204,7 @@
 
                             @if(!empty($modalData['notes']))
                                 <div class="p-3.5 rounded-xl bg-gray-50 dark:bg-gray-800/40 border border-gray-300 dark:border-gray-700">
-                                    <strong class="text-[11px] text-gray-600 dark:text-gray-400 uppercase tracking-wider block mb-1">Chairside Observations & Operative Notes</strong>
+                                    <strong class="text-[11px] text-gray-600 dark:text-gray-400 uppercase tracking-wider block mb-1">{{ __('Chairside Observations & Operative Notes') }}</strong>
                                     <p class="text-xs text-gray-800 dark:text-gray-200 italic leading-relaxed">
                                         &ldquo;{{ $modalData['notes'] }}&rdquo;
                                     </p>
@@ -1222,7 +1222,7 @@
                                 style="background-color: #0d9488; color: #ffffff;"
                                 class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold active:scale-95 rounded-xl shadow-md transition-all cursor-pointer hover:opacity-90">
                                 <x-heroicon-m-sparkles class="w-4 h-4 text-amber-300" />
-                                <span>Inspect Tooth #{{ $modalData['tooth_number_fdi'] }} in 3D</span>
+                                <span>{{ __('Inspect Tooth #') }}{{ $modalData['tooth_number_fdi'] }} {{ __('in 3D') }}</span>
                             </button>
                         @else
                             <div></div>
@@ -1233,7 +1233,7 @@
                             wire:click="closeModal" 
                             style="background-color: #475569; color: #ffffff;"
                             class="px-5 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer hover:opacity-90">
-                            Close
+                            {{ __('Close') }}
                         </button>
                     </div>
                 </div>
@@ -1253,10 +1253,10 @@
                             </div>
                             <div class="min-w-0 flex-1">
                                 <h3 style="color: #ffffff;" class="text-base font-black tracking-tight truncate">
-                                    Prescription Record &bull; {{ $modalData['issue_date'] }}
+                                    {{ __('Prescription Record •') }} {{ $modalData['issue_date'] }}
                                 </h3>
                                 <p style="color: rgba(254, 243, 199, 0.85);" class="text-xs truncate">
-                                    Prescribing Doctor: <strong>{{ $modalData['doctor'] }}</strong>
+                                    {{ __('Prescribing Doctor:') }} <strong>{{ $modalData['doctor'] }}</strong>
                                 </p>
                             </div>
                         </div>
@@ -1267,14 +1267,14 @@
 
                     <div class="p-5 space-y-4 text-xs text-gray-700 dark:text-gray-300">
                         <div class="flex items-center justify-between text-xs text-gray-500">
-                            <span>Prescribing Doctor: <strong class="text-gray-900 dark:text-white">{{ $modalData['doctor'] }}</strong></span>
+                            <span>{{ __('Prescribing Doctor:') }} <strong class="text-gray-900 dark:text-white">{{ $modalData['doctor'] }}</strong></span>
                             <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 uppercase">
                                 {{ $modalData['status'] }}
                             </span>
                         </div>
 
                         <div>
-                            <strong class="text-xs font-bold text-gray-900 dark:text-white block mb-2">Medications Schedule</strong>
+                            <strong class="text-xs font-bold text-gray-900 dark:text-white block mb-2">{{ __('Medications Schedule') }}</strong>
                             <div class="space-y-2">
                                 @forelse($modalData['medications'] as $med)
                                     <div class="p-3 rounded-lg border border-gray-100 dark:border-gray-800 bg-gray-50/60 dark:bg-gray-800/40">
@@ -1283,21 +1283,21 @@
                                         </div>
                                         @if(is_array($med))
                                             <div class="text-[11px] text-gray-500 mt-1 space-y-0.5">
-                                                @if(!empty($med['dosage'])) <div>Dosage: <strong>{{ $med['dosage'] }}</strong></div> @endif
-                                                @if(!empty($med['frequency'])) <div>Frequency: <strong>{{ $med['frequency'] }}</strong></div> @endif
-                                                @if(!empty($med['duration'])) <div>Duration: <strong>{{ $med['duration'] }}</strong></div> @endif
+                                                @if(!empty($med['dosage'])) <div>{{ __('Dosage:') }} <strong>{{ $med['dosage'] }}</strong></div> @endif
+                                                @if(!empty($med['frequency'])) <div>{{ __('Frequency:') }} <strong>{{ $med['frequency'] }}</strong></div> @endif
+                                                @if(!empty($med['duration'])) <div>{{ __('Duration:') }} <strong>{{ $med['duration'] }}</strong></div> @endif
                                             </div>
                                         @endif
                                     </div>
                                 @empty
-                                    <p class="text-xs text-gray-400 italic">No specific medications itemized.</p>
+                                    <p class="text-xs text-gray-400 italic">{{ __('No specific medications itemized.') }}</p>
                                 @endforelse
                             </div>
                         </div>
 
                         @if(!empty($modalData['instructions']))
                             <div>
-                                <strong class="text-xs font-bold text-gray-900 dark:text-white block mb-1">Doctor Instructions</strong>
+                                <strong class="text-xs font-bold text-gray-900 dark:text-white block mb-1">{{ __('Doctor Instructions') }}</strong>
                                 <p class="p-3 rounded-lg bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 text-amber-900 dark:text-amber-200">
                                     {{ $modalData['instructions'] }}
                                 </p>
@@ -1307,7 +1307,7 @@
 
                     <div class="p-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-end bg-gray-50/50 dark:bg-gray-800/40">
                         <button type="button" wire:click="closeModal" class="px-4 py-1.5 text-xs font-bold text-gray-700 dark:text-gray-300 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 rounded-xl transition-colors">
-                            Close
+                            {{ __('Close') }}
                         </button>
                     </div>
                 </div>
@@ -1328,7 +1328,7 @@
                                     wire:click="openTooth3DModal('{{ $modalData['tooth_number_fdi'] }}')"
                                     style="background: rgba(99, 102, 241, 0.25); border: 1px solid rgba(99, 102, 241, 0.4); color: #c7d2fe;"
                                     class="shrink-0 px-2.5 py-1 text-xs font-bold rounded-lg hover:bg-indigo-500/40 flex items-center gap-1 transition-all cursor-pointer"
-                                    title="Focus in 3D Odontogram">
+                                    title="{{ __('Focus in 3D Odontogram') }}">
                                     <span>🦷 #{{ $modalData['tooth_number_fdi'] }}</span>
                                     <x-heroicon-m-sparkles class="w-3.5 h-3.5 text-amber-300" />
                                 </button>
@@ -1342,7 +1342,7 @@
                                     {{ $modalData['procedure_title'] }}
                                 </h3>
                                 <p style="color: rgba(224, 231, 255, 0.85);" class="text-xs truncate">
-                                    External Dental Procedure &bull; Year: {{ $modalData['performed_year'] ?: 'Historical' }}
+                                    {{ __('External Dental Procedure • Year:') }} {{ $modalData['performed_year'] ?: 'Historical' }}
                                 </p>
                             </div>
                         </div>
@@ -1354,22 +1354,22 @@
                     <div class="p-5 space-y-3.5 text-xs text-gray-700 dark:text-gray-300">
                         <div class="space-y-1 text-xs">
                             <div class="flex items-center justify-between py-1 border-b border-gray-100 dark:border-gray-800">
-                                <span class="text-gray-400">Performed Year:</span>
+                                <span class="text-gray-400">{{ __('Performed Year:') }}</span>
                                 <strong>{{ $modalData['performed_year'] ?: 'Not Specified' }}</strong>
                             </div>
                             <div class="flex items-center justify-between py-1 border-b border-gray-100 dark:border-gray-800">
-                                <span class="text-gray-400">External Clinic / Doctor:</span>
+                                <span class="text-gray-400">{{ __('External Clinic / Doctor:') }}</span>
                                 <strong>{{ $modalData['clinic_or_doctor_name'] ?: 'Not Specified' }}</strong>
                             </div>
                             <div class="flex items-center justify-between py-1 border-b border-gray-100 dark:border-gray-800">
-                                <span class="text-gray-400">Logged By Staff:</span>
+                                <span class="text-gray-400">{{ __('Logged By Staff:') }}</span>
                                 <strong>{{ $modalData['created_by'] }} ({{ $modalData['created_at'] }})</strong>
                             </div>
                         </div>
 
                         @if(!empty($modalData['notes']))
                             <div>
-                                <strong class="text-gray-500 block mb-1">Clinical Observations & Margin Fit</strong>
+                                <strong class="text-gray-500 block mb-1">{{ __('Clinical Observations & Margin Fit') }}</strong>
                                 <p class="p-3 rounded-lg bg-gray-50 dark:bg-gray-800/60 border border-gray-100 dark:border-gray-800 italic">
                                     &ldquo;{{ $modalData['notes'] }}&rdquo;
                                 </p>
@@ -1384,13 +1384,13 @@
                                 wire:click="openTooth3DModal('{{ $modalData['tooth_number_fdi'] }}')"
                                 class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl transition-colors">
                                 <x-heroicon-m-sparkles class="w-4 h-4" />
-                                <span>Inspect in 3D Model</span>
+                                <span>{{ __('Inspect in 3D Model') }}</span>
                             </button>
                         @else
                             <div></div>
                         @endif
                         <button type="button" wire:click="closeModal" class="px-4 py-1.5 text-xs font-bold text-gray-700 dark:text-gray-300 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 rounded-xl transition-colors">
-                            Close
+                            {{ __('Close') }}
                         </button>
                     </div>
                 </div>
@@ -1410,10 +1410,10 @@
                             </div>
                             <div class="min-w-0 flex-1">
                                 <h3 style="color: #ffffff;" class="text-base font-black tracking-tight truncate">
-                                    Clinic Visit &bull; {{ $modalData['type'] }}
+                                    {{ __('Clinic Visit •') }} {{ $modalData['type'] }}
                                 </h3>
                                 <p style="color: rgba(224, 242, 254, 0.85);" class="text-xs truncate">
-                                    {{ $modalData['starts_at'] }} &bull; Dr. {{ $modalData['doctor'] }}
+                                    {{ $modalData['starts_at'] }} {{ __('• Dr.') }} {{ $modalData['doctor'] }}
                                 </p>
                             </div>
                         </div>
@@ -1425,28 +1425,28 @@
                     <div class="p-5 space-y-3 text-xs text-gray-700 dark:text-gray-300">
                         <div class="p-3 rounded-xl bg-sky-50/60 dark:bg-sky-950/20 border border-sky-100 dark:border-sky-900/50 space-y-1.5">
                             <div class="flex items-center justify-between">
-                                <span class="text-gray-500">Date & Time:</span>
+                                <span class="text-gray-500">{{ __('Date & Time:') }}</span>
                                 <strong>{{ $modalData['starts_at'] }}</strong>
                             </div>
                             <div class="flex items-center justify-between">
-                                <span class="text-gray-500">Doctor:</span>
+                                <span class="text-gray-500">{{ __('Doctor:') }}</span>
                                 <strong>{{ $modalData['doctor'] }}</strong>
                             </div>
                             @if(!empty($modalData['operatory']))
                                 <div class="flex items-center justify-between">
-                                    <span class="text-gray-500">Operatory:</span>
+                                    <span class="text-gray-500">{{ __('Operatory:') }}</span>
                                     <strong>{{ $modalData['operatory'] }}</strong>
                                 </div>
                             @endif
                             <div class="flex items-center justify-between">
-                                <span class="text-gray-500">Status:</span>
+                                <span class="text-gray-500">{{ __('Status:') }}</span>
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-sky-200 text-sky-900 dark:bg-sky-900 dark:text-sky-200">{{ $modalData['status'] }}</span>
                             </div>
                         </div>
 
                         @if(!empty($modalData['chief_complaint']))
                             <div>
-                                <strong class="text-gray-500 block mb-1">Chief Complaint</strong>
+                                <strong class="text-gray-500 block mb-1">{{ __('Chief Complaint') }}</strong>
                                 <p class="p-2.5 rounded-lg bg-gray-50 dark:bg-gray-800/60 border border-gray-100 dark:border-gray-800 italic">
                                     &ldquo;{{ $modalData['chief_complaint'] }}&rdquo;
                                 </p>
@@ -1455,7 +1455,7 @@
 
                         @if(!empty($modalData['notes']))
                             <div>
-                                <strong class="text-gray-500 block mb-1">Doctor Visit Notes</strong>
+                                <strong class="text-gray-500 block mb-1">{{ __('Doctor Visit Notes') }}</strong>
                                 <p class="p-2.5 rounded-lg bg-gray-50 dark:bg-gray-800/60 border border-gray-100 dark:border-gray-800">
                                     {{ $modalData['notes'] }}
                                 </p>
@@ -1465,7 +1465,7 @@
 
                     <div class="p-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-end bg-gray-50/50 dark:bg-gray-800/40">
                         <button type="button" wire:click="closeModal" class="px-4 py-1.5 text-xs font-bold text-gray-700 dark:text-gray-300 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 rounded-xl transition-colors">
-                            Close
+                            {{ __('Close') }}
                         </button>
                     </div>
                 </div>
@@ -1479,14 +1479,14 @@
                     <div class="p-5 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between bg-gradient-to-r from-slate-900 to-indigo-950 text-white">
                         <div class="flex items-center gap-3">
                             <span class="px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-sm font-black font-mono">
-                                🦷 Tooth #{{ $modalData['tooth'] }}
+                                {{ __('🦷 Tooth #') }}{{ $modalData['tooth'] }}
                             </span>
                             <div>
                                 <h3 class="text-sm font-bold text-white">
-                                    3D Tooth Inspection & Clinical Record
+                                    {{ __('3D Tooth Inspection & Clinical Record') }}
                                 </h3>
                                 <p class="text-[11px] text-indigo-200/80">
-                                    Cross-referenced with 3D anatomical odontogram
+                                    {{ __('Cross-referenced with 3D anatomical odontogram') }}
                                 </p>
                             </div>
                         </div>
@@ -1496,7 +1496,7 @@
                                 target="_blank"
                                 class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl transition-colors shadow-sm">
                                 <x-heroicon-m-arrows-pointing-out class="w-3.5 h-3.5" />
-                                <span>Fullscreen 3D</span>
+                                <span>{{ __('Fullscreen 3D') }}</span>
                             </a>
                             <button type="button" wire:click="closeModal" class="text-gray-400 hover:text-white p-1">
                                 <x-heroicon-m-x-mark class="w-6 h-6" />
@@ -1509,22 +1509,22 @@
                         <div x-data="{ show3D: false }" class="w-full rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-slate-950 relative shadow-inner">
                             <div x-show="!show3D" class="h-44 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white">
                                 <span class="text-3xl mb-1.5">🦷</span>
-                                <h4 class="text-sm font-bold text-white mb-0.5">Tooth #{{ $modalData['tooth'] }} 3D Anatomical Inspection</h4>
-                                <p class="text-xs text-indigo-200/80 mb-3 max-w-md">Load the real-time WebGL 3D Odontogram to isolate and inspect tooth surfaces.</p>
+                                <h4 class="text-sm font-bold text-white mb-0.5">{{ __('Tooth #') }}{{ $modalData['tooth'] }} {{ __('3D Anatomical Inspection') }}</h4>
+                                <p class="text-xs text-indigo-200/80 mb-3 max-w-md">{{ __('Load the real-time WebGL 3D Odontogram to isolate and inspect tooth surfaces.') }}</p>
                                 <div class="flex items-center gap-2">
                                     <button 
                                         type="button" 
                                         @click="show3D = true"
                                         class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl transition-all shadow-md active:scale-95 cursor-pointer">
                                         <x-heroicon-m-sparkles class="w-4 h-4 text-amber-300" />
-                                        <span>Load 3D Interactive Viewport</span>
+                                        <span>{{ __('Load 3D Interactive Viewport') }}</span>
                                     </button>
                                     <a 
                                         href="{{ route('patient.odontogram', $record?->id ?? 1) }}?tooth={{ $modalData['tooth'] }}&isolate=1" 
                                         target="_blank"
                                         class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-gray-300 hover:text-white bg-white/10 hover:bg-white/20 rounded-xl transition-all">
                                         <x-heroicon-m-arrows-pointing-out class="w-3.5 h-3.5" />
-                                        <span>Fullscreen</span>
+                                        <span>{{ __('Fullscreen') }}</span>
                                     </a>
                                 </div>
                             </div>
@@ -1544,10 +1544,10 @@
                             <div class="flex items-center justify-between mb-2.5">
                                 <span class="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-white flex items-center gap-1.5">
                                     <x-heroicon-m-sparkles class="w-4 h-4 text-amber-500" />
-                                    <span>Quick Mark / Change Condition</span>
+                                    <span>{{ __('Quick Mark / Change Condition') }}</span>
                                 </span>
                                 <span class="text-[10px] text-gray-500 dark:text-gray-400">
-                                    Dual-syncs to 3D Odontogram & Medical History
+                                    {{ __('Dual-syncs to 3D Odontogram & Medical History') }}
                                 </span>
                             </div>
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -1589,41 +1589,41 @@
                                     <span class="p-1.5 rounded-lg bg-indigo-600 text-white text-xs">🔬</span>
                                     <div>
                                         <h4 class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">
-                                            Clinical Detail Inspector & Treatment Decision
+                                            {{ __('Clinical Detail Inspector & Treatment Decision') }}
                                         </h4>
-                                        <p class="text-[10px] text-gray-500">Specify pathology depth, class, materials, and treatment plan billing status</p>
+                                        <p class="text-[10px] text-gray-500">{{ __('Specify pathology depth, class, materials, and treatment plan billing status') }}</p>
                                     </div>
                                 </div>
                                 <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">
-                                    Doctor Spec
+                                    {{ __('Doctor Spec') }}
                                 </span>
                             </div>
 
                             {{-- 1. Clinical Status Selector: Existing vs Needs Treatment vs Watch --}}
                             <div>
                                 <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1.5">
-                                    1. Clinical Status / Action Required:
+                                    {{ __('1. Clinical Status / Action Required:') }}
                                 </label>
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                     <label class="flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition-all {{ $detailStatus === 'existing' ? 'bg-emerald-50 border-emerald-500 dark:bg-emerald-950/40 dark:border-emerald-500' : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:border-gray-300' }}">
                                         <input type="radio" wire:model.live="detailStatus" value="existing" class="text-emerald-600 focus:ring-emerald-500">
                                         <div class="text-xs">
-                                            <div class="font-bold text-emerald-800 dark:text-emerald-300">✓ Existing in Mouth</div>
-                                            <div class="text-[10px] text-gray-500">Past baseline, not billed</div>
+                                            <div class="font-bold text-emerald-800 dark:text-emerald-300">{{ __('✓ Existing in Mouth') }}</div>
+                                            <div class="text-[10px] text-gray-500">{{ __('Past baseline, not billed') }}</div>
                                         </div>
                                     </label>
                                     <label class="flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition-all {{ $detailStatus === 'needs_treatment' ? 'bg-rose-50 border-rose-500 dark:bg-rose-950/40 dark:border-rose-500' : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:border-gray-300' }}">
                                         <input type="radio" wire:model.live="detailStatus" value="needs_treatment" class="text-rose-600 focus:ring-rose-500">
                                         <div class="text-xs">
-                                            <div class="font-bold text-rose-800 dark:text-rose-300">⚠️ Needs Treatment</div>
-                                            <div class="text-[10px] text-gray-500">Add to Treatment Plan</div>
+                                            <div class="font-bold text-rose-800 dark:text-rose-300">{{ __('⚠️ Needs Treatment') }}</div>
+                                            <div class="text-[10px] text-gray-500">{{ __('Add to Treatment Plan') }}</div>
                                         </div>
                                     </label>
                                     <label class="flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition-all {{ $detailStatus === 'watch' ? 'bg-amber-50 border-amber-500 dark:bg-amber-950/40 dark:border-amber-500' : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:border-gray-300' }}">
                                         <input type="radio" wire:model.live="detailStatus" value="watch" class="text-amber-600 focus:ring-amber-500">
                                         <div class="text-xs">
-                                            <div class="font-bold text-amber-800 dark:text-amber-300">👁️ Watch & Monitor</div>
-                                            <div class="text-[10px] text-gray-500">Review next recall</div>
+                                            <div class="font-bold text-amber-800 dark:text-amber-300">{{ __('👁️ Watch & Monitor') }}</div>
+                                            <div class="text-[10px] text-gray-500">{{ __('Review next recall') }}</div>
                                         </div>
                                     </label>
                                 </div>
@@ -1635,33 +1635,33 @@
                                 @if($detailCondition === 'active_caries')
                                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                                         <div>
-                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">Caries Depth (ICDAS / Radiographic)</label>
+                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">{{ __('Caries Depth (ICDAS / Radiographic)') }}</label>
                                             <select wire:model="cariesDepth" class="w-full text-xs rounded-lg border-gray-200 dark:border-gray-700 dark:bg-gray-800">
-                                                <option value="">Select Depth...</option>
-                                                <option value="D1_enamel">D1 - Enamel Only</option>
-                                                <option value="D2_dentin">D2 - Dentin Shallow</option>
-                                                <option value="D3_deep_pulp">D3 - Deep / Near Pulp</option>
+                                                <option value="">{{ __('Select Depth...') }}</option>
+                                                <option value="D1_enamel">{{ __('D1 - Enamel Only') }}</option>
+                                                <option value="D2_dentin">{{ __('D2 - Dentin Shallow') }}</option>
+                                                <option value="D3_deep_pulp">{{ __('D3 - Deep / Near Pulp') }}</option>
                                             </select>
                                         </div>
                                         <div>
-                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">G.V. Black Classification</label>
+                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">{{ __('G.V. Black Classification') }}</label>
                                             <select wire:model="cariesClass" class="w-full text-xs rounded-lg border-gray-200 dark:border-gray-700 dark:bg-gray-800">
-                                                <option value="">Select Class...</option>
-                                                <option value="class_1">Class I (Occlusal / Pits)</option>
-                                                <option value="class_2">Class II (Proximal Posterior)</option>
-                                                <option value="class_3">Class III (Proximal Anterior)</option>
-                                                <option value="class_4">Class IV (Incisal Angle)</option>
-                                                <option value="class_5">Class V (Cervical / Gumline)</option>
-                                                <option value="class_6">Class VI (Cusp Tips)</option>
+                                                <option value="">{{ __('Select Class...') }}</option>
+                                                <option value="class_1">{{ __('Class I (Occlusal / Pits)') }}</option>
+                                                <option value="class_2">{{ __('Class II (Proximal Posterior)') }}</option>
+                                                <option value="class_3">{{ __('Class III (Proximal Anterior)') }}</option>
+                                                <option value="class_4">{{ __('Class IV (Incisal Angle)') }}</option>
+                                                <option value="class_5">{{ __('Class V (Cervical / Gumline)') }}</option>
+                                                <option value="class_6">{{ __('Class VI (Cusp Tips)') }}</option>
                                             </select>
                                         </div>
                                         <div>
-                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">Caries Activity</label>
+                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">{{ __('Caries Activity') }}</label>
                                             <select wire:model="cariesActivity" class="w-full text-xs rounded-lg border-gray-200 dark:border-gray-700 dark:bg-gray-800">
-                                                <option value="">Select Activity...</option>
-                                                <option value="active">Active Soft (Rapid)</option>
-                                                <option value="arrested">Arrested Hard (Inactive)</option>
-                                                <option value="secondary_recurrent">Secondary Recurrent</option>
+                                                <option value="">{{ __('Select Activity...') }}</option>
+                                                <option value="active">{{ __('Active Soft (Rapid)') }}</option>
+                                                <option value="arrested">{{ __('Arrested Hard (Inactive)') }}</option>
+                                                <option value="secondary_recurrent">{{ __('Secondary Recurrent') }}</option>
                                             </select>
                                         </div>
                                     </div>
@@ -1669,35 +1669,35 @@
                                     {{-- ENDODONTIC DETAILS --}}
                                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                                         <div>
-                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">Pulpal Diagnosis</label>
+                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">{{ __('Pulpal Diagnosis') }}</label>
                                             <select wire:model="pulpDiagnosis" class="w-full text-xs rounded-lg border-gray-200 dark:border-gray-700 dark:bg-gray-800">
-                                                <option value="">Select Pulp Status...</option>
-                                                <option value="normal">Normal Pulp</option>
-                                                <option value="reversible_pulpitis">Reversible Pulpitis</option>
-                                                <option value="symptomatic_irreversible">Symptomatic Irreversible Pulpitis</option>
-                                                <option value="asymptomatic_irreversible">Asymptomatic Irreversible Pulpitis</option>
-                                                <option value="necrosis">Pulp Necrosis</option>
+                                                <option value="">{{ __('Select Pulp Status...') }}</option>
+                                                <option value="normal">{{ __('Normal Pulp') }}</option>
+                                                <option value="reversible_pulpitis">{{ __('Reversible Pulpitis') }}</option>
+                                                <option value="symptomatic_irreversible">{{ __('Symptomatic Irreversible Pulpitis') }}</option>
+                                                <option value="asymptomatic_irreversible">{{ __('Asymptomatic Irreversible Pulpitis') }}</option>
+                                                <option value="necrosis">{{ __('Pulp Necrosis') }}</option>
                                             </select>
                                         </div>
                                         <div>
-                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">Periapical Status</label>
+                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">{{ __('Periapical Status') }}</label>
                                             <select wire:model="periapicalDiagnosis" class="w-full text-xs rounded-lg border-gray-200 dark:border-gray-700 dark:bg-gray-800">
-                                                <option value="">Select Periapical...</option>
-                                                <option value="normal">Normal Apical Tissues</option>
-                                                <option value="symptomatic_periodontitis">Symptomatic Apical Periodontitis</option>
-                                                <option value="asymptomatic_periodontitis">Asymptomatic Apical Periodontitis</option>
-                                                <option value="acute_abscess">Acute Apical Abscess</option>
-                                                <option value="chronic_abscess">Chronic Apical Abscess</option>
+                                                <option value="">{{ __('Select Periapical...') }}</option>
+                                                <option value="normal">{{ __('Normal Apical Tissues') }}</option>
+                                                <option value="symptomatic_periodontitis">{{ __('Symptomatic Apical Periodontitis') }}</option>
+                                                <option value="asymptomatic_periodontitis">{{ __('Asymptomatic Apical Periodontitis') }}</option>
+                                                <option value="acute_abscess">{{ __('Acute Apical Abscess') }}</option>
+                                                <option value="chronic_abscess">{{ __('Chronic Apical Abscess') }}</option>
                                             </select>
                                         </div>
                                         <div>
-                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">Root Canals Count</label>
+                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">{{ __('Root Canals Count') }}</label>
                                             <select wire:model="canalsCount" class="w-full text-xs rounded-lg border-gray-200 dark:border-gray-700 dark:bg-gray-800">
-                                                <option value="">Select Canals...</option>
-                                                <option value="1">1 Canal (Anterior / Pre)</option>
-                                                <option value="2">2 Canals</option>
-                                                <option value="3">3 Canals (Molar)</option>
-                                                <option value="4">4 Canals (MB2, etc.)</option>
+                                                <option value="">{{ __('Select Canals...') }}</option>
+                                                <option value="1">{{ __('1 Canal (Anterior / Pre)') }}</option>
+                                                <option value="2">{{ __('2 Canals') }}</option>
+                                                <option value="3">{{ __('3 Canals (Molar)') }}</option>
+                                                <option value="4">{{ __('4 Canals (MB2, etc.)') }}</option>
                                             </select>
                                         </div>
                                     </div>
@@ -1705,24 +1705,24 @@
                                     {{-- CROWN DETAILS --}}
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                         <div>
-                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">Prosthetic Material</label>
+                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">{{ __('Prosthetic Material') }}</label>
                                             <select wire:model="crownMaterial" class="w-full text-xs rounded-lg border-gray-200 dark:border-gray-700 dark:bg-gray-800">
-                                                <option value="">Select Material...</option>
-                                                <option value="zirconia">Monolithic Zirconia</option>
-                                                <option value="layered_zirconia">Layered Aesthetic Zirconia</option>
-                                                <option value="emax">E-Max (Lithium Disilicate)</option>
-                                                <option value="pfm">PFM (Porcelain Fused to Metal)</option>
-                                                <option value="gold">Full Cast Gold</option>
-                                                <option value="temporary">PMMA Temporary</option>
+                                                <option value="">{{ __('Select Material...') }}</option>
+                                                <option value="zirconia">{{ __('Monolithic Zirconia') }}</option>
+                                                <option value="layered_zirconia">{{ __('Layered Aesthetic Zirconia') }}</option>
+                                                <option value="emax">{{ __('E-Max (Lithium Disilicate)') }}</option>
+                                                <option value="pfm">{{ __('PFM (Porcelain Fused to Metal)') }}</option>
+                                                <option value="gold">{{ __('Full Cast Gold') }}</option>
+                                                <option value="temporary">{{ __('PMMA Temporary') }}</option>
                                             </select>
                                         </div>
                                         <div>
-                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">Crown Margin Fit</label>
+                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">{{ __('Crown Margin Fit') }}</label>
                                             <select wire:model="crownMarginFit" class="w-full text-xs rounded-lg border-gray-200 dark:border-gray-700 dark:bg-gray-800">
-                                                <option value="">Select Fit...</option>
-                                                <option value="intact">Intact / Well Adapted</option>
-                                                <option value="overhang">Marginal Overhang</option>
-                                                <option value="defective_open">Open Margin / Defective</option>
+                                                <option value="">{{ __('Select Fit...') }}</option>
+                                                <option value="intact">{{ __('Intact / Well Adapted') }}</option>
+                                                <option value="overhang">{{ __('Marginal Overhang') }}</option>
+                                                <option value="defective_open">{{ __('Open Margin / Defective') }}</option>
                                             </select>
                                         </div>
                                     </div>
@@ -1730,36 +1730,36 @@
                                     {{-- IMPLANT DETAILS --}}
                                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                                         <div>
-                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">Implant System</label>
-                                            <input type="text" wire:model="implantBrand" placeholder="e.g. Straumann, Osstem" class="w-full text-xs rounded-lg border-gray-200 dark:border-gray-700 dark:bg-gray-800">
+                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">{{ __('Implant System') }}</label>
+                                            <input type="text" wire:model="implantBrand" placeholder="{{ __('e.g. Straumann, Osstem') }}" class="w-full text-xs rounded-lg border-gray-200 dark:border-gray-700 dark:bg-gray-800">
                                         </div>
                                         <div>
-                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">Diameter (mm)</label>
+                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">{{ __('Diameter (mm)') }}</label>
                                             <select wire:model="implantDiameter" class="w-full text-xs rounded-lg border-gray-200 dark:border-gray-700 dark:bg-gray-800">
-                                                <option value="">Select Dia...</option>
-                                                <option value="3.0mm">3.0 mm (Narrow)</option>
-                                                <option value="3.5mm">3.5 mm</option>
-                                                <option value="4.0mm">4.0 mm (Regular)</option>
-                                                <option value="4.5mm">4.5 mm</option>
-                                                <option value="5.0mm">5.0 mm (Wide)</option>
+                                                <option value="">{{ __('Select Dia...') }}</option>
+                                                <option value="3.0mm">{{ __('3.0 mm (Narrow)') }}</option>
+                                                <option value="3.5mm">{{ __('3.5 mm') }}</option>
+                                                <option value="4.0mm">{{ __('4.0 mm (Regular)') }}</option>
+                                                <option value="4.5mm">{{ __('4.5 mm') }}</option>
+                                                <option value="5.0mm">{{ __('5.0 mm (Wide)') }}</option>
                                             </select>
                                         </div>
                                         <div>
-                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">Length (mm)</label>
+                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">{{ __('Length (mm)') }}</label>
                                             <select wire:model="implantLength" class="w-full text-xs rounded-lg border-gray-200 dark:border-gray-700 dark:bg-gray-800">
-                                                <option value="">Select Length...</option>
-                                                <option value="8mm">8.0 mm</option>
-                                                <option value="10mm">10.0 mm</option>
-                                                <option value="11.5mm">11.5 mm</option>
-                                                <option value="13mm">13.0 mm</option>
+                                                <option value="">{{ __('Select Length...') }}</option>
+                                                <option value="8mm">{{ __('8.0 mm') }}</option>
+                                                <option value="10mm">{{ __('10.0 mm') }}</option>
+                                                <option value="11.5mm">{{ __('11.5 mm') }}</option>
+                                                <option value="13mm">{{ __('13.0 mm') }}</option>
                                             </select>
                                         </div>
                                         <div>
-                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">Bone Graft</label>
+                                            <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">{{ __('Bone Graft') }}</label>
                                             <select wire:model="implantBoneGraft" class="w-full text-xs rounded-lg border-gray-200 dark:border-gray-700 dark:bg-gray-800">
-                                                <option value="none">None</option>
-                                                <option value="sinus_lift">Sinus Lift</option>
-                                                <option value="gbr">GBR Bone Graft</option>
+                                                <option value="none">{{ __('None') }}</option>
+                                                <option value="sinus_lift">{{ __('Sinus Lift') }}</option>
+                                                <option value="gbr">{{ __('GBR Bone Graft') }}</option>
                                             </select>
                                         </div>
                                     </div>
@@ -1767,8 +1767,8 @@
 
                                 {{-- Doctor's Clinical Notes --}}
                                 <div>
-                                    <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">Doctor's Clinical Notes for Tooth #{{ $modalData['tooth'] }}</label>
-                                    <textarea wire:model="detailNotes" rows="2" placeholder="e.g. Sensitivity to cold, asymptomatic on percussion, patient prefers tooth-colored restoration." class="w-full text-xs rounded-lg border-gray-200 dark:border-gray-700 dark:bg-gray-800"></textarea>
+                                    <label class="block text-[11px] font-bold text-gray-700 dark:text-gray-300 mb-1">{{ __('Doctor\'s Clinical Notes for Tooth #') }}{{ $modalData['tooth'] }}</label>
+                                    <textarea wire:model="detailNotes" rows="2" placeholder="{{ __('e.g. Sensitivity to cold, asymptomatic on percussion, patient prefers tooth-colored restoration.') }}" class="w-full text-xs rounded-lg border-gray-200 dark:border-gray-700 dark:bg-gray-800"></textarea>
                                 </div>
 
                                 {{-- 3. Procedure Linking & Price Schedule (when Needs Treatment) --}}
@@ -1777,14 +1777,14 @@
                                         <div class="flex items-center justify-between">
                                             <span class="text-xs font-bold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
                                                 <span>🏷️</span>
-                                                <span>Proposed Procedure from Clinic Fee Schedule</span>
+                                                <span>{{ __('Proposed Procedure from Clinic Fee Schedule') }}</span>
                                             </span>
                                             <span class="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold">
-                                                Custom Pricing Active
+                                                {{ __('Custom Pricing Active') }}
                                             </span>
                                         </div>
                                         <select wire:model.live="detailProcedureId" class="w-full text-xs rounded-lg border-gray-200 dark:border-gray-700 dark:bg-gray-800 font-medium">
-                                            <option value="">-- Auto-select matching procedure from catalog --</option>
+                                            <option value="">{{ __('-- Auto-select matching procedure from catalog --') }}</option>
                                             @foreach($modalData['procedure_catalog'] ?? [] as $code)
                                                 <option value="{{ $code->id }}">
                                                     [{{ $code->code }}] {{ $code->title }} — {{ \App\Services\CurrencyHelper::format($code->standard_fee) }}
@@ -1804,11 +1804,11 @@
                                         <x-heroicon-m-check class="w-4 h-4" />
                                         <span>
                                             @if($detailStatus === 'needs_treatment')
-                                                Save Details & Add to Treatment Plan
+                                                {{ __('Save Details & Add to Treatment Plan') }}
                                             @elseif($detailStatus === 'watch')
-                                                Save to 360 History (Watch / Recall)
+                                                {{ __('Save to 360 History (Watch / Recall)') }}
                                             @else
-                                                Save Baseline Finding to 360 History
+                                                {{ __('Save Baseline Finding to 360 History') }}
                                             @endif
                                         </span>
                                     </button>
@@ -1824,11 +1824,11 @@
                                         <span class="px-2.5 py-0.5 rounded-lg text-xs font-black uppercase tracking-tight bg-cyan-200 text-cyan-900 dark:bg-cyan-900 dark:text-cyan-200 shadow-xs">
                                             {{ $modalData['current_condition'] }}
                                         </span>
-                                        <span class="text-xs font-bold text-gray-900 dark:text-white">Active Condition Documented in 3D Model</span>
+                                        <span class="text-xs font-bold text-gray-900 dark:text-white">{{ __('Active Condition Documented in 3D Model') }}</span>
                                     </div>
                                     @if(!empty($modalData['surfaces']))
                                         <div class="mt-1.5 text-xs text-gray-600 dark:text-gray-300">
-                                            Surfaces: <strong>{{ is_array($modalData['surfaces']) ? implode(', ', $modalData['surfaces']) : $modalData['surfaces'] }}</strong>
+                                            {{ __('Surfaces:') }} <strong>{{ is_array($modalData['surfaces']) ? implode(', ', $modalData['surfaces']) : $modalData['surfaces'] }}</strong>
                                         </div>
                                     @endif
                                     @if(!empty($modalData['tooth_notes']))
@@ -1836,7 +1836,7 @@
                                     @endif
                                 </div>
                                 <span class="text-[10px] font-bold text-cyan-700 dark:text-cyan-400 uppercase tracking-wider shrink-0 bg-white/80 dark:bg-gray-800 px-2 py-0.5 rounded">
-                                    3D Odontogram
+                                    {{ __('3D Odontogram') }}
                                 </span>
                             </div>
                         @endif
@@ -1845,7 +1845,7 @@
                         <div>
                             <h5 class="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-white mb-2 flex items-center gap-1.5">
                                 <x-heroicon-o-check-circle class="w-4 h-4 text-emerald-500" />
-                                <span>Inside Clinic Procedures on Tooth #{{ $modalData['tooth'] }} ({{ count($modalData['inside_procedures'] ?? []) }})</span>
+                                <span>{{ __('Inside Clinic Procedures on Tooth #') }}{{ $modalData['tooth'] }} ({{ count($modalData['inside_procedures'] ?? []) }})</span>
                             </h5>
                             <div class="space-y-2">
                                 @forelse($modalData['inside_procedures'] as $proc)
@@ -1855,26 +1855,26 @@
                                                 {{ $proc->procedureCode?->title ?: 'Clinical Procedure' }}
                                             </div>
                                             <div class="text-[11px] text-gray-500">
-                                                Doctor: {{ $proc->doctor?->name ?: 'Clinic Doctor' }} &bull; {{ $proc->completed_at ? \Illuminate\Support\Carbon::parse($proc->completed_at)->format('M d, Y') : 'In Plan' }}
+                                                {{ __('Doctor:') }} {{ $proc->doctor?->name ?: 'Clinic Doctor' }} &bull; {{ $proc->completed_at ? \Illuminate\Support\Carbon::parse($proc->completed_at)->format('M d, Y') : 'In Plan' }}
                                             </div>
                                             @if($proc->anesthetic_agent || $proc->anesthetic_dosage || $proc->anesthetic_technique)
                                                 <div class="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
-                                                    💉 Anesthetic: {{ implode(' &bull; ', array_filter([$proc->anesthetic_agent, $proc->anesthetic_dosage, $proc->anesthetic_technique])) }}
+                                                    {{ __('💉 Anesthetic:') }} {{ implode(' &bull; ', array_filter([$proc->anesthetic_agent, $proc->anesthetic_dosage, $proc->anesthetic_technique])) }}
                                                 </div>
                                             @endif
                                             @if(!empty($proc->materials_used_json))
                                                 <div class="text-[11px] text-blue-700 dark:text-blue-400">
-                                                    🧪 Materials: {{ is_array($proc->materials_used_json) ? implode(', ', $proc->materials_used_json) : $proc->materials_used_json }}
+                                                    {{ __('🧪 Materials:') }} {{ is_array($proc->materials_used_json) ? implode(', ', $proc->materials_used_json) : $proc->materials_used_json }}
                                                 </div>
                                             @endif
                                             @if(!empty($proc->tools_used_json))
                                                 <div class="text-[11px] text-amber-700 dark:text-amber-400">
-                                                    🔧 Tools: {{ is_array($proc->tools_used_json) ? implode(', ', $proc->tools_used_json) : $proc->tools_used_json }}
+                                                    {{ __('🔧 Tools:') }} {{ is_array($proc->tools_used_json) ? implode(', ', $proc->tools_used_json) : $proc->tools_used_json }}
                                                 </div>
                                             @endif
                                             @if($proc->hemostasis_achieved)
                                                 <div class="text-[10px] text-teal-600 dark:text-teal-400 font-semibold">
-                                                    ✨ Hemostasis Achieved
+                                                    {{ __('✨ Hemostasis Achieved') }}
                                                 </div>
                                             @endif
                                             @if($proc->chairside_notes)
@@ -1886,7 +1886,7 @@
                                         </span>
                                     </div>
                                 @empty
-                                    <p class="text-xs text-gray-400 italic">No procedures completed in our clinic for this tooth yet.</p>
+                                    <p class="text-xs text-gray-400 italic">{{ __('No procedures completed in our clinic for this tooth yet.') }}</p>
                                 @endforelse
                             </div>
                         </div>
@@ -1895,7 +1895,7 @@
                         <div>
                             <h5 class="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-white mb-2 flex items-center gap-1.5">
                                 <x-heroicon-o-building-office-2 class="w-4 h-4 text-indigo-500" />
-                                <span>Outside / Prior Treatments on Tooth #{{ $modalData['tooth'] }} ({{ count($modalData['outside_treatments'] ?? []) }})</span>
+                                <span>{{ __('Outside / Prior Treatments on Tooth #') }}{{ $modalData['tooth'] }} ({{ count($modalData['outside_treatments'] ?? []) }})</span>
                             </h5>
                             <div class="space-y-2">
                                 @forelse($modalData['outside_treatments'] as $ext)
@@ -1905,18 +1905,18 @@
                                                 {{ $ext->procedure_title }}
                                             </div>
                                             <div class="text-[11px] text-gray-500 mt-0.5">
-                                                {{ $ext->clinic_or_doctor_name ?: 'Outside Clinic' }} &bull; Year: {{ $ext->performed_year ?: 'Unspecified' }}
+                                                {{ $ext->clinic_or_doctor_name ?: 'Outside Clinic' }} {{ __('• Year:') }} {{ $ext->performed_year ?: 'Unspecified' }}
                                             </div>
                                             @if($ext->notes)
                                                 <p class="text-[11px] text-gray-600 dark:text-gray-300 italic mt-1">&ldquo;{{ $ext->notes }}&rdquo;</p>
                                             @endif
                                         </div>
                                         <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
-                                            External
+                                            {{ __('External') }}
                                         </span>
                                     </div>
                                 @empty
-                                    <p class="text-xs text-gray-400 italic">No outside treatments recorded for this tooth.</p>
+                                    <p class="text-xs text-gray-400 italic">{{ __('No outside treatments recorded for this tooth.') }}</p>
                                 @endforelse
                             </div>
                         </div>
@@ -1926,18 +1926,18 @@
                             <div>
                                 <h5 class="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-white mb-2 flex items-center gap-1.5">
                                     <x-heroicon-o-speaker-wave class="w-4 h-4 text-purple-500" />
-                                    <span>Post-Op Voice Instructions for Tooth #{{ $modalData['tooth'] }} ({{ count($modalData['voice_notes']) }})</span>
+                                    <span>{{ __('Post-Op Voice Instructions for Tooth #') }}{{ $modalData['tooth'] }} ({{ count($modalData['voice_notes']) }})</span>
                                 </h5>
                                 <div class="space-y-2">
                                     @foreach($modalData['voice_notes'] as $vn)
                                         <div class="p-3 rounded-lg border border-purple-100 dark:border-purple-900/50 bg-purple-50/30 dark:bg-purple-950/20 flex items-center justify-between">
                                             <div>
                                                 <strong class="text-xs font-bold text-gray-900 dark:text-white block">{{ $vn->title }}</strong>
-                                                <span class="text-[11px] text-gray-500">Sent via WhatsApp &bull; {{ $vn->created_at->format('M d, Y') }}</span>
+                                                <span class="text-[11px] text-gray-500">{{ __('Sent via WhatsApp •') }} {{ $vn->created_at->format('M d, Y') }}</span>
                                             </div>
                                             <a href="{{ url('/voice-notes/stream/' . $vn->share_token) }}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg bg-purple-600 text-white hover:bg-purple-500">
                                                 <x-heroicon-m-speaker-wave class="w-3.5 h-3.5" />
-                                                <span>Listen</span>
+                                                <span>{{ __('Listen') }}</span>
                                             </a>
                                         </div>
                                     @endforeach
@@ -1951,10 +1951,10 @@
                             type="button" 
                             wire:click="openAddExternalModal"
                             class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
-                            + Log Outside Work for Tooth #{{ $modalData['tooth'] }}
+                            {{ __('+ Log Outside Work for Tooth #') }}{{ $modalData['tooth'] }}
                         </button>
                         <button type="button" wire:click="closeModal" class="px-4 py-1.5 text-xs font-bold text-gray-700 dark:text-gray-300 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 rounded-xl transition-colors">
-                            Close
+                            {{ __('Close') }}
                         </button>
                     </div>
                 </div>
@@ -1968,7 +1968,7 @@
                     <div class="p-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between bg-gray-50/50 dark:bg-gray-800/40">
                         <h4 class="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-2">
                             <x-heroicon-m-plus-circle class="w-5 h-5 text-indigo-500" />
-                            <span>Log External Dental Treatment</span>
+                            <span>{{ __('Log External Dental Treatment') }}</span>
                         </h4>
                         <button 
                             type="button"
@@ -1981,12 +1981,12 @@
                     <form wire:submit.prevent="saveExternalTreatment" class="p-4 space-y-3.5">
                         <div>
                             <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-                                Procedure Title <span class="text-rose-500">*</span>
+                                {{ __('Procedure Title') }} <span class="text-rose-500">*</span>
                             </label>
                             <input 
                                 type="text" 
                                 wire:model="extProcedureTitle"
-                                placeholder="e.g. Porcelain Crown, Titanium Implant, Root Canal, Composite Filling"
+                                placeholder="{{ __('e.g. Porcelain Crown, Titanium Implant, Root Canal, Composite Filling') }}"
                                 class="w-full text-xs rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-primary-500 focus:border-primary-500 p-2.5"
                                 required />
                             @error('extProcedureTitle') <span class="text-rose-500 text-[10px]">{{ $message }}</span> @enderror
@@ -1995,7 +1995,7 @@
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-                                    Tooth # (FDI: 11-85)
+                                    {{ __('Tooth # (FDI: 11-85)') }}
                                 </label>
                                 <input 
                                     type="number" 
@@ -2008,7 +2008,7 @@
 
                             <div>
                                 <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-                                    Performed Year
+                                    {{ __('Performed Year') }}
                                 </label>
                                 <input 
                                     type="text" 
@@ -2020,23 +2020,23 @@
 
                         <div>
                             <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-                                Outside Clinic / Doctor Name
+                                {{ __('Outside Clinic / Doctor Name') }}
                             </label>
                             <input 
                                 type="text" 
                                 wire:model="extClinicOrDoctor"
-                                placeholder="e.g. Dr. Ahmed Clinic, Cairo Center"
+                                placeholder="{{ __('e.g. Dr. Ahmed Clinic, Cairo Center') }}"
                                 class="w-full text-xs rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-primary-500 focus:border-primary-500 p-2.5" />
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-                                Clinical Notes / Observations
+                                {{ __('Clinical Notes / Observations') }}
                             </label>
                             <textarea 
                                 wire:model="extNotes"
                                 rows="3"
-                                placeholder="Add observations on crown margin, existing peri-implant bone, previous endodontic obturation, etc."
+                                placeholder="{{ __('Add observations on crown margin, existing peri-implant bone, previous endodontic obturation, etc.') }}"
                                 class="w-full text-xs rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-primary-500 focus:border-primary-500 p-2.5"></textarea>
                         </div>
 
@@ -2045,12 +2045,12 @@
                                 type="button"
                                 wire:click="closeAddExternalModal"
                                 class="px-3.5 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-xl transition-colors">
-                                Cancel
+                                {{ __('Cancel') }}
                             </button>
                             <button 
                                 type="submit"
                                 class="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-md transition-colors">
-                                Save External Record
+                                {{ __('Save External Record') }}
                             </button>
                         </div>
                     </form>

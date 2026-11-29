@@ -28,23 +28,23 @@ class LabStatsOverview extends BaseWidget
         $totalCompleted = LabOrder::where('status', 'seated_delivered')->count();
 
         return [
-            Stat::make('Active Cases in Production', $activeCases)
-                ->description('In lab fabrication / transit')
+            Stat::make(__('Active Cases in Production'), $activeCases)
+                ->description(__('In lab fabrication / transit'))
                 ->icon('heroicon-o-arrow-path')
                 ->color('warning'),
 
-            Stat::make('Arrived & Ready to Seat', $readyToSeat)
-                ->description('In clinic lab box / QC passed')
+            Stat::make(__('Arrived & Ready to Seat'), $readyToSeat)
+                ->description(__('In clinic lab box / QC passed'))
                 ->icon('heroicon-o-check-badge')
                 ->color('success'),
 
-            Stat::make('Overdue / Late Lab Cases', $overdueCases)
+            Stat::make(__('Overdue / Late Lab Cases'), $overdueCases)
                 ->description($overdueCases > 0 ? 'Requires lab follow-up' : 'All deliveries on schedule')
                 ->icon('heroicon-o-clock')
                 ->color($overdueCases > 0 ? 'danger' : 'success'),
 
-            Stat::make('Redo & Remake Cases', $redos)
-                ->description("{$totalCompleted} cases completed successfully")
+            Stat::make(__('Redo & Remake Cases'), $redos)
+                ->description(__(':count cases completed successfully', ['count' => $totalCompleted]))
                 ->icon('heroicon-o-arrow-uturn-left')
                 ->color($redos > 0 ? 'danger' : 'gray'),
         ];

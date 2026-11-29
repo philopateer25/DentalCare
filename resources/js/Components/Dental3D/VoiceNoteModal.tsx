@@ -1,6 +1,7 @@
 ﻿import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { Mic, Square, Play, Pause, RotateCcw, Send, Download, CheckCircle, AlertCircle, FileAudio, ExternalLink, X } from 'lucide-react';
+import { __ } from '../../i18n';
 
 interface ProcedureInfo {
   id?: number;
@@ -31,26 +32,26 @@ interface VoiceNoteModalProps {
 const TEMPLATES = [
   {
     key: 'extraction_care',
-    label: 'Post-Extraction Care',
-    desc: 'Bite gauze 45 min, no spitting/straws, cold compress for swelling.',
+    label: __("Post-Extraction Care"),
+    desc: __("Bite gauze 45 min, no spitting/straws, cold compress for swelling."),
     file: '/audio/templates/extraction_care.wav',
   },
   {
     key: 'implant_care',
-    label: 'Dental Implant Aftercare',
-    desc: 'Soft diet 48h, chlorhexidine rinse, strictly avoid smoking.',
+    label: __("Dental Implant Aftercare"),
+    desc: __("Soft diet 48h, chlorhexidine rinse, strictly avoid smoking."),
     file: '/audio/templates/implant_care.wav',
   },
   {
     key: 'root_canal_care',
-    label: 'Root Canal Therapy Aftercare',
-    desc: 'Chew on opposite side, mild soreness normal, analgesics as prescribed.',
+    label: __("Root Canal Therapy Aftercare"),
+    desc: __("Chew on opposite side, mild soreness normal, analgesics as prescribed."),
     file: '/audio/templates/root_canal_care.wav',
   },
   {
     key: 'composite_care',
-    label: 'Composite Restoration Care',
-    desc: 'Avoid chewing until local numbness subsides completely.',
+    label: __("Composite Restoration Care"),
+    desc: __("Avoid chewing until local numbness subsides completely."),
     file: '/audio/templates/composite_care.wav',
   },
 ];
@@ -122,7 +123,7 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
     setPreviewUrl(null);
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setPermissionError('Microphone audio recording is not supported in this browser.');
+      setPermissionError(__("Microphone audio recording is not supported in this browser."));
       return;
     }
 
@@ -178,11 +179,11 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
     } catch (err: any) {
       console.error('Microphone access failed:', err);
       if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
-        setPermissionError('Microphone permission was denied. Please allow microphone access in your browser settings.');
+        setPermissionError(__("Microphone permission was denied. Please allow microphone access in your browser settings."));
       } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
-        setPermissionError('No microphone hardware was detected on your device.');
+        setPermissionError(__("No microphone hardware was detected on your device."));
       } else {
-        setPermissionError(err.message || 'Failed to initialize microphone recording.');
+        setPermissionError(err.message || __("Failed to initialize microphone recording."));
       }
       stopAndCleanupStream();
     }
@@ -257,7 +258,7 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
 
     if (mode === 'record') {
       if (!recordedBlob) {
-        setSubmitError('Please record your voice instructions first.');
+        setSubmitError(__("Please record your voice instructions first."));
         setIsSubmitting(false);
         return;
       }
@@ -286,7 +287,7 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
     } catch (err: any) {
       console.error('Voice note upload error', err);
       setSubmitError(
-        err.response?.data?.message || 'Failed to save voice note. Please check server logs.'
+        err.response?.data?.message || __("Failed to save voice note. Please check server logs.")
       );
     } finally {
       setIsSubmitting(false);
@@ -306,15 +307,15 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
             </div>
             <div>
               <h2 className="text-base font-bold text-white flex items-center gap-2">
-                Post-Op WhatsApp Voice Note
+                {__("Post-Op WhatsApp Voice Note")}
                 {toothNumber && (
                   <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-medium">
-                    Tooth #{toothNumber}
+                    {__("Tooth #")}{toothNumber}
                   </span>
                 )}
               </h2>
               <p className="text-xs text-slate-400">
-                Patient: <span className="text-slate-200 font-medium">{patient.first_name} {patient.last_name}</span>
+                {__("Patient:")} <span className="text-slate-200 font-medium">{patient.first_name} {patient.last_name}</span>
                 {patient.phone && <span className="ml-2 font-mono text-slate-400">({patient.phone})</span>}
               </p>
             </div>
@@ -335,14 +336,14 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
           {/* Procedure details banner if available */}
           {procedure && (
             <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-1.5 text-xs">
-              <div className="text-slate-400 font-medium">Associated Clinical Procedure:</div>
+              <div className="text-slate-400 font-medium">{__("Associated Clinical Procedure:")}</div>
               <div className="text-slate-200 font-semibold text-sm">
-                {procedure.procedure_code?.title || 'Dental Procedure'}
+                {procedure.procedure_code?.title || __("Dental Procedure")}
               </div>
               {procedure.anesthetic_agent && (
                 <div className="text-emerald-400 flex items-center gap-1.5 mt-0.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  <span>Anesthesia: {procedure.anesthetic_agent} ({procedure.anesthetic_dosage || '1 carpule'}) - {procedure.anesthetic_technique || 'Infiltration'}</span>
+                  <span>{__("Anesthesia:")} {procedure.anesthetic_agent} ({procedure.anesthetic_dosage || __("1 carpule")}) - {procedure.anesthetic_technique || __("Infiltration")}</span>
                 </div>
               )}
             </div>
@@ -361,7 +362,7 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
                 }`}
               >
                 <Mic className="w-3.5 h-3.5" />
-                Live In-Browser Recording
+                {__("Live In-Browser Recording")}
               </button>
               <button
                 type="button"
@@ -373,7 +374,7 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
                 }`}
               >
                 <FileAudio className="w-3.5 h-3.5" />
-                Pre-Recorded Templates
+                {__("Pre-Recorded Templates")}
               </button>
             </div>
           )}
@@ -404,7 +405,7 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
                     {String(recordingSeconds % 60).padStart(2, '0')}
                   </span>
                   <span className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider mt-0.5">
-                    {isRecording ? 'Recording' : recordedBlob ? 'Recorded' : 'Max 60s'}
+                    {isRecording ? __("Recording") : recordedBlob ? __("Recorded") : __("Max 60s")}
                   </span>
                 </div>
               </div>
@@ -418,7 +419,7 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
                     className="flex items-center gap-2 px-5 py-2.5 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold rounded-xl shadow-lg transition-transform active:scale-95"
                   >
                     <Mic className="w-4 h-4" />
-                    Start Recording
+                    {__("Start Recording")}
                   </button>
                 )}
 
@@ -429,7 +430,7 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
                     className="flex items-center gap-2 px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold rounded-xl shadow-lg transition-transform active:scale-95 animate-pulse"
                   >
                     <Square className="w-4 h-4 fill-white" />
-                    Stop Recording
+                    {__("Stop Recording")}
                   </button>
                 )}
 
@@ -442,11 +443,11 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
                     >
                       {isPlayingPreview ? (
                         <>
-                          <Pause className="w-4 h-4" /> Pause Preview
+                          <Pause className="w-4 h-4" /> {__("Pause Preview")}
                         </>
                       ) : (
                         <>
-                          <Play className="w-4 h-4 fill-white" /> Play Preview
+                          <Play className="w-4 h-4 fill-white" /> {__("Play Preview")}
                         </>
                       )}
                     </button>
@@ -454,7 +455,7 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
                       type="button"
                       onClick={resetRecording}
                       className="p-2 text-slate-400 hover:text-white rounded-xl bg-slate-800 hover:bg-slate-700 transition-colors"
-                      title="Re-record"
+                      title={__("Re-record")}
                     >
                       <RotateCcw className="w-4 h-4" />
                     </button>
@@ -478,7 +479,7 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
           {!resultData && mode === 'template' && (
             <div className="flex flex-col gap-2.5">
               <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                Select Pre-Recorded Post-Op Instruction:
+                {__("Select Pre-Recorded Post-Op Instruction:")}
               </label>
               <div className="grid grid-cols-1 gap-2.5">
                 {TEMPLATES.map((tmpl) => {
@@ -508,7 +509,7 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
                           handleTemplatePreview(tmpl.key);
                         }}
                         className="shrink-0 p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
-                        title="Listen to template preview"
+                        title={__("Listen to template preview")}
                       >
                         {isSelected && templateAudioPlaying ? (
                           <Pause className="w-3.5 h-3.5 text-emerald-400" />
@@ -537,9 +538,9 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
               <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-start gap-3">
                 <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                 <div className="flex flex-col gap-1">
-                  <h4 className="text-xs font-bold text-emerald-300">Voice Note Secured & Ready to Send</h4>
+                  <h4 className="text-xs font-bold text-emerald-300">{__("Voice Note Secured & Ready to Send")}</h4>
                   <p className="text-[11px] text-slate-300">
-                    Audio instructions have been securely tokenized (14-day expiry). Prepared for phone:{' '}
+                    {__("Audio instructions have been securely tokenized (14-day expiry). Prepared for phone:")}{' '}
                     <span className="font-mono font-bold text-white">+{resultData.normalized_phone || patient.phone}</span>
                   </p>
                 </div>
@@ -548,7 +549,7 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
               {/* Message Preview Box */}
               <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-1.5">
                 <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
-                  Pre-filled WhatsApp Message:
+                  {__("Pre-filled WhatsApp Message:")}
                 </span>
                 <p className="text-xs text-slate-200 italic font-sans whitespace-pre-wrap leading-relaxed">
                   "{resultData.message_text}"
@@ -565,12 +566,12 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
                     className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-xl transition-all hover:scale-[1.02] active:scale-95"
                   >
                     <Send className="w-4 h-4" />
-                    Open WhatsApp Web Chat (1-Click Send)
+                    {__("Open WhatsApp Web Chat (1-Click Send)")}
                     <ExternalLink className="w-3.5 h-3.5 ml-1 opacity-70" />
                   </a>
                 ) : (
                   <div className="p-3 bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs rounded-xl">
-                    Patient has no phone number on record. Please download the audio or provide a phone number.
+                    {__("Patient has no phone number on record. Please download the audio or provide a phone number.")}
                   </div>
                 )}
 
@@ -582,7 +583,7 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
                       rel="noopener noreferrer"
                       className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl border border-slate-700 transition-colors"
                     >
-                      Mobile App (wa.me)
+                      {__("Mobile App (wa.me)")}
                     </a>
                   )}
 
@@ -592,13 +593,13 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
                     className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl border border-slate-700 transition-colors"
                   >
                     <Download className="w-3.5 h-3.5" />
-                    Download Audio
+                    {__("Download Audio")}
                   </a>
                 </div>
               </div>
 
               <div className="text-[10px] text-slate-500 text-center">
-                Note: Opening WhatsApp Web prepares the patient chat with the secure audio link. Click send inside WhatsApp to complete delivery.
+                {__("Note: Opening WhatsApp Web prepares the patient chat with the secure audio link. Click send inside WhatsApp to complete delivery.")}
               </div>
             </div>
           )}
@@ -615,7 +616,7 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
               }}
               className="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white rounded-xl transition-colors"
             >
-              Cancel
+              {__("Cancel")}
             </button>
 
             <button
@@ -629,11 +630,11 @@ export const VoiceNoteModal: React.FC<VoiceNoteModalProps> = ({
               }`}
             >
               {isSubmitting ? (
-                <>Preparing Audio...</>
+                <>{__("Preparing Audio...")}</>
               ) : (
                 <>
                   <Send className="w-3.5 h-3.5" />
-                  Prepare WhatsApp Link
+                  {__("Prepare WhatsApp Link")}
                 </>
               )}
             </button>

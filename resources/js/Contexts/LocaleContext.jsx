@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { usePage } from '@inertiajs/react';
+import { __ } from '../i18n';
 
 const defaultLocales = {
     en: { name: 'English', native: 'English', flag: '🇺🇸', dir: 'ltr' },
@@ -24,7 +25,6 @@ export function LocaleProvider({ children }) {
     const [locale, setLocaleState] = useState(initialLocale);
 
     const availableLocales = props.availableLocales || defaultLocales;
-    const translations = props.translations || {};
 
     const direction = availableLocales[locale]?.dir || (locale === 'ar' ? 'rtl' : 'ltr');
     const isRtl = direction === 'rtl';
@@ -52,9 +52,8 @@ export function LocaleProvider({ children }) {
         window.location.href = `/locale/${newLocale}`;
     };
 
-    const t = (key, fallback = '') => {
-        return translations[key] || fallback || key;
-    };
+    // Messages come from window.__DOX_I18N__ (injected once per full page load; switching locale reloads).
+    const t = (key, fallback = '') => __(key, {}, fallback);
 
     return (
         <LocaleContext.Provider

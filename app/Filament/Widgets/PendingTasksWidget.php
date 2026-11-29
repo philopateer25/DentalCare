@@ -46,7 +46,7 @@ class PendingTasksWidget extends BaseWidget
                 Tables\Columns\TextColumn::make('chief_complaint')
                     ->label('Reason')
                     ->limit(25)
-                    ->placeholder('General Visit'),
+                    ->placeholder(__('General Visit')),
             ])
             ->actions([
                 Tables\Actions\Action::make('confirm')
@@ -56,7 +56,7 @@ class PendingTasksWidget extends BaseWidget
                     ->action(function (Appointment $record) {
                         $record->update(['status' => 'booked']);
                         \Filament\Notifications\Notification::make()
-                            ->title('Appointment Confirmed')
+                            ->title(__('Appointment Confirmed'))
                             ->success()
                             ->send();
                     }),

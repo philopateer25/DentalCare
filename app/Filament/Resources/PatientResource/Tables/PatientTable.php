@@ -63,14 +63,14 @@ class PatientTable
             TextColumn::make('last_visit_at')
                 ->label('Last visit')
                 ->date('M j, Y')
-                ->placeholder('No visits yet')
+                ->placeholder(__('No visits yet'))
                 ->sortable(),
             TextColumn::make('next_appointment_at')
                 ->label('Next appointment')
                 ->formatStateUsing(fn ($state): string => self::relativeDay($state))
                 ->color('primary')
                 ->weight('semibold')
-                ->placeholder('None scheduled')
+                ->placeholder(__('None scheduled'))
                 ->sortable(),
             TextColumn::make('balance_total')
                 ->label('Balance due')
@@ -102,14 +102,14 @@ class PatientTable
         return [
             SelectFilter::make('status')
                 ->options([
-                    'active' => 'Active',
-                    'inactive' => 'Inactive',
-                    'archived' => 'Archived',
+                    'active' => __('Active'),
+                    'inactive' => __('Inactive'),
+                    'archived' => __('Archived'),
                 ]),
             SelectFilter::make('gender')
                 ->options([
-                    'male' => 'Male',
-                    'female' => 'Female',
+                    'male' => __('Male'),
+                    'female' => __('Female'),
                 ]),
             Filter::make('has_balance')
                 ->label('Has outstanding balance')
@@ -127,8 +127,8 @@ class PatientTable
     public static function actions(): array
     {
         return [
-            Tables\Actions\ViewAction::make()->iconButton()->tooltip('Open patient file'),
-            Tables\Actions\EditAction::make()->iconButton()->tooltip('Edit'),
+            Tables\Actions\ViewAction::make()->iconButton()->tooltip(__('Open patient file')),
+            Tables\Actions\EditAction::make()->iconButton()->tooltip(__('Edit')),
             Tables\Actions\ActionGroup::make([
                 Tables\Actions\DeleteAction::make(),
             ]),

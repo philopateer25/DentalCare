@@ -35,14 +35,14 @@ class BatchesRelationManager extends RelationManager
                     ->default(fn () => self::generateBatchNumber())
                     ->required()
                     ->maxLength(255)
-                    ->placeholder('Auto-generated (e.g. BAT-20260901-0001)'),
+                    ->placeholder(__('Auto-generated (e.g. BAT-20260901-0001)')),
                 Forms\Components\Select::make('supplier_id')
                     ->label('Supplier')
                     ->options(fn () => Supplier::query()
                         ->where('practice_id', \Filament\Facades\Filament::getTenant()?->id ?? auth()->user()?->practice_id)
                         ->pluck('name', 'id'))
                     ->searchable()
-                    ->placeholder('Select Supplier'),
+                    ->placeholder(__('Select Supplier')),
                 Forms\Components\DatePicker::make('received_date')
                     ->label('Date Received')
                     ->default(now())

@@ -23,7 +23,7 @@ class Login extends BaseLogin
 
         return $field
             ->label(__('Work email'))
-            ->placeholder('name@clinic.com')
+            ->placeholder(__('name@clinic.com'))
             ->prefixIcon('heroicon-o-identification');
     }
 

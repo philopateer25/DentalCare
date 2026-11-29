@@ -20,6 +20,8 @@ use Filament\Infolists\Components\TextEntry;
 
 class PatientResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = Patient::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-users';
@@ -37,10 +39,10 @@ class PatientResource extends Resource
             ->schema([
                 \Filament\Infolists\Components\Tabs::make('Patient Profile')
                     ->tabs([
-                        \Filament\Infolists\Components\Tabs\Tab::make('General Info')
+                        \Filament\Infolists\Components\Tabs\Tab::make(__('General Info'))
                             ->icon('heroicon-o-user')
                             ->schema([
-                                Section::make('Demographics')
+                                Section::make(__('Demographics'))
                                     ->schema([
                                         TextEntry::make('file_number')->label('File #'),
                                         TextEntry::make('first_name')->label('First Name'),
@@ -62,11 +64,11 @@ class PatientResource extends Resource
                                     ])->columns(3),
                             ]),
 
-                        \Filament\Infolists\Components\Tabs\Tab::make('Medical History & Alerts')
+                        \Filament\Infolists\Components\Tabs\Tab::make(__('Medical History & Alerts'))
                             ->icon('heroicon-o-heart')
                             ->visible(fn () => auth()->user()->hasAnyRole(['doctor', 'clinic_admin', 'super_admin']))
                             ->schema([
-                                Section::make('Systemic Conditions & Vitals')
+                                Section::make(__('Systemic Conditions & Vitals'))
                                     ->schema([
                                         TextEntry::make('medicalHistory.blood_type')->label('Blood Type')->badge()->color('danger'),
                                         TextEntry::make('medicalHistory.diabetic_status')
@@ -99,14 +101,14 @@ class PatientResource extends Resource
                                             ->color(fn ($state) => str_starts_with((string) $state, 'High') ? 'danger' : 'gray'),
                                     ])->columns(5),
 
-                                Section::make('Allergies')
+                                Section::make(__('Allergies'))
                                     ->schema([
                                         \Filament\Infolists\Components\IconEntry::make('medicalHistory.latex_allergy')->label('Latex Allergy')->boolean(),
                                         \Filament\Infolists\Components\IconEntry::make('medicalHistory.penicillin_allergy')->label('Penicillin Allergy')->boolean(),
                                         \Filament\Infolists\Components\IconEntry::make('medicalHistory.local_anesthetic_allergy')->label('Local Anesthetic Allergy')->boolean(),
                                     ])->columns(3),
 
-                                Section::make('Additional Information')
+                                Section::make(__('Additional Information'))
                                     ->schema([
                                         TextEntry::make('medicalHistory.medical_conditions_json')->label('Other Conditions')->badge(),
                                         TextEntry::make('medicalHistory.active_medications_json')->label('Active Medications')->badge(),
@@ -114,27 +116,27 @@ class PatientResource extends Resource
                                     ])->columns(2),
                             ]),
 
-                        \Filament\Infolists\Components\Tabs\Tab::make('360° Medical History')
+                        \Filament\Infolists\Components\Tabs\Tab::make(__('360° Medical History'))
                             ->icon('heroicon-o-shield-check')
                             ->visible(fn () => auth()->user()->hasAnyRole(['doctor', 'clinic_admin', 'super_admin']))
                             ->schema([
                                 \Filament\Infolists\Components\View::make('filament.resources.patient-resource.tabs.history-360')
                             ]),
 
-                        \Filament\Infolists\Components\Tabs\Tab::make('3D Mouth Chart')
+                        \Filament\Infolists\Components\Tabs\Tab::make(__('3D Mouth Chart'))
                             ->icon('heroicon-o-sparkles')
                             ->visible(fn () => auth()->user()->hasAnyRole(['doctor', 'clinic_admin', 'super_admin']) && \Filament\Facades\Filament::getTenant()->hasFeature('3d_model'))
                             ->schema([
                                 \Filament\Infolists\Components\View::make('filament.resources.patient-resource.tabs.odontogram')
                             ]),
 
-                        \Filament\Infolists\Components\Tabs\Tab::make('Finance & Billing')
+                        \Filament\Infolists\Components\Tabs\Tab::make(__('Finance & Billing'))
                             ->icon('heroicon-o-currency-dollar')
                             ->schema([
                                 \Filament\Infolists\Components\View::make('filament.resources.patient-resource.tabs.finance')
                             ]),
                             
-                        \Filament\Infolists\Components\Tabs\Tab::make('Lab Orders')
+                        \Filament\Infolists\Components\Tabs\Tab::make(__('Lab Orders'))
                             ->icon('heroicon-o-beaker')
                             ->schema([
                                 \Filament\Infolists\Components\View::make('filament.resources.patient-resource.tabs.lab-orders')

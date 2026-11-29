@@ -11,20 +11,9 @@ Route::get('/', function () {
 })->name('home');
 
 Route::get('/login', fn () => redirect()->route('filament.admin.auth.login'))->name('login');
-Route::get('/register', fn () => redirect('/quick-login'));
-Route::get('/auth/Register', fn () => redirect('/quick-login'));
-Route::get('/auth/Login', fn () => redirect('/quick-login'));
-
-Route::get('/quick-login', function (\Illuminate\Http\Request $request) {
-    $user = \App\Models\User::where('email', 'admin@clinic.com')->first() 
-        ?? \App\Models\User::where('email', 'doctor@dentalcare.com')->first()
-        ?? \App\Models\User::first();
-    auth()->login($user);
-    $request->session()->regenerate();
-    
-    $redirect = $request->query('redirect', '/admin/1/patients/1');
-    return redirect($redirect);
-})->name('quick-login');
+Route::get('/register', fn () => redirect()->route('filament.admin.auth.login'));
+Route::get('/auth/Register', fn () => redirect()->route('filament.admin.auth.login'));
+Route::get('/auth/Login', fn () => redirect()->route('filament.admin.auth.login'));
 
 // Clinic Onboarding Routes
 Route::middleware('auth')->group(function () {

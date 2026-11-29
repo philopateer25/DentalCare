@@ -16,6 +16,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // The demo seeders below create accounts with a password that is in source.
+        // Never run them in production; bootstrap a single admin with a generated password instead.
+        if (app()->isProduction()) {
+            $this->call(ProductionBootstrapSeeder::class);
+
+            return;
+        }
+
         // Create ClinicData first (creates Practice + roles)
         $this->call([
             ClinicDataSeeder::class,

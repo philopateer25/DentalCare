@@ -7,5 +7,14 @@
 @theme {
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-brand: 'DM Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    /* DOXamigo brand kit (design/brand/brand-kit.jpg) */
+    --color-brand-blue: #3859a8;
+    --color-brand-navy: #003da5;
+    --color-brand-teal: #009e83;
+    --color-brand-teal-ink: #007a65; /* teal for small text: 5.3:1 on white */
+    --color-brand-red: #d82c1e;
+    --color-brand-ink: #0f1b33;
 }
 

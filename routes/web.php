@@ -6,9 +6,9 @@ use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\Api\PracticeFeatureController;
 
-Route::get('/', function () {
-    return Inertia::render('Welcome/Welcome');
-})->name('home');
+Route::get('/', \App\Http\Controllers\WelcomeController::class)
+    ->middleware(\App\Http\Middleware\ContentSecurityPolicy::class)
+    ->name('home');
 
 Route::get('/login', fn () => redirect()->route('filament.admin.auth.login'))->name('login');
 Route::get('/register', fn () => redirect()->route('filament.admin.auth.login'));

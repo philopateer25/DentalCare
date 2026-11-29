@@ -44,6 +44,7 @@ class SystemPanelProvider extends PanelProvider
                 fn () => view('filament.components.language-switch')
             )
             ->middleware([
+                \App\Http\Middleware\SecurityHeaders::class,
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,

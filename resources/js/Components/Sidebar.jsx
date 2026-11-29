@@ -136,7 +136,7 @@ export default function Sidebar({ appName = 'DentalCare', isMobileOpen = false, 
                     flex flex-col justify-between
                     transition-all duration-300 ease-in-out select-none
                     shadow-xl lg:shadow-none
-                    ${isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+                    ${isMobileOpen ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full lg:translate-x-0 lg:rtl:translate-x-0'}
                     ${isExpanded ? 'w-64' : 'w-20'}
                 `}
             >

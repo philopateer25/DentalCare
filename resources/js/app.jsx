@@ -5,6 +5,7 @@ import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 
 import { LocaleProvider } from './Contexts/LocaleContext';
+import { ThemeProvider } from './Contexts/ThemeContext';
 
 const appName = import.meta.env.VITE_APP_NAME || 'DentalCare';
 
@@ -18,9 +19,11 @@ createInertiaApp({
         const page = module.default;
         const originalLayout = page.layout;
         page.layout = (pageElement) => (
-          <LocaleProvider>
-            {originalLayout ? originalLayout(pageElement) : pageElement}
-          </LocaleProvider>
+          <ThemeProvider>
+            <LocaleProvider>
+              {originalLayout ? originalLayout(pageElement) : pageElement}
+            </LocaleProvider>
+          </ThemeProvider>
         );
         return page;
       });

@@ -1,15 +1,17 @@
 import React from 'react';
 import { Link, usePage } from '@inertiajs/react';
-import { Stethoscope, Lock, ExternalLink, ArrowRight, Menu } from 'lucide-react';
+import { Stethoscope, Lock, ExternalLink, ArrowRight, Menu, Sun, Moon } from 'lucide-react';
 import Button from './Button';
 import Badge from './Badge';
 import LanguageSelector from './LanguageSelector';
 import NotificationCenter from './NotificationCenter';
 import { useLocale } from '../Contexts/LocaleContext';
+import { useTheme } from '../Contexts/ThemeContext';
 import { __ } from '../i18n';
 
 export default function Navbar({ auth, appName = 'DentalCare', onMenuClick }) {
     const { t } = useLocale();
+    const { theme, toggleTheme } = useTheme();
     const { props } = usePage();
     const features = props?.features || [];
 
@@ -56,6 +58,15 @@ export default function Navbar({ auth, appName = 'DentalCare', onMenuClick }) {
 
                 {/* Right Action Buttons */}
                 <div className="flex items-center gap-2.5 sm:gap-3">
+                    <button
+                        type="button"
+                        onClick={toggleTheme}
+                        className="p-2 rounded-xl text-neutral-600 dark:text-slate-300 hover:bg-neutral-100 dark:hover:bg-slate-800 transition-colors"
+                        aria-label={theme === 'dark' ? __("Switch to Light Mode") : __("Switch to Dark Mode")}
+                        title={theme === 'dark' ? __("Switch to Light Mode") : __("Switch to Dark Mode")}
+                    >
+                        {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+                    </button>
                     <NotificationCenter />
                     <LanguageSelector />
 

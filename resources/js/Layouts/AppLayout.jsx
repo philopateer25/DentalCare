@@ -1,12 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Head } from '@inertiajs/react';
 import Navbar from '../Components/Navbar';
 import WelcomeNavbar from '../Components/WelcomeNavbar';
+import Sidebar from '../Components/Sidebar';
 import Footer from '../Components/Footer';
 
 export default function AppLayout({ title, auth, appName = 'DentalCare', children, isWelcome = false, customNavbar = null }) {
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    const showSidebar = !isWelcome && !customNavbar;
+
     return (
-        <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-teal-500 selection:text-white font-sans antialiased overflow-x-hidden flex flex-col justify-between">
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-teal-500 selection:text-white font-sans antialiased overflow-x-hidden flex transition-colors">
             <Head title={title} />
 
             {/* Ambient Background Glows */}
@@ -16,26 +20,33 @@ export default function AppLayout({ title, auth, appName = 'DentalCare', childre
                 <div className="absolute bottom-10 -start-40 w-[600px] h-[600px] bg-blue-600/10 blur-[150px] rounded-full" />
             </div>
 
-            {/* Navigation Header */}
-            {customNavbar ? (
-                customNavbar
-            ) : isWelcome ? (
-                <WelcomeNavbar auth={auth} appName={appName} />
-            ) : (
-                <Navbar auth={auth} appName={appName} />
+            {/* Side Bar */}
+            {showSidebar && (
+                <Sidebar
+                    appName={appName}
+                    isMobileOpen={isSidebarOpen}
+                    onMobileClose={() => setIsSidebarOpen(false)}
+                />
             )}
 
-            {/* Side Bar*/}
+            <div className="flex-1 min-w-0 flex flex-col justify-between">
+                {/* Navigation Header */}
+                {customNavbar ? (
+                    customNavbar
+                ) : isWelcome ? (
+                    <WelcomeNavbar auth={auth} appName={appName} />
+                ) : (
+                    <Navbar auth={auth} appName={appName} onMenuClick={() => setIsSidebarOpen(true)} />
+                )}
 
+                {/* Page Content */}
+                <main className="relative z-10 flex-grow">
+                    {children}
+                </main>
 
-
-            {/* Page Content */}
-            <main className="relative z-10 flex-grow">
-                {children}
-            </main>
-
-            {/* Footer */}
-            <Footer appName={appName} />
+                {/* Footer */}
+                <Footer appName={appName} />
+            </div>
         </div>
     );
 }

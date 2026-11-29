@@ -126,15 +126,15 @@ export default function Onboarding({
     };
 
     return (
-        <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div className="min-h-screen bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl mx-auto w-full">
                 <div className="text-center mb-8">
-                    <h1 className="text-3xl font-bold text-teal-400">{__("DOXamigo Clinic Setup")}</h1>
-                    <p className="mt-2 text-slate-400">{__("Complete your clinic profile in a few quick steps")}</p>
+                    <h1 className="text-3xl font-bold text-teal-600 dark:text-teal-400">{__("DOXamigo Clinic Setup")}</h1>
+                    <p className="mt-2 text-slate-500 dark:text-slate-400">{__("Complete your clinic profile in a few quick steps")}</p>
                 </div>
 
                 {/* Progress Bar */}
-                <div className="mb-8 bg-slate-800 p-4 rounded-xl shadow-lg border border-slate-700 flex justify-between items-center overflow-x-auto">
+                <div className="mb-8 bg-slate-100 dark:bg-slate-800 p-4 rounded-xl shadow-lg border border-slate-300 dark:border-slate-700 flex justify-between items-center overflow-x-auto">
                     {steps.map((s) => {
                         const Icon = s.icon;
                         const isActive = activeStep === s.id;
@@ -143,11 +143,11 @@ export default function Onboarding({
                         return (
                             <div key={s.id} className="flex items-center space-x-2 min-w-max px-2">
                                 <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-all ${
-                                    isDone ? 'bg-teal-500 text-slate-950' : isActive ? 'bg-teal-600 text-white ring-2 ring-teal-400' : 'bg-slate-700 text-slate-400'
+                                    isDone ? 'bg-teal-500 text-slate-950' : isActive ? 'bg-teal-600 text-white ring-2 ring-teal-400' : 'bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400'
                                 }`}>
                                     <Icon className="w-5 h-5" />
                                 </div>
-                                <span className={`text-xs font-medium hidden sm:inline ${isActive ? 'text-teal-400 font-bold' : isDone ? 'text-slate-300' : 'text-slate-500'}`}>
+                                <span className={`text-xs font-medium hidden sm:inline ${isActive ? 'text-teal-600 dark:text-teal-400 font-bold' : isDone ? 'text-slate-700 dark:text-slate-300' : 'text-slate-500 dark:text-slate-500'}`}>
                                     {s.name}
                                 </span>
                             </div>
@@ -156,7 +156,7 @@ export default function Onboarding({
                 </div>
 
                 {/* Step Form Card */}
-                <Card className="bg-slate-800/90 border-slate-700 p-8 shadow-2xl">
+                <Card className="bg-slate-100/90 dark:bg-slate-800/90 border-slate-300 dark:border-slate-700 p-8 shadow-2xl">
                     {errors.general && (
                         <div className="mb-6 p-4 bg-rose-500/20 border border-rose-500 text-rose-300 rounded-lg text-sm">
                             {errors.general}
@@ -166,23 +166,23 @@ export default function Onboarding({
                     {/* Step 1 */}
                     {activeStep === 1 && (
                         <div className="space-y-6">
-                            <h2 className="text-xl font-bold text-slate-100 border-b border-slate-700 pb-3">{__("Step 1: Practice Basics")}</h2>
+                            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 border-b border-slate-300 dark:border-slate-700 pb-3">{__("Step 1: Practice Basics")}</h2>
                             <div>
-                                <InputLabel value="Clinic / Practice Name" className="text-slate-300" />
+                                <InputLabel value="Clinic / Practice Name" className="text-slate-700 dark:text-slate-300" />
                                 <TextInput
                                     type="text"
-                                    className="w-full mt-1 bg-slate-900 border-slate-700 text-slate-100"
+                                    className="w-full mt-1 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100"
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
                                     placeholder={__("e.g. Bright Smile Dental Clinic")}
                                 />
-                                {errors.name && <p className="text-rose-400 text-xs mt-1">{errors.name[0]}</p>}
+                                {errors.name && <p className="text-rose-600 dark:text-rose-400 text-xs mt-1">{errors.name[0]}</p>}
                             </div>
                             <div>
-                                <InputLabel value="Tax Identification Number (Optional)" className="text-slate-300" />
+                                <InputLabel value="Tax Identification Number (Optional)" className="text-slate-700 dark:text-slate-300" />
                                 <TextInput
                                     type="text"
-                                    className="w-full mt-1 bg-slate-900 border-slate-700 text-slate-100"
+                                    className="w-full mt-1 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100"
                                     value={taxId}
                                     onChange={(e) => setTaxId(e.target.value)}
                                     placeholder={__("e.g. TAX-987654321")}
@@ -194,41 +194,41 @@ export default function Onboarding({
                     {/* Step 2 */}
                     {activeStep === 2 && (
                         <div className="space-y-6">
-                            <h2 className="text-xl font-bold text-slate-100 border-b border-slate-700 pb-3">{__("Step 2: Primary Branch")}</h2>
+                            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 border-b border-slate-300 dark:border-slate-700 pb-3">{__("Step 2: Primary Branch")}</h2>
                             <div>
-                                <InputLabel value="Branch Name" className="text-slate-300" />
+                                <InputLabel value="Branch Name" className="text-slate-700 dark:text-slate-300" />
                                 <TextInput
                                     type="text"
-                                    className="w-full mt-1 bg-slate-900 border-slate-700 text-slate-100"
+                                    className="w-full mt-1 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100"
                                     value={branchName}
                                     onChange={(e) => setBranchName(e.target.value)}
                                 />
                             </div>
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <InputLabel value="Branch Code" className="text-slate-300" />
+                                    <InputLabel value="Branch Code" className="text-slate-700 dark:text-slate-300" />
                                     <TextInput
                                         type="text"
-                                        className="w-full mt-1 bg-slate-900 border-slate-700 text-slate-100"
+                                        className="w-full mt-1 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100"
                                         value={branchCode}
                                         onChange={(e) => setBranchCode(e.target.value)}
                                     />
                                 </div>
                                 <div>
-                                    <InputLabel value="Contact Phone" className="text-slate-300" />
+                                    <InputLabel value="Contact Phone" className="text-slate-700 dark:text-slate-300" />
                                     <TextInput
                                         type="text"
-                                        className="w-full mt-1 bg-slate-900 border-slate-700 text-slate-100"
+                                        className="w-full mt-1 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100"
                                         value={phone}
                                         onChange={(e) => setPhone(e.target.value)}
                                     />
                                 </div>
                             </div>
                             <div>
-                                <InputLabel value="Address" className="text-slate-300" />
+                                <InputLabel value="Address" className="text-slate-700 dark:text-slate-300" />
                                 <TextInput
                                     type="text"
-                                    className="w-full mt-1 bg-slate-900 border-slate-700 text-slate-100"
+                                    className="w-full mt-1 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100"
                                     value={address}
                                     onChange={(e) => setAddress(e.target.value)}
                                 />
@@ -239,15 +239,15 @@ export default function Onboarding({
                     {/* Step 3 */}
                     {activeStep === 3 && (
                         <div className="space-y-6">
-                            <h2 className="text-xl font-bold text-slate-100 border-b border-slate-700 pb-3">{__("Step 3: Operatories / Dental Chairs")}</h2>
+                            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 border-b border-slate-300 dark:border-slate-700 pb-3">{__("Step 3: Operatories / Dental Chairs")}</h2>
                             <div className="space-y-2">
                                 {operatoryList.map((op, idx) => (
-                                    <div key={idx} className="flex items-center justify-between bg-slate-900 p-3 rounded-lg border border-slate-700">
-                                        <span className="text-slate-200 font-medium">{op}</span>
+                                    <div key={idx} className="flex items-center justify-between bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-300 dark:border-slate-700">
+                                        <span className="text-slate-800 dark:text-slate-200 font-medium">{op}</span>
                                         {operatoryList.length > 1 && (
                                             <button
                                                 onClick={() => removeOperatory(idx)}
-                                                className="text-rose-400 text-xs hover:underline"
+                                                className="text-rose-600 dark:text-rose-400 text-xs hover:underline"
                                             >
                                                 {__("Remove")}
                                             </button>
@@ -259,12 +259,12 @@ export default function Onboarding({
                             <div className="flex space-x-2 pt-2">
                                 <TextInput
                                     type="text"
-                                    className="flex-1 bg-slate-900 border-slate-700 text-slate-100"
+                                    className="flex-1 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100"
                                     value={newOperatory}
                                     onChange={(e) => setNewOperatory(e.target.value)}
                                     placeholder={__("Add operatory (e.g. Chair 3 - Ortho)")}
                                 />
-                                <Button onClick={addOperatory} type="button" className="bg-slate-700 hover:bg-slate-600">
+                                <Button onClick={addOperatory} type="button" className="bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600">
                                     {__("Add")}
                                 </Button>
                             </div>
@@ -274,32 +274,32 @@ export default function Onboarding({
                     {/* Step 4 */}
                     {activeStep === 4 && (
                         <div className="space-y-6">
-                            <h2 className="text-xl font-bold text-slate-100 border-b border-slate-700 pb-3">{__("Step 4: Primary Doctor Profile")}</h2>
+                            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 border-b border-slate-300 dark:border-slate-700 pb-3">{__("Step 4: Primary Doctor Profile")}</h2>
                             <div>
-                                <InputLabel value="Specialty" className="text-slate-300" />
+                                <InputLabel value="Specialty" className="text-slate-700 dark:text-slate-300" />
                                 <TextInput
                                     type="text"
-                                    className="w-full mt-1 bg-slate-900 border-slate-700 text-slate-100"
+                                    className="w-full mt-1 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100"
                                     value={specialty}
                                     onChange={(e) => setSpecialty(e.target.value)}
                                 />
                             </div>
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <InputLabel value="License Number" className="text-slate-300" />
+                                    <InputLabel value="License Number" className="text-slate-700 dark:text-slate-300" />
                                     <TextInput
                                         type="text"
-                                        className="w-full mt-1 bg-slate-900 border-slate-700 text-slate-100"
+                                        className="w-full mt-1 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100"
                                         value={licenseNumber}
                                         onChange={(e) => setLicenseNumber(e.target.value)}
                                     />
                                 </div>
                                 <div>
-                                    <InputLabel value="Default Commission Split (%)" className="text-slate-300" />
+                                    <InputLabel value="Default Commission Split (%)" className="text-slate-700 dark:text-slate-300" />
                                     <TextInput
                                         type="number"
                                         step="0.5"
-                                        className="w-full mt-1 bg-slate-900 border-slate-700 text-slate-100"
+                                        className="w-full mt-1 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100"
                                         value={commission}
                                         onChange={(e) => setCommission(e.target.value)}
                                     />
@@ -311,12 +311,12 @@ export default function Onboarding({
                     {/* Step 5 */}
                     {activeStep === 5 && (
                         <div className="space-y-6">
-                            <h2 className="text-xl font-bold text-slate-100 border-b border-slate-700 pb-3">{__("Step 5: Currency & Preferences")}</h2>
-                            <div className="grid grid-cols-2 gap-4">
+                            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 border-b border-slate-300 dark:border-slate-700 pb-3">{__("Step 5: Currency & Preferences")}</h2>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <InputLabel value="Default Currency" className="text-slate-300" />
+                                    <InputLabel value="Default Currency" className="text-slate-700 dark:text-slate-300" />
                                     <select
-                                        className="w-full mt-1 bg-slate-900 border-slate-700 text-slate-100 rounded-md p-2"
+                                        className="w-full mt-1 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-md p-2"
                                         value={currency}
                                         onChange={(e) => setCurrency(e.target.value)}
                                     >
@@ -326,9 +326,9 @@ export default function Onboarding({
                                     </select>
                                 </div>
                                 <div>
-                                    <InputLabel value="Primary Language" className="text-slate-300" />
+                                    <InputLabel value="Primary Language" className="text-slate-700 dark:text-slate-300" />
                                     <select
-                                        className="w-full mt-1 bg-slate-900 border-slate-700 text-slate-100 rounded-md p-2"
+                                        className="w-full mt-1 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-md p-2"
                                         value={locale}
                                         onChange={(e) => setLocale(e.target.value)}
                                     >
@@ -347,20 +347,20 @@ export default function Onboarding({
                             <div className="w-16 h-16 bg-teal-500/20 text-teal-400 rounded-full flex items-center justify-center mx-auto">
                                 <CheckCircle2 className="w-10 h-10" />
                             </div>
-                            <h2 className="text-2xl font-bold text-slate-100">{__("Setup Complete!")}</h2>
-                            <p className="text-slate-400 max-w-md mx-auto">
+                            <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{__("Setup Complete!")}</h2>
+                            <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto">
                                 {__("Your clinic environment has been successfully configured and is ready for use.")}
                             </p>
                         </div>
                     )}
 
                     {/* Action Buttons */}
-                    <div className="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                    <div className="mt-8 flex justify-between border-t border-slate-300 dark:border-slate-700 pt-6">
                         {activeStep > 1 && activeStep < 6 && (
                             <Button
                                 type="button"
                                 onClick={() => setActiveStep(activeStep - 1)}
-                                className="bg-slate-700 hover:bg-slate-600 text-slate-200"
+                                className="bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200"
                             >
                                 <ChevronLeft className="w-4 h-4 me-1 inline" /> {__("Back")}
                             </Button>

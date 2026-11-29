@@ -124,8 +124,8 @@ export default function ClinicSupport({ auth }) {
             case 'in_progress': return 'bg-amber-500/20 text-amber-400 border-amber-500/30';
             case 'waiting': return 'bg-blue-500/20 text-blue-400 border-blue-500/30';
             case 'resolved': return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
-            case 'closed': return 'bg-slate-500/20 text-slate-400 border-slate-500/30';
-            default: return 'bg-slate-700 text-slate-300';
+            case 'closed': return 'bg-slate-500/20 text-slate-500 dark:text-slate-400 border-slate-500/30';
+            default: return 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300';
         }
     };
 
@@ -138,7 +138,7 @@ export default function ClinicSupport({ auth }) {
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
                             <LifeBuoy className="w-7 h-7 text-teal-500" /> {__("DOXamigo Helpdesk & Support")}
                         </h1>
-                        <p className="text-sm text-slate-500 dark:text-slate-400">
+                        <p className="text-sm text-slate-500 dark:text-slate-500 dark:text-slate-400">
                             {__("Submit support requests, report technical issues, or contact system assistance")}
                         </p>
                     </div>
@@ -152,10 +152,10 @@ export default function ClinicSupport({ auth }) {
                 </div>
 
                 {/* Filter Toolbar */}
-                <Card className="bg-slate-900 border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
+                <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center space-x-3">
                         <select
-                            className="bg-slate-800 border-slate-700 text-slate-200 text-xs rounded-xl p-2.5"
+                            className="bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-xl p-2.5"
                             value={selectedStatus}
                             onChange={(e) => setSelectedStatus(e.target.value)}
                         >
@@ -168,7 +168,7 @@ export default function ClinicSupport({ auth }) {
                         </select>
 
                         <select
-                            className="bg-slate-800 border-slate-700 text-slate-200 text-xs rounded-xl p-2.5"
+                            className="bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-xl p-2.5"
                             value={selectedPriority}
                             onChange={(e) => setSelectedPriority(e.target.value)}
                         >
@@ -182,11 +182,11 @@ export default function ClinicSupport({ auth }) {
                 </Card>
 
                 {/* Tickets Table / List */}
-                <Card className="bg-slate-900 border-slate-800 p-6">
+                <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-6">
                     {loading ? (
-                        <div className="p-12 text-center text-slate-400">{__("Loading support tickets...")}</div>
+                        <div className="p-12 text-center text-slate-500 dark:text-slate-400">{__("Loading support tickets...")}</div>
                     ) : tickets.length === 0 ? (
-                        <div className="p-12 text-center text-slate-500">
+                        <div className="p-12 text-center text-slate-500 dark:text-slate-500">
                             {__("No support tickets found. Click \"Create Support Ticket\" to submit a request.")}
                         </div>
                     ) : (
@@ -195,25 +195,25 @@ export default function ClinicSupport({ auth }) {
                                 <div
                                     key={t.id}
                                     onClick={() => setSelectedTicket(t)}
-                                    className="bg-slate-800/60 hover:bg-slate-800 p-4 rounded-xl border border-slate-700/60 flex items-center justify-between cursor-pointer transition-colors"
+                                    className="bg-slate-100/60 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 p-4 rounded-xl border border-slate-300/60 dark:border-slate-700/60 flex items-center justify-between cursor-pointer transition-colors"
                                 >
                                     <div className="space-y-1">
                                         <div className="flex items-center space-x-2">
-                                            <span className="text-xs font-mono font-bold text-teal-400">{t.ticket_number}</span>
+                                            <span className="text-xs font-mono font-bold text-teal-600 dark:text-teal-400">{t.ticket_number}</span>
                                             <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${statusColor(t.status)}`}>
                                                 {t.status.replace('_', ' ')}
                                             </span>
                                             {t.practice && (
-                                                <span className="text-xs text-slate-500 flex items-center gap-1">
+                                                <span className="text-xs text-slate-500 dark:text-slate-500 flex items-center gap-1">
                                                     <Building2 className="w-3 h-3 inline" /> {t.practice.name}
                                                 </span>
                                             )}
                                         </div>
-                                        <h3 className="text-sm font-bold text-slate-100">{t.subject}</h3>
-                                        <p className="text-xs text-slate-400 line-clamp-1">{t.message}</p>
+                                        <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">{t.subject}</h3>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">{t.message}</p>
                                     </div>
 
-                                    <div className="text-end text-xs text-slate-500">
+                                    <div className="text-end text-xs text-slate-500 dark:text-slate-500">
                                         <span>{new Date(t.created_at).toLocaleDateString()}</span>
                                     </div>
                                 </div>
@@ -226,8 +226,8 @@ export default function ClinicSupport({ auth }) {
             {/* Create Ticket Modal */}
             {isCreateOpen && (
                 <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
-                        <h2 className="text-xl font-bold text-slate-100 border-b border-slate-800 pb-3">{__("Create Support Request")}</h2>
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+                        <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-3">{__("Create Support Request")}</h2>
 
                         {createError && (
                             <div className="p-3 bg-rose-500/20 border border-rose-500 text-rose-300 rounded-lg text-xs">
@@ -237,11 +237,11 @@ export default function ClinicSupport({ auth }) {
 
                         <form onSubmit={handleCreateTicket} className="space-y-4">
                             <div>
-                                <InputLabel value="Subject" className="text-slate-300" />
+                                <InputLabel value="Subject" className="text-slate-700 dark:text-slate-300" />
                                 <TextInput
                                     type="text"
                                     required
-                                    className="w-full mt-1 bg-slate-800 border-slate-700 text-slate-100"
+                                    className="w-full mt-1 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100"
                                     placeholder={__("Brief summary of issue")}
                                     value={subject}
                                     onChange={(e) => setSubject(e.target.value)}
@@ -249,9 +249,9 @@ export default function ClinicSupport({ auth }) {
                             </div>
 
                             <div>
-                                <InputLabel value="Priority" className="text-slate-300" />
+                                <InputLabel value="Priority" className="text-slate-700 dark:text-slate-300" />
                                 <select
-                                    className="w-full mt-1 bg-slate-800 border-slate-700 text-slate-100 rounded-lg p-2.5 text-sm"
+                                    className="w-full mt-1 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg p-2.5 text-sm"
                                     value={priority}
                                     onChange={(e) => setPriority(e.target.value)}
                                 >
@@ -263,19 +263,19 @@ export default function ClinicSupport({ auth }) {
                             </div>
 
                             <div>
-                                <InputLabel value="Detailed Message" className="text-slate-300" />
+                                <InputLabel value="Detailed Message" className="text-slate-700 dark:text-slate-300" />
                                 <textarea
                                     required
                                     rows={4}
-                                    className="w-full mt-1 bg-slate-800 border-slate-700 text-slate-100 rounded-lg p-3 text-sm"
+                                    className="w-full mt-1 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg p-3 text-sm"
                                     placeholder={__("Describe the issue, error messages, or assistance required...")}
                                     value={message}
                                     onChange={(e) => setMessage(e.target.value)}
                                 />
                             </div>
 
-                            <div className="flex justify-end space-x-3 pt-4 border-t border-slate-800">
-                                <Button type="button" onClick={() => setIsCreateOpen(false)} className="bg-slate-800 hover:bg-slate-700 text-slate-300">
+                            <div className="flex justify-end space-x-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+                                <Button type="button" onClick={() => setIsCreateOpen(false)} className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300">
                                     {__("Cancel")}
                                 </Button>
                                 <Button type="submit" className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold">
@@ -290,11 +290,11 @@ export default function ClinicSupport({ auth }) {
             {/* Ticket Thread & Reply Drawer */}
             {selectedTicket && (
                 <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] flex flex-col">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] flex flex-col">
+                        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                             <div>
-                                <span className="text-xs font-mono font-bold text-teal-400">{selectedTicket.ticket_number}</span>
-                                <h2 className="text-lg font-bold text-slate-100">{selectedTicket.subject}</h2>
+                                <span className="text-xs font-mono font-bold text-teal-600 dark:text-teal-400">{selectedTicket.ticket_number}</span>
+                                <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">{selectedTicket.subject}</h2>
                             </div>
                             <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${statusColor(selectedTicket.status)}`}>
                                 {selectedTicket.status.replace('_', ' ')}
@@ -304,12 +304,12 @@ export default function ClinicSupport({ auth }) {
                         {/* Messages Thread */}
                         <div className="flex-1 overflow-y-auto space-y-3 pe-2">
                             {/* Original Ticket Message */}
-                            <div className="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
-                                <div className="flex justify-between text-xs text-slate-400">
-                                    <span className="font-bold text-slate-200">{selectedTicket.creator?.name || __("Staff")}</span>
+                            <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-xl border border-slate-300 dark:border-slate-700 space-y-2">
+                                <div className="flex justify-between text-xs text-slate-500 dark:text-slate-400">
+                                    <span className="font-bold text-slate-800 dark:text-slate-200">{selectedTicket.creator?.name || __("Staff")}</span>
                                     <span>{new Date(selectedTicket.created_at).toLocaleString()}</span>
                                 </div>
-                                <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-wrap">{selectedTicket.message}</p>
+                                <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">{selectedTicket.message}</p>
                             </div>
 
                             {/* Replies */}
@@ -317,16 +317,16 @@ export default function ClinicSupport({ auth }) {
                                 <div
                                     key={r.id}
                                     className={`p-4 rounded-xl border space-y-2 ${
-                                        r.is_staff_reply ? 'bg-teal-500/10 border-teal-500/30 ms-4' : 'bg-slate-800/80 border-slate-700'
+                                        r.is_staff_reply ? 'bg-teal-500/10 border-teal-500/30 ms-4' : 'bg-slate-100/80 dark:bg-slate-800/80 border-slate-300 dark:border-slate-700'
                                     }`}
                                 >
-                                    <div className="flex justify-between text-xs text-slate-400">
-                                        <span className="font-bold text-teal-400">
+                                    <div className="flex justify-between text-xs text-slate-500 dark:text-slate-400">
+                                        <span className="font-bold text-teal-600 dark:text-teal-400">
                                             {r.user?.name || __("User")} {r.is_staff_reply ? __("(DOXamigo Support Team)") : ''}
                                         </span>
                                         <span>{new Date(r.created_at).toLocaleString()}</span>
                                     </div>
-                                    <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-wrap">{r.message}</p>
+                                    <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">{r.message}</p>
                                 </div>
                             ))}
                         </div>
@@ -336,17 +336,17 @@ export default function ClinicSupport({ auth }) {
                             <div className="p-2 bg-rose-500/20 text-rose-300 text-xs rounded-lg">{replyError}</div>
                         )}
 
-                        <form onSubmit={handleSendReply} className="pt-2 border-t border-slate-800 space-y-3">
+                        <form onSubmit={handleSendReply} className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-3">
                             <textarea
                                 required
                                 rows={2}
-                                className="w-full bg-slate-800 border-slate-700 text-slate-100 rounded-xl p-3 text-xs"
+                                className="w-full bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl p-3 text-xs"
                                 placeholder={__("Write a reply...")}
                                 value={replyMessage}
                                 onChange={(e) => setReplyMessage(e.target.value)}
                             />
                             <div className="flex justify-between items-center">
-                                <Button type="button" onClick={() => setSelectedTicket(null)} className="bg-slate-800 text-slate-300">
+                                <Button type="button" onClick={() => setSelectedTicket(null)} className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                                     {__("Close")}
                                 </Button>
                                 <Button type="submit" className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold flex items-center gap-1.5">

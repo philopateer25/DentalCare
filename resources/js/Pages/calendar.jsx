@@ -169,9 +169,9 @@ export default function DetailedCalendar({ auth }) {
             case 'arrived': return 'bg-amber-500/20 text-amber-400 border-amber-500/30';
             case 'in_chair': return 'bg-purple-500/20 text-purple-400 border-purple-500/30';
             case 'completed': return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
-            case 'no_show': return 'bg-slate-500/20 text-slate-400 border-slate-500/30';
+            case 'no_show': return 'bg-slate-500/20 text-slate-500 dark:text-slate-400 border-slate-500/30';
             case 'cancelled': return 'bg-rose-500/20 text-rose-400 border-rose-500/30';
-            default: return 'bg-slate-700 text-slate-300';
+            default: return 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300';
         }
     };
 
@@ -190,7 +190,7 @@ export default function DetailedCalendar({ auth }) {
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
                             <CalendarIcon className="w-7 h-7 text-teal-500" /> {__("Clinic Appointments Calendar")}
                         </h1>
-                        <p className="text-sm text-slate-500 dark:text-slate-400">
+                        <p className="text-sm text-slate-500 dark:text-slate-500 dark:text-slate-400">
                             {__("Manage patient schedules, chairs, and doctor availability")}
                         </p>
                     </div>
@@ -207,24 +207,24 @@ export default function DetailedCalendar({ auth }) {
                 </div>
 
                 {/* Filters & View Switcher Toolbar */}
-                <Card className="bg-slate-900 border-slate-800 p-4">
+                <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-4">
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                         {/* Date Navigation & View Mode */}
                         <div className="flex items-center space-x-3">
-                            <div className="flex items-center bg-slate-800 rounded-xl p-1 border border-slate-700">
+                            <div className="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 border border-slate-300 dark:border-slate-700">
                                 <button
                                     onClick={() => {
                                         const d = new Date(currentDate);
                                         d.setDate(d.getDate() - (viewMode === 'week' ? 7 : 1));
                                         setCurrentDate(d);
                                     }}
-                                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-700"
+                                    className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700"
                                 >
                                     <ChevronLeft className="w-5 h-5" />
                                 </button>
                                 <button
                                     onClick={() => setCurrentDate(new Date())}
-                                    className="px-3 py-1 text-xs font-semibold text-teal-400 hover:underline"
+                                    className="px-3 py-1 text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline"
                                 >
                                     {__("Today")}
                                 </button>
@@ -234,21 +234,21 @@ export default function DetailedCalendar({ auth }) {
                                         d.setDate(d.getDate() + (viewMode === 'week' ? 7 : 1));
                                         setCurrentDate(d);
                                     }}
-                                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-700"
+                                    className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700"
                                 >
                                     <ChevronRight className="w-5 h-5" />
                                 </button>
                             </div>
 
-                            <span className="text-slate-200 font-bold text-sm">
+                            <span className="text-slate-800 dark:text-slate-200 font-bold text-sm">
                                 {currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric', day: 'numeric' })}
                             </span>
 
-                            <div className="bg-slate-800 p-1 rounded-xl flex border border-slate-700">
+                            <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex border border-slate-300 dark:border-slate-700">
                                 <button
                                     onClick={() => setViewMode('day')}
                                     className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${
-                                        viewMode === 'day' ? 'bg-teal-500 text-slate-950' : 'text-slate-400 hover:text-slate-200'
+                                        viewMode === 'day' ? 'bg-teal-500 text-slate-950' : 'text-slate-500 dark:text-slate-400 hover:text-slate-200'
                                     }`}
                                 >
                                     {__("Day")}
@@ -256,7 +256,7 @@ export default function DetailedCalendar({ auth }) {
                                 <button
                                     onClick={() => setViewMode('week')}
                                     className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${
-                                        viewMode === 'week' ? 'bg-teal-500 text-slate-950' : 'text-slate-400 hover:text-slate-200'
+                                        viewMode === 'week' ? 'bg-teal-500 text-slate-950' : 'text-slate-500 dark:text-slate-400 hover:text-slate-200'
                                     }`}
                                 >
                                     {__("Week")}
@@ -267,7 +267,7 @@ export default function DetailedCalendar({ auth }) {
                         {/* Filter Selects */}
                         <div className="flex flex-wrap items-center gap-3">
                             <select
-                                className="bg-slate-800 border-slate-700 text-slate-200 text-xs rounded-xl p-2.5"
+                                className="bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-xl p-2.5"
                                 value={selectedDoctor}
                                 onChange={(e) => setSelectedDoctor(e.target.value)}
                             >
@@ -278,7 +278,7 @@ export default function DetailedCalendar({ auth }) {
                             </select>
 
                             <select
-                                className="bg-slate-800 border-slate-700 text-slate-200 text-xs rounded-xl p-2.5"
+                                className="bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-xl p-2.5"
                                 value={selectedOperatory}
                                 onChange={(e) => setSelectedOperatory(e.target.value)}
                             >
@@ -289,7 +289,7 @@ export default function DetailedCalendar({ auth }) {
                             </select>
 
                             <select
-                                className="bg-slate-800 border-slate-700 text-slate-200 text-xs rounded-xl p-2.5"
+                                className="bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-xl p-2.5"
                                 value={selectedStatus}
                                 onChange={(e) => setSelectedStatus(e.target.value)}
                             >
@@ -303,14 +303,14 @@ export default function DetailedCalendar({ auth }) {
                 </Card>
 
                 {/* Calendar Grid View */}
-                <Card className="bg-slate-900 border-slate-800 p-6 overflow-x-auto shadow-2xl">
+                <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-4 sm:p-6 overflow-x-auto shadow-2xl">
                     {loading ? (
-                        <div className="p-12 text-center text-slate-400">{__("Loading appointments...")}</div>
+                        <div className="p-12 text-center text-slate-500 dark:text-slate-400">{__("Loading appointments...")}</div>
                     ) : (
                         <div className="space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                 {appointments.length === 0 ? (
-                                    <div className="col-span-full p-12 text-center text-slate-500">
+                                    <div className="col-span-full p-12 text-center text-slate-500 dark:text-slate-500">
                                         {__("No appointments scheduled for selected criteria.")}
                                     </div>
                                 ) : (
@@ -318,35 +318,35 @@ export default function DetailedCalendar({ auth }) {
                                         <div
                                             key={app.id}
                                             onClick={() => setSelectedApp(app)}
-                                            className="bg-slate-800/80 hover:bg-slate-800 p-4 rounded-xl border border-slate-700 cursor-pointer transition-all hover:border-teal-500/50 space-y-3"
+                                            className="bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 p-4 rounded-xl border border-slate-300 dark:border-slate-700 cursor-pointer transition-all hover:border-teal-500/50 space-y-3"
                                         >
                                             <div className="flex items-center justify-between">
                                                 <span className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border ${statusBadgeColor(app.status)}`}>
                                                     {app.status.replace('_', ' ')}
                                                 </span>
-                                                <span className="text-xs text-slate-400 font-mono">
+                                                <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
                                                     ${app.consultation_fee}
                                                 </span>
                                             </div>
 
                                             <div>
-                                                <h3 className="font-bold text-slate-100 text-sm truncate">{app.patient_name}</h3>
-                                                <p className="text-xs text-slate-400 truncate">{app.procedure_name || app.chief_complaint || __("General Consultation")}</p>
+                                                <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm truncate">{app.patient_name}</h3>
+                                                <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{app.procedure_name || app.chief_complaint || __("General Consultation")}</p>
                                             </div>
 
-                                            <div className="text-xs space-y-1 text-slate-400 pt-2 border-t border-slate-700/60">
+                                            <div className="text-xs space-y-1 text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-300/60 dark:border-slate-700/60">
                                                 <div className="flex items-center gap-2">
-                                                    <Clock className="w-3.5 h-3.5 text-teal-400" />
+                                                    <Clock className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
                                                     <span>
                                                         {new Date(app.start_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} - {new Date(app.end_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                                     </span>
                                                 </div>
                                                 <div className="flex items-center gap-2">
-                                                    <Stethoscope className="w-3.5 h-3.5 text-purple-400" />
+                                                    <Stethoscope className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
                                                     <span className="truncate">{app.doctor_name}</span>
                                                 </div>
                                                 <div className="flex items-center gap-2">
-                                                    <Building2 className="w-3.5 h-3.5 text-amber-400" />
+                                                    <Building2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                                                     <span className="truncate">{app.operatory_name}</span>
                                                 </div>
                                             </div>
@@ -362,8 +362,8 @@ export default function DetailedCalendar({ auth }) {
             {/* Create Appointment Modal */}
             {isCreateOpen && (
                 <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
-                        <h2 className="text-xl font-bold text-slate-100 border-b border-slate-800 pb-3">{__("Book New Appointment")}</h2>
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+                        <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-3">{__("Book New Appointment")}</h2>
 
                         {createError && (
                             <div className="p-3 bg-rose-500/20 border border-rose-500 text-rose-300 rounded-lg text-xs flex items-center gap-2">
@@ -373,10 +373,10 @@ export default function DetailedCalendar({ auth }) {
 
                         <form onSubmit={handleCreateSubmit} className="space-y-4">
                             <div>
-                                <InputLabel value="Patient" className="text-slate-300" />
+                                <InputLabel value="Patient" className="text-slate-700 dark:text-slate-300" />
                                 <select
                                     required
-                                    className="w-full mt-1 bg-slate-800 border-slate-700 text-slate-100 rounded-lg p-2.5 text-sm"
+                                    className="w-full mt-1 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg p-2.5 text-sm"
                                     value={createData.patient_id}
                                     onChange={(e) => setCreateData({ ...createData, patient_id: e.target.value })}
                                 >
@@ -387,12 +387,12 @@ export default function DetailedCalendar({ auth }) {
                                 </select>
                             </div>
 
-                            <div className="grid grid-cols-2 gap-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
-                                    <InputLabel value="Doctor" className="text-slate-300" />
+                                    <InputLabel value="Doctor" className="text-slate-700 dark:text-slate-300" />
                                     <select
                                         required
-                                        className="w-full mt-1 bg-slate-800 border-slate-700 text-slate-100 rounded-lg p-2.5 text-sm"
+                                        className="w-full mt-1 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg p-2.5 text-sm"
                                         value={createData.doctor_id}
                                         onChange={(e) => setCreateData({ ...createData, doctor_id: e.target.value })}
                                     >
@@ -403,10 +403,10 @@ export default function DetailedCalendar({ auth }) {
                                     </select>
                                 </div>
                                 <div>
-                                    <InputLabel value="Operatory / Chair" className="text-slate-300" />
+                                    <InputLabel value="Operatory / Chair" className="text-slate-700 dark:text-slate-300" />
                                     <select
                                         required
-                                        className="w-full mt-1 bg-slate-800 border-slate-700 text-slate-100 rounded-lg p-2.5 text-sm"
+                                        className="w-full mt-1 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg p-2.5 text-sm"
                                         value={createData.operatory_id}
                                         onChange={(e) => setCreateData({ ...createData, operatory_id: e.target.value })}
                                     >
@@ -418,23 +418,23 @@ export default function DetailedCalendar({ auth }) {
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-2 gap-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
-                                    <InputLabel value="Start Time" className="text-slate-300" />
+                                    <InputLabel value="Start Time" className="text-slate-700 dark:text-slate-300" />
                                     <TextInput
                                         type="datetime-local"
                                         required
-                                        className="w-full mt-1 bg-slate-800 border-slate-700 text-slate-100 text-xs"
+                                        className="w-full mt-1 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-xs"
                                         value={createData.start_time}
                                         onChange={(e) => setCreateData({ ...createData, start_time: e.target.value })}
                                     />
                                 </div>
                                 <div>
-                                    <InputLabel value="End Time" className="text-slate-300" />
+                                    <InputLabel value="End Time" className="text-slate-700 dark:text-slate-300" />
                                     <TextInput
                                         type="datetime-local"
                                         required
-                                        className="w-full mt-1 bg-slate-800 border-slate-700 text-slate-100 text-xs"
+                                        className="w-full mt-1 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-xs"
                                         value={createData.end_time}
                                         onChange={(e) => setCreateData({ ...createData, end_time: e.target.value })}
                                     />
@@ -442,21 +442,21 @@ export default function DetailedCalendar({ auth }) {
                             </div>
 
                             <div>
-                                <InputLabel value="Chief Complaint / Procedure" className="text-slate-300" />
+                                <InputLabel value="Chief Complaint / Procedure" className="text-slate-700 dark:text-slate-300" />
                                 <TextInput
                                     type="text"
-                                    className="w-full mt-1 bg-slate-800 border-slate-700 text-slate-100"
+                                    className="w-full mt-1 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100"
                                     placeholder={__("e.g. Toothache / Composite Filling")}
                                     value={createData.chief_complaint}
                                     onChange={(e) => setCreateData({ ...createData, chief_complaint: e.target.value })}
                                 />
                             </div>
 
-                            <div className="flex justify-end space-x-3 pt-4 border-t border-slate-800">
+                            <div className="flex justify-end space-x-3 pt-4 border-t border-slate-200 dark:border-slate-800">
                                 <Button
                                     type="button"
                                     onClick={() => setIsCreateOpen(false)}
-                                    className="bg-slate-800 hover:bg-slate-700 text-slate-300"
+                                    className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300"
                                 >
                                     {__("Cancel")}
                                 </Button>
@@ -475,9 +475,9 @@ export default function DetailedCalendar({ auth }) {
             {/* Appointment Detail & Status Update Modal */}
             {selectedApp && (
                 <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                            <h2 className="text-lg font-bold text-slate-100">{selectedApp.patient_name}</h2>
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+                        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+                            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">{selectedApp.patient_name}</h2>
                             <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${statusBadgeColor(selectedApp.status)}`}>
                                 {selectedApp.status.replace('_', ' ')}
                             </span>
@@ -489,22 +489,22 @@ export default function DetailedCalendar({ auth }) {
                             </div>
                         )}
 
-                        <div className="space-y-2 text-sm text-slate-300">
-                            <p><strong className="text-slate-400">{__("Doctor:")}</strong> {selectedApp.doctor_name}</p>
-                            <p><strong className="text-slate-400">{__("Operatory:")}</strong> {selectedApp.operatory_name}</p>
-                            <p><strong className="text-slate-400">{__("Time:")}</strong> {new Date(selectedApp.start_time).toLocaleString()}</p>
-                            <p><strong className="text-slate-400">{__("Complaint:")}</strong> {selectedApp.chief_complaint || 'N/A'}</p>
+                        <div className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                            <p><strong className="text-slate-500 dark:text-slate-400">{__("Doctor:")}</strong> {selectedApp.doctor_name}</p>
+                            <p><strong className="text-slate-500 dark:text-slate-400">{__("Operatory:")}</strong> {selectedApp.operatory_name}</p>
+                            <p><strong className="text-slate-500 dark:text-slate-400">{__("Time:")}</strong> {new Date(selectedApp.start_time).toLocaleString()}</p>
+                            <p><strong className="text-slate-500 dark:text-slate-400">{__("Complaint:")}</strong> {selectedApp.chief_complaint || 'N/A'}</p>
                         </div>
 
-                        <div className="pt-2 border-t border-slate-800 space-y-2">
-                            <InputLabel value="Update Status" className="text-slate-400 text-xs" />
-                            <div className="grid grid-cols-3 gap-2">
+                        <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                            <InputLabel value="Update Status" className="text-slate-500 dark:text-slate-400 text-xs" />
+                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                                 {statuses.map((st) => (
                                     <button
                                         key={st}
                                         onClick={() => handleStatusChange(selectedApp.id, st)}
                                         className={`px-2 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
-                                            selectedApp.status === st ? 'bg-teal-500 text-slate-950 border-teal-400' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
+                                            selectedApp.status === st ? 'bg-teal-500 text-slate-950 border-teal-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700'
                                         }`}
                                     >
                                         {st.replace('_', ' ')}
@@ -514,7 +514,7 @@ export default function DetailedCalendar({ auth }) {
                         </div>
 
                         <div className="flex justify-end pt-4">
-                            <Button onClick={() => setSelectedApp(null)} className="bg-slate-800 hover:bg-slate-700 text-slate-300">
+                            <Button onClick={() => setSelectedApp(null)} className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300">
                                 {__("Close")}
                             </Button>
                         </div>

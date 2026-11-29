@@ -8,8 +8,8 @@ export default function Card({
 }) {
     return (
         <div
-            className={`rounded-3xl bg-slate-900/70 border border-slate-800 backdrop-blur-xl shadow-xl ${
-                hover ? 'hover:border-teal-500/40 hover:bg-slate-900 transition-all duration-300' : ''
+            className={`rounded-3xl bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 backdrop-blur-xl shadow-xl ${
+                hover ? 'hover:border-teal-500/40 hover:bg-white dark:hover:bg-slate-900 transition-all duration-300' : ''
             } ${className}`}
             {...props}
         >

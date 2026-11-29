@@ -115,7 +115,7 @@ export default function NotificationCenter() {
 
             {/* Notification Popover Dropdown */}
             {isOpen && (
-                <div className="absolute end-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-neutral-200 dark:border-slate-800 shadow-2xl z-50 overflow-hidden">
+                <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:top-auto sm:end-0 sm:mt-2 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-neutral-200 dark:border-slate-800 shadow-2xl z-50 overflow-hidden">
                     <div className="p-4 border-b border-neutral-100 dark:border-slate-800 flex items-center justify-between">
                         <div className="flex items-center space-x-2">
                             <h3 className="font-bold text-neutral-900 dark:text-slate-100">{__("Notifications")}</h3>

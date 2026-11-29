@@ -15,6 +15,14 @@ Route::get('/register', fn () => redirect()->route('filament.admin.auth.login'))
 Route::get('/auth/Register', fn () => redirect()->route('filament.admin.auth.login'));
 Route::get('/auth/Login', fn () => redirect()->route('filament.admin.auth.login'));
 
+Route::post('/logout', function (\Illuminate\Http\Request $request) {
+    \Illuminate\Support\Facades\Auth::guard('web')->logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect()->route('filament.admin.auth.login');
+})->middleware('auth')->name('logout');
+
 // Clinic Onboarding Routes
 Route::middleware('auth')->group(function () {
     Route::get('/onboarding', [OnboardingController::class, 'show'])->name('onboarding');

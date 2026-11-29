@@ -3337,5 +3337,13 @@
     ":age yrs": ":age سنة",
     "Bleeding": "نزيف",
     "Pus (SUP)": "صديد (SUP)",
-    "Plaque": "بلاك"
+    "Plaque": "بلاك",
+    "Log out": "تسجيل الخروج",
+    "Account menu": "قائمة الحساب",
+    "Account": "الحساب",
+    "Close sidebar menu": "إغلاق القائمة الجانبية",
+    "Main navigation": "التنقل الرئيسي",
+    "Welcome back, :name": "مرحبًا بعودتك، :name",
+    "Jump into any module of your clinic.": "انتقل إلى أي قسم في عيادتك.",
+    "Home Portal": "البوابة الرئيسية"
 }

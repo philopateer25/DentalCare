@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-950">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ \App\Services\LanguageHelper::direction() }}" class="h-full bg-slate-950">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>404 - Not Found | {{ config('app.name', 'DentalCare') }}</title>
+    <title>{{ __('404 - Not Found |') }} {{ config('app.name', 'DentalCare') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -16,13 +16,13 @@
         </div>
 
         <div class="space-y-2">
-            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Page Not Found</h1>
-            <p class="text-sm text-slate-400 leading-relaxed">The requested page or resource could not be found.</p>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">{{ __('Page Not Found') }}</h1>
+            <p class="text-sm text-slate-400 leading-relaxed">{{ __('The requested page or resource could not be found.') }}</p>
         </div>
 
         <div class="pt-2">
             <a href="/admin" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm shadow-lg transition-all">
-                Return to Dashboard
+                {{ __('Return to Dashboard') }}
             </a>
         </div>
     </div>

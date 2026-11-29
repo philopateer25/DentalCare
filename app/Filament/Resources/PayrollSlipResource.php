@@ -15,6 +15,8 @@ use Filament\Tables\Table;
 
 class PayrollSlipResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = PayrollSlip::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-credit-card';
@@ -43,14 +45,14 @@ class PayrollSlipResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Pay Period & Employee')
+                Forms\Components\Section::make(__('Pay Period & Employee'))
                     ->schema([
                         Forms\Components\TextInput::make('payslip_number')
                             ->label('Payslip Voucher #')
                             ->default(fn () => 'PAY-' . date('Y') . '-' . date('m') . '-' . str_pad((string) (PayrollSlip::max('id') + 1), 4, '0', STR_PAD_LEFT))
                             ->disabled()
                             ->dehydrated()
-                            ->placeholder('Auto-generated (e.g. PAY-2026-08-0001)'),
+                            ->placeholder(__('Auto-generated (e.g. PAY-2026-08-0001)')),
                         Forms\Components\Select::make('staff_member_id')
                             ->label('Staff Member / Doctor')
                             ->relationship('staffMember', 'first_name', function ($query) {
@@ -98,9 +100,9 @@ class PayrollSlipResource extends Resource
                         Forms\Components\Select::make('pay_period_month')
                             ->label('Pay Month')
                             ->options([
-                                1 => 'January', 2 => 'February', 3 => 'March', 4 => 'April',
-                                5 => 'May', 6 => 'June', 7 => 'July', 8 => 'August',
-                                9 => 'September', 10 => 'October', 11 => 'November', 12 => 'December',
+                                1 => __('January'), 2 => __('February'), 3 => __('March'), 4 => __('April'),
+                                5 => __('May'), 6 => __('June'), 7 => __('July'), 8 => __('August'),
+                                9 => __('September'), 10 => __('October'), 11 => __('November'), 12 => __('December'),
                             ])
                             ->default((int) date('m'))
                             ->required(),
@@ -115,7 +117,7 @@ class PayrollSlipResource extends Resource
                             ->required(),
                     ])->columns(3),
 
-                Forms\Components\Section::make('Earnings & Allowances')
+                Forms\Components\Section::make(__('Earnings & Allowances'))
                     ->schema([
                         Forms\Components\TextInput::make('base_salary')
                             ->label('Base Contract Salary')
@@ -143,7 +145,7 @@ class PayrollSlipResource extends Resource
                             ),
                         Forms\Components\TextInput::make('bonus_amount')
                             ->label('Commissions & Performance Bonus')
-                            ->helperText('Auto-loads doctor procedure commissions or custom bonuses.')
+                            ->helperText(__('Auto-loads doctor procedure commissions or custom bonuses.'))
                             ->numeric()
                             ->prefix(fn () => CurrencyHelper::symbol())
                             ->default(0.00)
@@ -168,7 +170,7 @@ class PayrollSlipResource extends Resource
                             ),
                     ])->columns(4),
 
-                Forms\Components\Section::make('Statutory Deductions & Net Take-Home')
+                Forms\Components\Section::make(__('Statutory Deductions & Net Take-Home'))
                     ->schema([
                         Forms\Components\TextInput::make('tax_deduction')
                             ->label('Tax Withholding')
@@ -213,22 +215,22 @@ class PayrollSlipResource extends Resource
                             ->required(),
                     ])->columns(4),
 
-                Forms\Components\Section::make('Disbursement & Authorization')
+                Forms\Components\Section::make(__('Disbursement & Authorization'))
                     ->schema([
                         Forms\Components\Select::make('payment_method')
                             ->options([
-                                'bank_direct_deposit' => 'Bank Direct Deposit (ACH / IBAN)',
-                                'cheque' => 'Corporate Bank Cheque',
-                                'instapay' => 'InstaPay / Instant Wire',
-                                'cash' => 'Direct Cash Payment',
+                                'bank_direct_deposit' => __('Bank Direct Deposit (ACH / IBAN)'),
+                                'cheque' => __('Corporate Bank Cheque'),
+                                'instapay' => __('InstaPay / Instant Wire'),
+                                'cash' => __('Direct Cash Payment'),
                             ])
                             ->default('bank_direct_deposit')
                             ->required(),
                         Forms\Components\Select::make('status')
                             ->options([
-                                'draft' => 'Draft Calculation',
-                                'approved' => 'Approved by Management',
-                                'disbursed' => 'Disbursed / Paid to Bank',
+                                'draft' => __('Draft Calculation'),
+                                'approved' => __('Approved by Management'),
+                                'disbursed' => __('Disbursed / Paid to Bank'),
                             ])
                             ->default('approved')
                             ->required(),
@@ -281,15 +283,15 @@ class PayrollSlipResource extends Resource
                 Tables\Columns\TextColumn::make('disbursed_at')
                     ->label('Paid Date')
                     ->date()
-                    ->placeholder('Pending')
+                    ->placeholder(__('Pending'))
                     ->sortable(),
             ])
             ->filters([
                 Tables\Filters\SelectFilter::make('status')
                     ->options([
-                        'draft' => 'Draft',
-                        'approved' => 'Approved',
-                        'disbursed' => 'Disbursed',
+                        'draft' => __('Draft'),
+                        'approved' => __('Approved'),
+                        'disbursed' => __('Disbursed'),
                     ]),
             ])
             ->actions([

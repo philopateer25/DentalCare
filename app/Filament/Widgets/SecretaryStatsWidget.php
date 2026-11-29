@@ -36,14 +36,14 @@ class SecretaryStatsWidget extends BaseWidget
             ->count();
 
         return [
-            Stat::make("Today's Cash Safe", CurrencyHelper::format($cashCollected))
-                ->description('Total cash collected today')
+            Stat::make(__("Today's Cash Safe"), CurrencyHelper::format($cashCollected))
+                ->description(__('Total cash collected today'))
                 ->descriptionIcon('heroicon-m-banknotes')
                 ->color('success')
                 ->url(\App\Filament\Resources\PaymentResource::getUrl('index', ['tableFilters[payment_method][value]' => 'cash'])),
 
-            Stat::make('Arriving Lab Orders', $arrivingLabs)
-                ->description('Prosthetics expected today')
+            Stat::make(__('Arriving Lab Orders'), $arrivingLabs)
+                ->description(__('Prosthetics expected today'))
                 ->descriptionIcon('heroicon-m-truck')
                 ->color('warning')
                 ->url(\App\Filament\Resources\LabOrderResource::getUrl('index', ['tableFilters[expected_delivery_at][created_from]' => $today->format('Y-m-d')])),

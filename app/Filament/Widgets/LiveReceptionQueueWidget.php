@@ -33,8 +33,8 @@ class LiveReceptionQueueWidget extends BaseWidget
                     ->whereIn('status', ['booked', 'arrived', 'in_chair', 'completed'])
                     ->orderBy('start_time', 'asc')
             )
-            ->description('Real-time waiting room & chair triage for today')
-            ->emptyStateHeading('No patients in the queue')
+            ->description(__('Real-time waiting room & chair triage for today'))
+            ->emptyStateHeading(__('No patients in the queue'))
             ->emptyStateIcon('heroicon-o-user-group')
             ->paginated([5])
             ->columns([
@@ -69,11 +69,11 @@ class LiveReceptionQueueWidget extends BaseWidget
                     ->form([
                         \Filament\Forms\Components\Select::make('status')
                             ->options([
-                                'booked' => 'Booked',
-                                'arrived' => 'Arrived (Waiting Room)',
-                                'in_chair' => 'In Chair',
-                                'completed' => 'Completed (Checkout)',
-                                'cancelled' => 'Cancelled',
+                                'booked' => __('Booked'),
+                                'arrived' => __('Arrived (Waiting Room)'),
+                                'in_chair' => __('In Chair'),
+                                'completed' => __('Completed (Checkout)'),
+                                'cancelled' => __('Cancelled'),
                             ])
                             ->required()
                             ->default(fn (Appointment $record) => $record->status),
@@ -92,5 +92,10 @@ class LiveReceptionQueueWidget extends BaseWidget
                     ->url(\App\Filament\Resources\AppointmentResource::getUrl('index')),
             ])
             ->paginated(false);
+    }
+
+    protected function getTableHeading(): string
+    {
+        return __(static::$heading);
     }
 }

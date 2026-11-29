@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-950">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ \App\Services\LanguageHelper::direction() }}" class="h-full bg-slate-950">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>403 - Forbidden | {{ config('app.name', 'DentalCare') }}</title>
+    <title>{{ __('403 - Forbidden |') }} {{ config('app.name', 'DentalCare') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -18,19 +18,19 @@
         </div>
 
         <div class="space-y-2">
-            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Access Forbidden</h1>
-            <p class="text-sm text-slate-400 leading-relaxed">You do not have permission to access this page or resource.</p>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">{{ __('Access Forbidden') }}</h1>
+            <p class="text-sm text-slate-400 leading-relaxed">{{ __('You do not have permission to access this page or resource.') }}</p>
         </div>
 
         <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a href="/admin" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm shadow-lg transition-all w-full sm:w-auto">
-                Return to Dashboard
+                {{ __('Return to Dashboard') }}
             </a>
             
             <form method="POST" action="/admin/logout" class="w-full sm:w-auto">
                 @csrf
                 <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm shadow-lg transition-all border border-slate-700 w-full sm:w-auto">
-                    Sign Out
+                    {{ __('Sign Out') }}
                 </button>
             </form>
         </div>

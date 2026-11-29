@@ -80,7 +80,7 @@ DentalCare/
 ### Local Services & Quick Access
 - **Database:** SQLite is pre-configured with WAL mode (`busy_timeout: 5000`). For MySQL, use the provided `docker-compose.yml` (`clinic_db`, `clinic_redis`).
 - **Default Seeded Admin:** `admin@dentalcare.com` / `password`.
-- **Quick Dev Login:** Navigating to `/quick-login` in a browser logs in as the default admin and redirects to the patient dashboard.
+- **No Quick Login:** `/quick-login` was removed for security (password-free admin login). Sign in at `/admin/login` with the seeded admin.
 
 ## References
 - `@AGENTS.md`: Original multi-agent architecture and domain agent specs.

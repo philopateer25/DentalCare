@@ -39,8 +39,8 @@ class WhatsAppPendingRequestsWidget extends BaseWidget
                     ->where('status', 'pending')
                     ->latest()
             )
-            ->description('Booking requests received on WhatsApp')
-            ->emptyStateHeading('No pending WhatsApp requests')
+            ->description(__('Booking requests received on WhatsApp'))
+            ->emptyStateHeading(__('No pending WhatsApp requests'))
             ->emptyStateIcon('heroicon-o-chat-bubble-left-right')
             ->paginated([5])
             ->columns([
@@ -88,7 +88,7 @@ class WhatsAppPendingRequestsWidget extends BaseWidget
 
                                 if (! $openRoomId) {
                                     \Filament\Notifications\Notification::make()
-                                        ->title('All rooms are closed for maintenance at the requested time')
+                                        ->title(__('All rooms are closed for maintenance at the requested time'))
                                         ->body($availability->closureMessage($assessment))
                                         ->danger()
                                         ->send();
@@ -101,7 +101,7 @@ class WhatsAppPendingRequestsWidget extends BaseWidget
                             }
                             if ($warning = $availability->warningMessage($assessment)) {
                                 \Filament\Notifications\Notification::make()
-                                    ->title('Something will be missing in this room')
+                                    ->title(__('Something will be missing in this room'))
                                     ->body($warning)
                                     ->warning()
                                     ->persistent()
@@ -131,7 +131,7 @@ class WhatsAppPendingRequestsWidget extends BaseWidget
                         } catch (\Exception $e) {
                             Log::error('Approval failed', ['error' => $e->getMessage()]);
                             \Filament\Notifications\Notification::make()
-                                ->title('Error Approving')
+                                ->title(__('Error Approving'))
                                 ->danger()
                                 ->send();
                         }
@@ -179,7 +179,12 @@ class WhatsAppPendingRequestsWidget extends BaseWidget
                         SendWhatsAppMessageJob::dispatch('clinic_' . $record->practice_id, $record->patient->phone, $msg);
                     }),
             ])
-            ->emptyStateHeading('No pending requests')
-            ->emptyStateDescription('All caught up!');
+            ->emptyStateHeading(__('No pending requests'))
+            ->emptyStateDescription(__('All caught up!'));
+    }
+
+    protected function getTableHeading(): string
+    {
+        return __(static::$heading);
     }
 }

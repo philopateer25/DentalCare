@@ -9,6 +9,8 @@ use Filament\Facades\Filament;
 
 class WhatsAppSettings extends Page
 {
+    use \App\Filament\Concerns\TranslatesPageLabels;
+
     protected static ?string $navigationIcon = 'heroicon-o-chat-bubble-left-right';
     protected static ?string $navigationGroup = 'Settings';
     protected static string $view = 'filament.pages.whats-app-settings';
@@ -41,9 +43,9 @@ class WhatsAppSettings extends Page
             $this->isConnected = false;
             $this->qrCodeBase64 = null;
             
-            Notification::make()->title('Connection reset successfully. You can now reconnect.')->success()->send();
+            Notification::make()->title(__('Connection reset successfully. You can now reconnect.'))->success()->send();
         } catch (\Exception $e) {
-            Notification::make()->title('Failed to reset')->danger()->send();
+            Notification::make()->title(__('Failed to reset'))->danger()->send();
         }
     }
 
@@ -74,12 +76,12 @@ class WhatsAppSettings extends Page
             ]);
 
             if ($response->successful()) {
-                Notification::make()->title('Webhook registered successfully!')->success()->send();
+                Notification::make()->title(__('Webhook registered successfully!'))->success()->send();
             } else {
-                Notification::make()->title('Failed to register webhook')->body($response->body())->danger()->send();
+                Notification::make()->title(__('Failed to register webhook'))->body($response->body())->danger()->send();
             }
         } catch (\Exception $e) {
-            Notification::make()->title('Error')->body($e->getMessage())->danger()->send();
+            Notification::make()->title(__('Error'))->body($e->getMessage())->danger()->send();
         }
     }
 
@@ -103,7 +105,7 @@ class WhatsAppSettings extends Page
                 // If it exists and is already connected, we don't need a QR code
                 if (isset($stateData['instance']['state']) && $stateData['instance']['state'] === 'open') {
                     $this->isConnected = true;
-                    Notification::make()->title('WhatsApp is already connected!')->success()->send();
+                    Notification::make()->title(__('WhatsApp is already connected!'))->success()->send();
                     return;
                 }
 
@@ -115,13 +117,13 @@ class WhatsAppSettings extends Page
                     $data = $connectResponse->json();
                     if (isset($data['base64'])) {
                         $this->qrCodeBase64 = $data['base64'];
-                        Notification::make()->title('QR Code refreshed. Please scan.')->success()->send();
+                        Notification::make()->title(__('QR Code refreshed. Please scan.'))->success()->send();
                     } else {
-                        Notification::make()->title('No base64 in response')->body(json_encode($data))->warning()->send();
+                        Notification::make()->title(__('No base64 in response'))->body(json_encode($data))->warning()->send();
                     }
                     return;
                 } else {
-                    Notification::make()->title('Failed to get QR code')->body($connectResponse->body())->danger()->send();
+                    Notification::make()->title(__('Failed to get QR code'))->body($connectResponse->body())->danger()->send();
                     return;
                 }
             }
@@ -140,7 +142,7 @@ class WhatsAppSettings extends Page
                 
                 if (isset($data['qrcode']['base64'])) {
                     $this->qrCodeBase64 = $data['qrcode']['base64'];
-                    Notification::make()->title('Instance created. Please scan the QR code.')->success()->send();
+                    Notification::make()->title(__('Instance created. Please scan the QR code.'))->success()->send();
                 } else {
                     // In Evolution API v2, QR code generation is async. Wait a moment and fetch it explicitly.
                     sleep(2);
@@ -149,21 +151,21 @@ class WhatsAppSettings extends Page
                         
                     if ($connectResponse->successful() && isset($connectResponse->json()['base64'])) {
                         $this->qrCodeBase64 = $connectResponse->json()['base64'];
-                        Notification::make()->title('Instance created. Please scan the QR code.')->success()->send();
+                        Notification::make()->title(__('Instance created. Please scan the QR code.'))->success()->send();
                     } else {
-                        Notification::make()->title('Instance created, but QR code is still generating. Click connect again!')->warning()->send();
+                        Notification::make()->title(__('Instance created, but QR code is still generating. Click connect again!'))->warning()->send();
                     }
                 }
             } else {
                 Notification::make()
-                    ->title('Error connecting to Evolution API')
+                    ->title(__('Error connecting to Evolution API'))
                     ->body($response->body())
                     ->danger()
                     ->send();
             }
         } catch (\Exception $e) {
             Notification::make()
-                ->title('Connection Failed')
+                ->title(__('Connection Failed'))
                 ->body($e->getMessage())
                 ->danger()
                 ->send();

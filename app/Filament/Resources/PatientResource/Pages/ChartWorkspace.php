@@ -15,6 +15,8 @@ use Filament\Resources\Pages\Page;
  */
 class ChartWorkspace extends Page
 {
+    use \App\Filament\Concerns\TranslatesPageLabels;
+
     use InteractsWithRecord;
 
     protected static string $resource = PatientResource::class;

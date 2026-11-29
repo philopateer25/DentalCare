@@ -59,9 +59,9 @@ class PrescriptionsRelationManager extends RelationManager
 
                 Forms\Components\Select::make('status')
                     ->options([
-                        'active' => 'Active',
-                        'completed' => 'Completed',
-                        'cancelled' => 'Cancelled',
+                        'active' => __('Active'),
+                        'completed' => __('Completed'),
+                        'cancelled' => __('Cancelled'),
                     ])
                     ->default('active')
                     ->required(),

@@ -20,6 +20,7 @@ import {
     UserCheck,
     Stethoscope
 } from 'lucide-react';
+import { __ } from '../i18n';
 
 export default function DetailedCalendar({ auth }) {
     const [viewMode, setViewMode] = useState('week'); // 'day' | 'week'
@@ -116,7 +117,7 @@ export default function DetailedCalendar({ auth }) {
             }
 
             if (!res.ok) {
-                setCreateError(data.message || 'Error creating appointment');
+                setCreateError(data.message || __("Error creating appointment"));
             } else {
                 setIsCreateOpen(false);
                 setCreateData({
@@ -133,7 +134,7 @@ export default function DetailedCalendar({ auth }) {
                 fetchCalendarData();
             }
         } catch (err) {
-            setCreateError('Server error creating appointment.');
+            setCreateError(__("Server error creating appointment."));
         }
     };
 
@@ -152,13 +153,13 @@ export default function DetailedCalendar({ auth }) {
 
             if (!res.ok) {
                 const data = await res.json();
-                setStatusError(data.message || 'Error updating status');
+                setStatusError(data.message || __("Error updating status"));
             } else {
                 setSelectedApp(null);
                 fetchCalendarData();
             }
         } catch (err) {
-            setStatusError('Failed to update status.');
+            setStatusError(__("Failed to update status."));
         }
     };
 
@@ -181,16 +182,16 @@ export default function DetailedCalendar({ auth }) {
     };
 
     return (
-        <AppLayout title="Appointments Calendar" auth={auth}>
+        <AppLayout title={__("Appointments Calendar")} auth={auth}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
                 {/* Header & Controls */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                            <CalendarIcon className="w-7 h-7 text-teal-500" /> Clinic Appointments Calendar
+                            <CalendarIcon className="w-7 h-7 text-teal-500" /> {__("Clinic Appointments Calendar")}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Manage patient schedules, chairs, and doctor availability
+                            {__("Manage patient schedules, chairs, and doctor availability")}
                         </p>
                     </div>
 
@@ -200,7 +201,7 @@ export default function DetailedCalendar({ auth }) {
                             onClick={() => setIsCreateOpen(true)}
                             className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold flex items-center gap-2 shadow-lg shadow-teal-500/20"
                         >
-                            <Plus className="w-4 h-4" /> Book Appointment
+                            <Plus className="w-4 h-4" /> {__("Book Appointment")}
                         </Button>
                     </div>
                 </div>
@@ -225,7 +226,7 @@ export default function DetailedCalendar({ auth }) {
                                     onClick={() => setCurrentDate(new Date())}
                                     className="px-3 py-1 text-xs font-semibold text-teal-400 hover:underline"
                                 >
-                                    Today
+                                    {__("Today")}
                                 </button>
                                 <button
                                     onClick={() => {
@@ -250,7 +251,7 @@ export default function DetailedCalendar({ auth }) {
                                         viewMode === 'day' ? 'bg-teal-500 text-slate-950' : 'text-slate-400 hover:text-slate-200'
                                     }`}
                                 >
-                                    Day
+                                    {__("Day")}
                                 </button>
                                 <button
                                     onClick={() => setViewMode('week')}
@@ -258,7 +259,7 @@ export default function DetailedCalendar({ auth }) {
                                         viewMode === 'week' ? 'bg-teal-500 text-slate-950' : 'text-slate-400 hover:text-slate-200'
                                     }`}
                                 >
-                                    Week
+                                    {__("Week")}
                                 </button>
                             </div>
                         </div>
@@ -270,7 +271,7 @@ export default function DetailedCalendar({ auth }) {
                                 value={selectedDoctor}
                                 onChange={(e) => setSelectedDoctor(e.target.value)}
                             >
-                                <option value="">All Doctors</option>
+                                <option value="">{__("All Doctors")}</option>
                                 {doctors.map((doc) => (
                                     <option key={doc.id} value={doc.id}>{doc.name}</option>
                                 ))}
@@ -281,7 +282,7 @@ export default function DetailedCalendar({ auth }) {
                                 value={selectedOperatory}
                                 onChange={(e) => setSelectedOperatory(e.target.value)}
                             >
-                                <option value="">All Operatories / Chairs</option>
+                                <option value="">{__("All Operatories / Chairs")}</option>
                                 {operatories.map((op) => (
                                     <option key={op.id} value={op.id}>{op.name}</option>
                                 ))}
@@ -292,7 +293,7 @@ export default function DetailedCalendar({ auth }) {
                                 value={selectedStatus}
                                 onChange={(e) => setSelectedStatus(e.target.value)}
                             >
-                                <option value="">All Statuses</option>
+                                <option value="">{__("All Statuses")}</option>
                                 {statuses.map((st) => (
                                     <option key={st} value={st}>{st.replace('_', ' ')}</option>
                                 ))}
@@ -304,13 +305,13 @@ export default function DetailedCalendar({ auth }) {
                 {/* Calendar Grid View */}
                 <Card className="bg-slate-900 border-slate-800 p-6 overflow-x-auto shadow-2xl">
                     {loading ? (
-                        <div className="p-12 text-center text-slate-400">Loading appointments...</div>
+                        <div className="p-12 text-center text-slate-400">{__("Loading appointments...")}</div>
                     ) : (
                         <div className="space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                 {appointments.length === 0 ? (
                                     <div className="col-span-full p-12 text-center text-slate-500">
-                                        No appointments scheduled for selected criteria.
+                                        {__("No appointments scheduled for selected criteria.")}
                                     </div>
                                 ) : (
                                     appointments.map((app) => (
@@ -330,7 +331,7 @@ export default function DetailedCalendar({ auth }) {
 
                                             <div>
                                                 <h3 className="font-bold text-slate-100 text-sm truncate">{app.patient_name}</h3>
-                                                <p className="text-xs text-slate-400 truncate">{app.procedure_name || app.chief_complaint || 'General Consultation'}</p>
+                                                <p className="text-xs text-slate-400 truncate">{app.procedure_name || app.chief_complaint || __("General Consultation")}</p>
                                             </div>
 
                                             <div className="text-xs space-y-1 text-slate-400 pt-2 border-t border-slate-700/60">
@@ -362,7 +363,7 @@ export default function DetailedCalendar({ auth }) {
             {isCreateOpen && (
                 <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
                     <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
-                        <h2 className="text-xl font-bold text-slate-100 border-b border-slate-800 pb-3">Book New Appointment</h2>
+                        <h2 className="text-xl font-bold text-slate-100 border-b border-slate-800 pb-3">{__("Book New Appointment")}</h2>
 
                         {createError && (
                             <div className="p-3 bg-rose-500/20 border border-rose-500 text-rose-300 rounded-lg text-xs flex items-center gap-2">
@@ -379,7 +380,7 @@ export default function DetailedCalendar({ auth }) {
                                     value={createData.patient_id}
                                     onChange={(e) => setCreateData({ ...createData, patient_id: e.target.value })}
                                 >
-                                    <option value="">Select Patient</option>
+                                    <option value="">{__("Select Patient")}</option>
                                     {patients.map((p) => (
                                         <option key={p.id} value={p.id}>{p.first_name} {p.last_name} ({p.phone})</option>
                                     ))}
@@ -395,7 +396,7 @@ export default function DetailedCalendar({ auth }) {
                                         value={createData.doctor_id}
                                         onChange={(e) => setCreateData({ ...createData, doctor_id: e.target.value })}
                                     >
-                                        <option value="">Select Doctor</option>
+                                        <option value="">{__("Select Doctor")}</option>
                                         {doctors.map((d) => (
                                             <option key={d.id} value={d.id}>{d.name}</option>
                                         ))}
@@ -409,7 +410,7 @@ export default function DetailedCalendar({ auth }) {
                                         value={createData.operatory_id}
                                         onChange={(e) => setCreateData({ ...createData, operatory_id: e.target.value })}
                                     >
-                                        <option value="">Select Operatory</option>
+                                        <option value="">{__("Select Operatory")}</option>
                                         {operatories.map((op) => (
                                             <option key={op.id} value={op.id}>{op.name}</option>
                                         ))}
@@ -445,7 +446,7 @@ export default function DetailedCalendar({ auth }) {
                                 <TextInput
                                     type="text"
                                     className="w-full mt-1 bg-slate-800 border-slate-700 text-slate-100"
-                                    placeholder="e.g. Toothache / Composite Filling"
+                                    placeholder={__("e.g. Toothache / Composite Filling")}
                                     value={createData.chief_complaint}
                                     onChange={(e) => setCreateData({ ...createData, chief_complaint: e.target.value })}
                                 />
@@ -457,13 +458,13 @@ export default function DetailedCalendar({ auth }) {
                                     onClick={() => setIsCreateOpen(false)}
                                     className="bg-slate-800 hover:bg-slate-700 text-slate-300"
                                 >
-                                    Cancel
+                                    {__("Cancel")}
                                 </Button>
                                 <Button
                                     type="submit"
                                     className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold"
                                 >
-                                    Book Appointment
+                                    {__("Book Appointment")}
                                 </Button>
                             </div>
                         </form>
@@ -489,10 +490,10 @@ export default function DetailedCalendar({ auth }) {
                         )}
 
                         <div className="space-y-2 text-sm text-slate-300">
-                            <p><strong className="text-slate-400">Doctor:</strong> {selectedApp.doctor_name}</p>
-                            <p><strong className="text-slate-400">Operatory:</strong> {selectedApp.operatory_name}</p>
-                            <p><strong className="text-slate-400">Time:</strong> {new Date(selectedApp.start_time).toLocaleString()}</p>
-                            <p><strong className="text-slate-400">Complaint:</strong> {selectedApp.chief_complaint || 'N/A'}</p>
+                            <p><strong className="text-slate-400">{__("Doctor:")}</strong> {selectedApp.doctor_name}</p>
+                            <p><strong className="text-slate-400">{__("Operatory:")}</strong> {selectedApp.operatory_name}</p>
+                            <p><strong className="text-slate-400">{__("Time:")}</strong> {new Date(selectedApp.start_time).toLocaleString()}</p>
+                            <p><strong className="text-slate-400">{__("Complaint:")}</strong> {selectedApp.chief_complaint || 'N/A'}</p>
                         </div>
 
                         <div className="pt-2 border-t border-slate-800 space-y-2">
@@ -514,7 +515,7 @@ export default function DetailedCalendar({ auth }) {
 
                         <div className="flex justify-end pt-4">
                             <Button onClick={() => setSelectedApp(null)} className="bg-slate-800 hover:bg-slate-700 text-slate-300">
-                                Close
+                                {__("Close")}
                             </Button>
                         </div>
                     </div>

@@ -34,11 +34,11 @@ class PatientSnapshot
     {
         $alerts = collect(self::ALERTS)
             ->filter(fn ($meta, $field) => $history && $history->{$field})
-            ->map(fn ($meta) => ['label' => $meta[0], 'tone' => $meta[1]])
+            ->map(fn ($meta) => ['label' => __($meta[0]), 'tone' => $meta[1]])
             ->values();
 
         if ($history?->pregnancy_trimester) {
-            $alerts->push(['label' => 'Pregnant ('.$history->pregnancy_trimester.')', 'tone' => 'warning']);
+            $alerts->push(['label' => __('Pregnant (:trimester)', ['trimester' => __($history->pregnancy_trimester)]), 'tone' => 'warning']);
         }
 
         return $alerts;

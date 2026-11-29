@@ -39,34 +39,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('Welcome/Welcome');
-})->name('home');
+Route::get('/', \App\Http\Controllers\WelcomeController::class)
+    ->middleware(\App\Http\Middleware\ContentSecurityPolicy::class)
+    ->name('home');
 
 Route::get('/login', fn () => redirect()->route('filament.admin.auth.login'))->name('login');
-// Developer shortcuts ONLY. /quick-login signs anyone in as an admin without a
-// password, so it must never exist on a clinic install (APP_ENV=production).
-if (app()->environment('local')) {
-    Route::get('/register', fn () => redirect('/quick-login'));
-    Route::get('/auth/Register', fn () => redirect('/quick-login'));
-    Route::get('/auth/Login', fn () => redirect('/quick-login'));
-
-    Route::get('/quick-login', function (Request $request) {
-        $user = User::where('email', 'admin@clinic.com')->first()
-            ?? User::where('email', 'doctor@dentalcare.com')->first()
-            ?? User::first();
-        auth()->login($user);
-        $request->session()->regenerate();
-
-        $redirect = $request->query('redirect', '/admin/1/patients/1');
-
-        return redirect($redirect);
-    })->name('quick-login');
-} else {
-    Route::get('/register', fn () => redirect()->route('filament.admin.auth.login'));
-    Route::get('/auth/Register', fn () => redirect()->route('filament.admin.auth.login'));
-    Route::get('/auth/Login', fn () => redirect()->route('filament.admin.auth.login'));
-}
+Route::get('/register', fn () => redirect()->route('filament.admin.auth.login'));
+Route::get('/auth/Register', fn () => redirect()->route('filament.admin.auth.login'));
+Route::get('/auth/Login', fn () => redirect()->route('filament.admin.auth.login'));
 
 // Clinic Onboarding Routes
 Route::middleware('auth')->group(function () {

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Clock, DoorClosed, ExternalLink, FileText, MessageCircle, Pencil, Phone, Stethoscope, User, X } from 'lucide-react';
 import { STATUS_META, TRANSITION_LABELS, formatTime } from './utils';
+import { __ } from '../../i18n';
 
 export default function EventDrawer({ event, config, wire, onClose, onChanged }) {
     const p = event.extendedProps;
@@ -26,18 +27,18 @@ export default function EventDrawer({ event, config, wire, onClose, onChanged })
 
     return (
         <div className="dc-overlay dc-overlay-drawer" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-            <aside className="dc-drawer" role="dialog" aria-modal="true" aria-label="Appointment details">
+            <aside className="dc-drawer" role="dialog" aria-modal="true" aria-label={__("Appointment details")}>
                 <div className="dc-drawer-head" style={{ '--c': meta.color }}>
                     <span className="dc-status" style={{ '--c': meta.color }}>{meta.label}</span>
-                    <button type="button" className="dc-icon-btn" aria-label="Close" onClick={onClose}><X size={18} /></button>
+                    <button type="button" className="dc-icon-btn" aria-label={__("Close")} onClick={onClose}><X size={18} /></button>
                 </div>
 
                 <h3 className="dc-drawer-title">{p.patientName || event.title}</h3>
-                {p.fileNumber && <p className="dc-muted">File {p.fileNumber}</p>}
+                {p.fileNumber && <p className="dc-muted">{__("File")} {p.fileNumber}</p>}
 
                 <dl className="dc-details">
                     <div><dt><Clock size={15} /></dt><dd>{formatTime(event.start, true)} – {formatTime(event.end)}</dd></div>
-                    <div><dt><DoorClosed size={15} /></dt><dd>{p.operatoryName || 'Unassigned room'}</dd></div>
+                    <div><dt><DoorClosed size={15} /></dt><dd>{p.operatoryName || __("Unassigned room")}</dd></div>
                     <div><dt><Stethoscope size={15} /></dt><dd>{p.doctorName}</dd></div>
                     {p.phone && <div><dt><Phone size={15} /></dt><dd><a href={`tel:${p.phone}`}>{p.phone}</a></dd></div>}
                     {(p.procedure || p.complaint) && <div><dt><FileText size={15} /></dt><dd>{p.procedure || p.complaint}</dd></div>}
@@ -46,7 +47,7 @@ export default function EventDrawer({ event, config, wire, onClose, onChanged })
 
                 {canManage && next.length > 0 && (
                     <div className="dc-drawer-section">
-                        <span className="dc-label">Update status</span>
+                        <span className="dc-label">{__("Update status")}</span>
                         <div className="dc-transition-grid">
                             {next.map((s) => (
                                 <button
@@ -66,21 +67,21 @@ export default function EventDrawer({ event, config, wire, onClose, onChanged })
 
                 <div className="dc-drawer-links">
                     <a className="dc-btn dc-btn-ghost" href={url(config.urls.patientView, p.patientId)}>
-                        <User size={16} /> Open patient <ExternalLink size={13} />
+                        <User size={16} /> {__("Open patient")} <ExternalLink size={13} />
                     </a>
                     {p.whatsapp?.confirm && (
                         <a className="dc-btn dc-btn-ghost" href={p.whatsapp.confirm} target="_blank" rel="noopener noreferrer">
-                            <MessageCircle size={16} /> WhatsApp confirmation
+                            <MessageCircle size={16} /> {__("WhatsApp confirmation")}
                         </a>
                     )}
                     {p.whatsapp?.remind && (
                         <a className="dc-btn dc-btn-ghost" href={p.whatsapp.remind} target="_blank" rel="noopener noreferrer">
-                            <MessageCircle size={16} /> WhatsApp reminder
+                            <MessageCircle size={16} /> {__("WhatsApp reminder")}
                         </a>
                     )}
                     {canManage && (
                         <a className="dc-btn dc-btn-ghost" href={url(config.urls.appointmentEdit, p.appointmentId)}>
-                            <Pencil size={16} /> Edit appointment
+                            <Pencil size={16} /> {__("Edit appointment")}
                         </a>
                     )}
                 </div>

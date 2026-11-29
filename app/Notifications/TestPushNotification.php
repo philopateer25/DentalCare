@@ -19,9 +19,9 @@ class TestPushNotification extends Notification
     public function toWebPush($notifiable, $notification)
     {
         return (new WebPushMessage)
-            ->title('Test Notification')
+            ->title(__('Test Notification'))
             ->icon('/images/icon-512x512.png') // We'll create the manifest icons in Step 2
-            ->body('This is a test web push notification from Filament!')
+            ->body(__('This is a test web push notification from Filament!'))
             ->action('View App', 'view_app');
     }
 }

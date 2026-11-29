@@ -19,6 +19,8 @@ use Illuminate\Database\Eloquent\Builder;
 
 class InvoiceResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = Invoice::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-document-currency-dollar';
@@ -47,14 +49,14 @@ class InvoiceResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Invoice Header & Patient Account')
+                Forms\Components\Section::make(__('Invoice Header & Patient Account'))
                     ->schema([
                         Forms\Components\TextInput::make('invoice_number')
                             ->label('Invoice #')
                             ->default(fn () => 'INV-' . date('Y') . '-' . str_pad((string) (Invoice::max('id') + 1), 5, '0', STR_PAD_LEFT))
                             ->disabled()
                             ->dehydrated()
-                            ->placeholder('Auto-generated (e.g. INV-2026-00001)'),
+                            ->placeholder(__('Auto-generated (e.g. INV-2026-00001)')),
                         Forms\Components\Select::make('patient_id')
                             ->label('Patient')
                             ->relationship('patient', 'first_name', fn ($query) => $query->where('practice_id', \Filament\Facades\Filament::getTenant()?->id))
@@ -77,17 +79,17 @@ class InvoiceResource extends Resource
                         Forms\Components\Select::make('status')
                             ->label('Payment Status')
                             ->options([
-                                'unpaid' => 'Unpaid',
-                                'partially_paid' => 'Partially Paid',
-                                'paid' => 'Fully Paid (Settled)',
-                                'overdue' => 'Overdue (Past Due)',
-                                'cancelled' => 'Cancelled / Void',
+                                'unpaid' => __('Unpaid'),
+                                'partially_paid' => __('Partially Paid'),
+                                'paid' => __('Fully Paid (Settled)'),
+                                'overdue' => __('Overdue (Past Due)'),
+                                'cancelled' => __('Cancelled / Void'),
                             ])
                             ->default('unpaid')
                             ->required(),
                     ])->columns(3),
 
-                Forms\Components\Section::make('Financial Ledger & Cost Breakdown')
+                Forms\Components\Section::make(__('Financial Ledger & Cost Breakdown'))
                     ->schema([
                         Forms\Components\TextInput::make('subtotal')
                             ->label('Subtotal')
@@ -177,7 +179,7 @@ class InvoiceResource extends Resource
                             ->default(0.00),
                     ])->columns(3),
 
-                Forms\Components\Section::make('Terms, Conditions & Internal Notes')
+                Forms\Components\Section::make(__('Terms, Conditions & Internal Notes'))
                     ->schema([
                         Forms\Components\Textarea::make('terms_and_conditions')
                             ->label('Payment Terms & Policy')
@@ -248,11 +250,11 @@ class InvoiceResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('status')
                     ->options([
-                        'unpaid' => 'Unpaid',
-                        'partially_paid' => 'Partially Paid',
-                        'paid' => 'Fully Paid',
-                        'overdue' => 'Overdue',
-                        'cancelled' => 'Cancelled',
+                        'unpaid' => __('Unpaid'),
+                        'partially_paid' => __('Partially Paid'),
+                        'paid' => __('Fully Paid'),
+                        'overdue' => __('Overdue'),
+                        'cancelled' => __('Cancelled'),
                     ]),
                 Tables\Filters\Filter::make('unsettled')
                     ->label('Outstanding Balances (A/R > $0)')

@@ -14,6 +14,11 @@
 
     Never runs `docker compose down -v`: -v would delete the clinic's database.
 #>
+param(
+    [string]$InstallDir,
+    [string]$EnrollmentCode,
+    [string]$TailscaleAuthKey = $env:DENTALCARE_TS_AUTHKEY
+)
 
 $ErrorActionPreference = 'Stop'
 

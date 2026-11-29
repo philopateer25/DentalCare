@@ -17,6 +17,7 @@ import {
     Building2,
     ShieldAlert
 } from 'lucide-react';
+import { __ } from '../i18n';
 
 export default function ClinicSupport({ auth }) {
     const [tickets, setTickets] = useState([]);
@@ -76,7 +77,7 @@ export default function ClinicSupport({ auth }) {
 
             const data = await res.json();
             if (!res.ok) {
-                setCreateError(data.message || 'Validation error');
+                setCreateError(data.message || __("Validation error"));
             } else {
                 setIsCreateOpen(false);
                 setSubject('');
@@ -84,7 +85,7 @@ export default function ClinicSupport({ auth }) {
                 fetchTickets();
             }
         } catch (err) {
-            setCreateError('Failed to submit support ticket.');
+            setCreateError(__("Failed to submit support ticket."));
         }
     };
 
@@ -106,14 +107,14 @@ export default function ClinicSupport({ auth }) {
 
             const data = await res.json();
             if (!res.ok) {
-                setReplyError(data.message || 'Error sending reply');
+                setReplyError(data.message || __("Error sending reply"));
             } else {
                 setReplyMessage('');
                 setSelectedTicket(data.ticket);
                 fetchTickets();
             }
         } catch (err) {
-            setReplyError('Failed to send reply.');
+            setReplyError(__("Failed to send reply."));
         }
     };
 
@@ -129,16 +130,16 @@ export default function ClinicSupport({ auth }) {
     };
 
     return (
-        <AppLayout title="Clinic Helpdesk & Support" auth={auth}>
+        <AppLayout title={__("Clinic Helpdesk & Support")} auth={auth}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
                 {/* Header */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                            <LifeBuoy className="w-7 h-7 text-teal-500" /> DentalCare SaaS Helpdesk & Support
+                            <LifeBuoy className="w-7 h-7 text-teal-500" /> {__("DentalCare SaaS Helpdesk & Support")}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Submit support requests, report technical issues, or contact system assistance
+                            {__("Submit support requests, report technical issues, or contact system assistance")}
                         </p>
                     </div>
 
@@ -146,7 +147,7 @@ export default function ClinicSupport({ auth }) {
                         onClick={() => setIsCreateOpen(true)}
                         className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold flex items-center gap-2 shadow-lg shadow-teal-500/20"
                     >
-                        <Plus className="w-4 h-4" /> Create Support Ticket
+                        <Plus className="w-4 h-4" /> {__("Create Support Ticket")}
                     </Button>
                 </div>
 
@@ -158,12 +159,12 @@ export default function ClinicSupport({ auth }) {
                             value={selectedStatus}
                             onChange={(e) => setSelectedStatus(e.target.value)}
                         >
-                            <option value="">All Statuses</option>
-                            <option value="open">Open</option>
-                            <option value="in_progress">In Progress</option>
-                            <option value="waiting">Waiting on Customer</option>
-                            <option value="resolved">Resolved</option>
-                            <option value="closed">Closed</option>
+                            <option value="">{__("All Statuses")}</option>
+                            <option value="open">{__("Open")}</option>
+                            <option value="in_progress">{__("In Progress")}</option>
+                            <option value="waiting">{__("Waiting on Customer")}</option>
+                            <option value="resolved">{__("Resolved")}</option>
+                            <option value="closed">{__("Closed")}</option>
                         </select>
 
                         <select
@@ -171,11 +172,11 @@ export default function ClinicSupport({ auth }) {
                             value={selectedPriority}
                             onChange={(e) => setSelectedPriority(e.target.value)}
                         >
-                            <option value="">All Priorities</option>
-                            <option value="low">Low</option>
-                            <option value="medium">Medium</option>
-                            <option value="high">High</option>
-                            <option value="urgent">Urgent</option>
+                            <option value="">{__("All Priorities")}</option>
+                            <option value="low">{__("Low")}</option>
+                            <option value="medium">{__("Medium")}</option>
+                            <option value="high">{__("High")}</option>
+                            <option value="urgent">{__("Urgent")}</option>
                         </select>
                     </div>
                 </Card>
@@ -183,10 +184,10 @@ export default function ClinicSupport({ auth }) {
                 {/* Tickets Table / List */}
                 <Card className="bg-slate-900 border-slate-800 p-6">
                     {loading ? (
-                        <div className="p-12 text-center text-slate-400">Loading support tickets...</div>
+                        <div className="p-12 text-center text-slate-400">{__("Loading support tickets...")}</div>
                     ) : tickets.length === 0 ? (
                         <div className="p-12 text-center text-slate-500">
-                            No support tickets found. Click "Create Support Ticket" to submit a request.
+                            {__("No support tickets found. Click \"Create Support Ticket\" to submit a request.")}
                         </div>
                     ) : (
                         <div className="space-y-3">
@@ -212,7 +213,7 @@ export default function ClinicSupport({ auth }) {
                                         <p className="text-xs text-slate-400 line-clamp-1">{t.message}</p>
                                     </div>
 
-                                    <div className="text-right text-xs text-slate-500">
+                                    <div className="text-end text-xs text-slate-500">
                                         <span>{new Date(t.created_at).toLocaleDateString()}</span>
                                     </div>
                                 </div>
@@ -226,7 +227,7 @@ export default function ClinicSupport({ auth }) {
             {isCreateOpen && (
                 <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
                     <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
-                        <h2 className="text-xl font-bold text-slate-100 border-b border-slate-800 pb-3">Create Support Request</h2>
+                        <h2 className="text-xl font-bold text-slate-100 border-b border-slate-800 pb-3">{__("Create Support Request")}</h2>
 
                         {createError && (
                             <div className="p-3 bg-rose-500/20 border border-rose-500 text-rose-300 rounded-lg text-xs">
@@ -241,7 +242,7 @@ export default function ClinicSupport({ auth }) {
                                     type="text"
                                     required
                                     className="w-full mt-1 bg-slate-800 border-slate-700 text-slate-100"
-                                    placeholder="Brief summary of issue"
+                                    placeholder={__("Brief summary of issue")}
                                     value={subject}
                                     onChange={(e) => setSubject(e.target.value)}
                                 />
@@ -254,10 +255,10 @@ export default function ClinicSupport({ auth }) {
                                     value={priority}
                                     onChange={(e) => setPriority(e.target.value)}
                                 >
-                                    <option value="low">Low</option>
-                                    <option value="medium">Medium</option>
-                                    <option value="high">High</option>
-                                    <option value="urgent">Urgent</option>
+                                    <option value="low">{__("Low")}</option>
+                                    <option value="medium">{__("Medium")}</option>
+                                    <option value="high">{__("High")}</option>
+                                    <option value="urgent">{__("Urgent")}</option>
                                 </select>
                             </div>
 
@@ -267,7 +268,7 @@ export default function ClinicSupport({ auth }) {
                                     required
                                     rows={4}
                                     className="w-full mt-1 bg-slate-800 border-slate-700 text-slate-100 rounded-lg p-3 text-sm"
-                                    placeholder="Describe the issue, error messages, or assistance required..."
+                                    placeholder={__("Describe the issue, error messages, or assistance required...")}
                                     value={message}
                                     onChange={(e) => setMessage(e.target.value)}
                                 />
@@ -275,10 +276,10 @@ export default function ClinicSupport({ auth }) {
 
                             <div className="flex justify-end space-x-3 pt-4 border-t border-slate-800">
                                 <Button type="button" onClick={() => setIsCreateOpen(false)} className="bg-slate-800 hover:bg-slate-700 text-slate-300">
-                                    Cancel
+                                    {__("Cancel")}
                                 </Button>
                                 <Button type="submit" className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold">
-                                    Submit Ticket
+                                    {__("Submit Ticket")}
                                 </Button>
                             </div>
                         </form>
@@ -301,11 +302,11 @@ export default function ClinicSupport({ auth }) {
                         </div>
 
                         {/* Messages Thread */}
-                        <div className="flex-1 overflow-y-auto space-y-3 pr-2">
+                        <div className="flex-1 overflow-y-auto space-y-3 pe-2">
                             {/* Original Ticket Message */}
                             <div className="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
                                 <div className="flex justify-between text-xs text-slate-400">
-                                    <span className="font-bold text-slate-200">{selectedTicket.creator?.name || 'Staff'}</span>
+                                    <span className="font-bold text-slate-200">{selectedTicket.creator?.name || __("Staff")}</span>
                                     <span>{new Date(selectedTicket.created_at).toLocaleString()}</span>
                                 </div>
                                 <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-wrap">{selectedTicket.message}</p>
@@ -316,12 +317,12 @@ export default function ClinicSupport({ auth }) {
                                 <div
                                     key={r.id}
                                     className={`p-4 rounded-xl border space-y-2 ${
-                                        r.is_staff_reply ? 'bg-teal-500/10 border-teal-500/30 ml-4' : 'bg-slate-800/80 border-slate-700'
+                                        r.is_staff_reply ? 'bg-teal-500/10 border-teal-500/30 ms-4' : 'bg-slate-800/80 border-slate-700'
                                     }`}
                                 >
                                     <div className="flex justify-between text-xs text-slate-400">
                                         <span className="font-bold text-teal-400">
-                                            {r.user?.name || 'User'} {r.is_staff_reply ? '(DentalCare Support Team)' : ''}
+                                            {r.user?.name || __("User")} {r.is_staff_reply ? __("(DentalCare Support Team)") : ''}
                                         </span>
                                         <span>{new Date(r.created_at).toLocaleString()}</span>
                                     </div>
@@ -340,16 +341,16 @@ export default function ClinicSupport({ auth }) {
                                 required
                                 rows={2}
                                 className="w-full bg-slate-800 border-slate-700 text-slate-100 rounded-xl p-3 text-xs"
-                                placeholder="Write a reply..."
+                                placeholder={__("Write a reply...")}
                                 value={replyMessage}
                                 onChange={(e) => setReplyMessage(e.target.value)}
                             />
                             <div className="flex justify-between items-center">
                                 <Button type="button" onClick={() => setSelectedTicket(null)} className="bg-slate-800 text-slate-300">
-                                    Close
+                                    {__("Close")}
                                 </Button>
                                 <Button type="submit" className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold flex items-center gap-1.5">
-                                    <Send className="w-3.5 h-3.5" /> Send Reply
+                                    <Send className="w-3.5 h-3.5" /> {__("Send Reply")}
                                 </Button>
                             </div>
                         </form>

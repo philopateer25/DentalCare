@@ -18,6 +18,8 @@ use Filament\Tables\Table;
 
 class PaymentResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = Payment::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-banknotes';
@@ -46,7 +48,7 @@ class PaymentResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Payment Collection Details')
+                Forms\Components\Section::make(__('Payment Collection Details'))
                     ->schema([
                         Forms\Components\Select::make('invoice_id')
                             ->label('Target Invoice')
@@ -77,18 +79,18 @@ class PaymentResource extends Resource
                         Forms\Components\Select::make('payment_method')
                             ->label('Payment Method')
                             ->options([
-                                'cash' => 'Cash',
-                                'card_pos' => 'Credit / Debit Card (POS Machine)',
-                                'instapay' => 'InstaPay / Instant Bank Wire',
-                                'bank_transfer' => 'Bank Transfer / ACH',
-                                'insurance_tpa' => 'Insurance / TPA Direct Reimbursement',
+                                'cash' => __('Cash'),
+                                'card_pos' => __('Credit / Debit Card (POS Machine)'),
+                                'instapay' => __('InstaPay / Instant Bank Wire'),
+                                'bank_transfer' => __('Bank Transfer / ACH'),
+                                'insurance_tpa' => __('Insurance / TPA Direct Reimbursement'),
                             ])
                             ->default('cash')
                             ->required(),
                         Forms\Components\TextInput::make('transaction_reference')
                             ->label('POS Auth Code / Transaction Ref / Check #')
                             ->default(fn () => 'PAY-' . date('Ymd') . '-' . str_pad((string) (Payment::max('id') + 1), 4, '0', STR_PAD_LEFT))
-                            ->placeholder('Auto-generated (e.g. PAY-20260901-0001)'),
+                            ->placeholder(__('Auto-generated (e.g. PAY-20260901-0001)')),
                         Forms\Components\DateTimePicker::make('paid_at')
                             ->label('Payment Received Date & Time')
                             ->default(now())
@@ -156,16 +158,16 @@ class PaymentResource extends Resource
                 Tables\Columns\TextColumn::make('loggedBy.name')
                     ->label('Logged By')
                     ->searchable()
-                    ->placeholder('System'),
+                    ->placeholder(__('System')),
             ])
             ->filters([
                 Tables\Filters\SelectFilter::make('payment_method')
                     ->options([
-                        'cash' => 'Cash',
-                        'card_pos' => 'Credit / Debit Card (POS)',
-                        'instapay' => 'InstaPay',
-                        'bank_transfer' => 'Bank Transfer',
-                        'insurance_tpa' => 'Insurance / TPA',
+                        'cash' => __('Cash'),
+                        'card_pos' => __('Credit / Debit Card (POS)'),
+                        'instapay' => __('InstaPay'),
+                        'bank_transfer' => __('Bank Transfer'),
+                        'insurance_tpa' => __('Insurance / TPA'),
                     ]),
                 Tables\Filters\Filter::make('mtd')
                     ->label('This Month (MTD)')

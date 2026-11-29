@@ -39,7 +39,7 @@ class ProcedureCompletedNotification extends Notification
             'procedure_name' => $procedureName,
             'practice_id' => $practiceId,
             'patient_name' => $patientName,
-            'title' => 'Procedure Completed',
+            'title' => __('Procedure Completed'),
             'message' => $msg,
             'dedup_key' => "procedure_completed_{$this->procedure->id}",
         ];

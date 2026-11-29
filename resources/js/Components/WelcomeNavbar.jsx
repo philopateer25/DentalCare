@@ -5,6 +5,7 @@ import Button from './Button';
 import Badge from './Badge';
 import LanguageSelector from './LanguageSelector';
 import { useLocale } from '../Contexts/LocaleContext';
+import { __ } from '../i18n';
 
 export default function WelcomeNavbar({ auth, appName = 'DentalCare', onMenuClick }) {
     const { t } = useLocale();
@@ -19,7 +20,7 @@ export default function WelcomeNavbar({ auth, appName = 'DentalCare', onMenuClic
                             type="button"
                             onClick={onMenuClick}
                             className="lg:hidden p-2 rounded-xl text-neutral-600 dark:text-slate-300 hover:bg-neutral-100 dark:hover:bg-slate-800"
-                            aria-label="Open sidebar menu"
+                            aria-label={__("Open sidebar menu")}
                         >
                             <Menu className="w-5 h-5" />
                         </button>

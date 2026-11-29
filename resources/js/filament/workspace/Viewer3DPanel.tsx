@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useProgress } from '@react-three/drei';
 import Dental3DViewer, { ArchMode, CameraPreset } from '../../Components/Dental3D/Dental3DViewer';
+import { __ } from '../../i18n';
 
 /** 3D viewer + loading progress. Lazy-loaded so three.js is only fetched when the 3D view is used. */
 export default function Viewer3DPanel(props: {
@@ -39,7 +40,7 @@ export default function Viewer3DPanel(props: {
       />
       {active && (
         <div className="pointer-events-none absolute inset-x-0 bottom-20 mx-auto w-56 rounded-lg bg-slate-900/90 p-2 text-center text-xs text-slate-200 shadow-lg">
-          Loading 3D model… {Math.round(progress)}%
+          {__("Loading 3D model…")} {Math.round(progress)}%
           <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-700">
             <div className="h-full bg-brand-teal transition-all" style={{ width: `${progress}%` }} />
           </div>

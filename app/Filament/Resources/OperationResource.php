@@ -18,6 +18,8 @@ use App\Filament\Resources\OperationResource\Tables\OperationTable;
 
 class OperationResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = \App\Models\Appointment::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-scissors';

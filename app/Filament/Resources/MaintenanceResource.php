@@ -23,6 +23,8 @@ use Illuminate\Support\HtmlString;
 
 class MaintenanceResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = MaintenanceRecord::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-wrench-screwdriver';
@@ -63,30 +65,30 @@ class MaintenanceResource extends Resource
     public static function form(Form $form): Form
     {
         return $form->schema([
-            Forms\Components\Section::make('Job Details')
+            Forms\Components\Section::make(__('Job Details'))
                 ->icon('heroicon-o-wrench')
                 ->schema([
                     Forms\Components\TextInput::make('title')
                         ->label('What is being fixed?')
-                        ->placeholder('e.g. AC compressor repair, X-ray sensor calibration')
+                        ->placeholder(__('e.g. AC compressor repair, X-ray sensor calibration'))
                         ->required()
                         ->maxLength(255)
                         ->columnSpanFull(),
                     Forms\Components\Select::make('category')
-                        ->options(MaintenanceRecord::CATEGORIES)
+                        ->options(\App\Services\LanguageHelper::labels(MaintenanceRecord::CATEGORIES))
                         ->default('other')
                         ->native(false)
                         ->required(),
                     Forms\Components\TextInput::make('equipment_name')
                         ->label('Equipment / Machine')
-                        ->placeholder('e.g. Carestream RVG 6200, Split AC Room 2')
+                        ->placeholder(__('e.g. Carestream RVG 6200, Split AC Room 2'))
                         ->maxLength(255),
                     Forms\Components\Textarea::make('description')
                         ->rows(3)
                         ->columnSpanFull(),
                 ])->columns(2),
 
-            Forms\Components\Section::make('Schedule')
+            Forms\Components\Section::make(__('Schedule'))
                 ->icon('heroicon-o-clock')
                 ->schema([
                     Forms\Components\DateTimePicker::make('starts_at')
@@ -107,15 +109,15 @@ class MaintenanceResource extends Resource
                         ->live(onBlur: true)
                         ->required(),
                     Forms\Components\Select::make('status')
-                        ->options(MaintenanceRecord::STATUSES)
+                        ->options(\App\Services\LanguageHelper::labels(MaintenanceRecord::STATUSES))
                         ->default(MaintenanceRecord::STATUS_SCHEDULED)
                         ->native(false)
                         ->required(),
                 ])->columns(3),
 
-            Forms\Components\Section::make('Room Impact')
+            Forms\Components\Section::make(__('Room Impact'))
                 ->icon('heroicon-o-building-office')
-                ->description('Choose whether this job closes rooms (no bookings allowed) or rooms stay operational (staff see a warning when booking).')
+                ->description(__('Choose whether this job closes rooms (no bookings allowed) or rooms stay operational (staff see a warning when booking).'))
                 ->schema([
                     Forms\Components\Select::make('branch_id')
                         ->label('Branch')
@@ -129,11 +131,11 @@ class MaintenanceResource extends Resource
 
                     Forms\Components\Radio::make('impact')
                         ->label('How does this affect the rooms?')
-                        ->options(MaintenanceRecord::IMPACTS)
+                        ->options(\App\Services\LanguageHelper::labels(MaintenanceRecord::IMPACTS))
                         ->descriptions([
-                            MaintenanceRecord::IMPACT_CLOSES_BRANCH => 'Every room in the branch is closed — no appointments can be booked during this window.',
-                            MaintenanceRecord::IMPACT_CLOSES_ROOMS => 'Only the rooms you tick below are closed. Other rooms work normally.',
-                            MaintenanceRecord::IMPACT_NO_CLOSURE => 'Rooms remain bookable, but staff get a pop-up telling them what is missing.',
+                            MaintenanceRecord::IMPACT_CLOSES_BRANCH => __('Every room in the branch is closed — no appointments can be booked during this window.'),
+                            MaintenanceRecord::IMPACT_CLOSES_ROOMS => __('Only the rooms you tick below are closed. Other rooms work normally.'),
+                            MaintenanceRecord::IMPACT_NO_CLOSURE => __('Rooms remain bookable, but staff get a pop-up telling them what is missing.'),
                         ])
                         ->default(MaintenanceRecord::IMPACT_NO_CLOSURE)
                         ->live()
@@ -141,8 +143,8 @@ class MaintenanceResource extends Resource
 
                     Forms\Components\CheckboxList::make('operatories')
                         ->label(fn (Forms\Get $get) => $get('impact') === MaintenanceRecord::IMPACT_CLOSES_ROOMS
-                            ? 'Rooms to close'
-                            : 'Affected rooms (leave empty = all rooms in branch)')
+                            ? __('Rooms to close')
+                            : __('Affected rooms (leave empty = all rooms in branch)'))
                         ->relationship('operatories', 'name', fn ($query, Forms\Get $get) => $query
                             ->where('branch_id', $get('branch_id'))
                             ->whereHas('branch', fn ($bq) => $bq->where('practice_id', Filament::getTenant()?->id)))
@@ -154,8 +156,8 @@ class MaintenanceResource extends Resource
 
                     Forms\Components\Textarea::make('unavailable_items')
                         ->label('What will be missing / unavailable?')
-                        ->helperText('Shown in the pop-up when someone books an appointment in an affected room.')
-                        ->placeholder('e.g. No X-ray available — panoramic imaging must be rescheduled. AC off, room may be warm.')
+                        ->helperText(__('Shown in the pop-up when someone books an appointment in an affected room.'))
+                        ->placeholder(__('e.g. No X-ray available — panoramic imaging must be rescheduled. AC off, room may be warm.'))
                         ->rows(2)
                         ->visible(fn (Forms\Get $get) => $get('impact') === MaintenanceRecord::IMPACT_NO_CLOSURE)
                         ->required(fn (Forms\Get $get) => $get('impact') === MaintenanceRecord::IMPACT_NO_CLOSURE),
@@ -165,7 +167,7 @@ class MaintenanceResource extends Resource
                         ->content(fn (Forms\Get $get, ?MaintenanceRecord $record) => static::affectedAppointmentsHtml($get, $record)),
                 ]),
 
-            Forms\Components\Section::make('Vendor & Cost')
+            Forms\Components\Section::make(__('Vendor & Cost'))
                 ->icon('heroicon-o-banknotes')
                 ->collapsible()
                 ->schema([
@@ -264,8 +266,8 @@ class MaintenanceResource extends Resource
         }
 
         Notification::make()
-            ->title("{$count} existing appointment(s) fall inside this closure")
-            ->body('These patients are booked in rooms that will be closed. Please reschedule them.')
+            ->title(__(':count existing appointment(s) fall inside this closure', ['count' => $count]))
+            ->body(__('These patients are booked in rooms that will be closed. Please reschedule them.'))
             ->warning()
             ->persistent()
             ->actions([
@@ -288,10 +290,10 @@ class MaintenanceResource extends Resource
                 Tables\Columns\TextColumn::make('category')
                     ->badge()
                     ->color('gray')
-                    ->formatStateUsing(fn (string $state) => MaintenanceRecord::CATEGORIES[$state] ?? $state),
+                    ->formatStateUsing(fn (string $state) => __(MaintenanceRecord::CATEGORIES[$state] ?? $state)),
                 Tables\Columns\TextColumn::make('impact')
                     ->badge()
-                    ->formatStateUsing(fn (string $state) => MaintenanceRecord::IMPACTS[$state] ?? $state)
+                    ->formatStateUsing(fn (string $state) => __(MaintenanceRecord::IMPACTS[$state] ?? $state))
                     ->color(fn (string $state) => match ($state) {
                         MaintenanceRecord::IMPACT_CLOSES_BRANCH => 'danger',
                         MaintenanceRecord::IMPACT_CLOSES_ROOMS => 'warning',
@@ -310,7 +312,7 @@ class MaintenanceResource extends Resource
                     ->sortable(),
                 Tables\Columns\TextColumn::make('status')
                     ->badge()
-                    ->formatStateUsing(fn (string $state) => MaintenanceRecord::STATUSES[$state] ?? $state)
+                    ->formatStateUsing(fn (string $state) => __(MaintenanceRecord::STATUSES[$state] ?? $state))
                     ->color(fn (string $state) => match ($state) {
                         MaintenanceRecord::STATUS_IN_PROGRESS => 'warning',
                         MaintenanceRecord::STATUS_COMPLETED => 'success',
@@ -320,9 +322,9 @@ class MaintenanceResource extends Resource
             ])
             ->modifyQueryUsing(fn ($query) => $query->with(['operatories', 'branch']))
             ->filters([
-                Tables\Filters\SelectFilter::make('status')->options(MaintenanceRecord::STATUSES),
-                Tables\Filters\SelectFilter::make('impact')->options(MaintenanceRecord::IMPACTS),
-                Tables\Filters\SelectFilter::make('category')->options(MaintenanceRecord::CATEGORIES),
+                Tables\Filters\SelectFilter::make('status')->options(\App\Services\LanguageHelper::labels(MaintenanceRecord::STATUSES)),
+                Tables\Filters\SelectFilter::make('impact')->options(\App\Services\LanguageHelper::labels(MaintenanceRecord::IMPACTS)),
+                Tables\Filters\SelectFilter::make('category')->options(\App\Services\LanguageHelper::labels(MaintenanceRecord::CATEGORIES)),
             ])
             ->actions([
                 Tables\Actions\Action::make('start')
@@ -336,11 +338,11 @@ class MaintenanceResource extends Resource
                     ->icon('heroicon-o-check-circle')
                     ->color('success')
                     ->requiresConfirmation()
-                    ->modalDescription('Marks the job as done and immediately re-opens the affected rooms for booking.')
+                    ->modalDescription(__('Marks the job as done and immediately re-opens the affected rooms for booking.'))
                     ->visible(fn (MaintenanceRecord $r) => $r->isActive() && auth()->user()->can('update', $r))
                     ->action(function (MaintenanceRecord $r) {
                         $r->update(['status' => MaintenanceRecord::STATUS_COMPLETED, 'completed_at' => now()]);
-                        Notification::make()->title('Maintenance completed — rooms re-opened')->success()->send();
+                        Notification::make()->title(__('Maintenance completed — rooms re-opened'))->success()->send();
                     }),
                 Tables\Actions\Action::make('cancel')
                     ->label('Cancel')
@@ -356,8 +358,8 @@ class MaintenanceResource extends Resource
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ])
-            ->emptyStateHeading('No maintenance jobs')
-            ->emptyStateDescription('Log AC repairs, machine servicing and other work here. Closures block bookings; partial outages warn staff.')
+            ->emptyStateHeading(__('No maintenance jobs'))
+            ->emptyStateDescription(__('Log AC repairs, machine servicing and other work here. Closures block bookings; partial outages warn staff.'))
             ->emptyStateIcon('heroicon-o-wrench-screwdriver');
     }
 

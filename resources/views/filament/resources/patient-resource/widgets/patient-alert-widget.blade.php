@@ -18,7 +18,7 @@
         <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400 border border-red-200" role="alert">
             <div class="flex items-center">
                 <x-heroicon-o-exclamation-triangle class="w-6 h-6 mr-2 text-red-600 dark:text-red-400" />
-                <span class="font-bold text-lg">CRITICAL MEDICAL ALERTS</span>
+                <span class="font-bold text-lg">{{ __('CRITICAL MEDICAL ALERTS') }}</span>
             </div>
             <ul class="mt-2 ml-8 list-disc list-outside font-medium">
                 @foreach($alerts as $alert)

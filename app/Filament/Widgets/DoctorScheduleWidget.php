@@ -77,4 +77,9 @@ class DoctorScheduleWidget extends BaseWidget
             ])
             ->paginated(false);
     }
+
+    protected function getTableHeading(): string
+    {
+        return __(static::$heading);
+    }
 }

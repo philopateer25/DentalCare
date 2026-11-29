@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { ToothRecord, CONDITION_COLORS, SURFACE_CONDITION_COLORS, SurfaceCondition } from './types';
 import { parseDentitionMesh, TEETH_MANIFEST, ToothSurfaceKey } from './dentitionManifest';
 import { Sparkles, RotateCw } from 'lucide-react';
+import { __ } from '../../i18n';
 
 interface SingleToothViewerProps {
   modelUrl?: string;
@@ -169,9 +170,9 @@ export const SingleToothViewer: React.FC<SingleToothViewerProps> = (props) => {
       </Canvas>
 
       {/* Top Overlay Badges */}
-      <div className="absolute top-3 left-3 flex flex-col gap-0.5 pointer-events-none">
+      <div className="absolute top-3 start-3 flex flex-col gap-0.5 pointer-events-none">
         <div className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">
-          Isolated Anatomical 3D Inspector
+          {__("Isolated Anatomical 3D Inspector")}
         </div>
         {manifest && (
           <div className="text-[11px] text-slate-300 font-medium">
@@ -181,7 +182,7 @@ export const SingleToothViewer: React.FC<SingleToothViewerProps> = (props) => {
       </div>
 
       {/* Bottom Floating Control Buttons */}
-      <div className="absolute bottom-3 right-3 flex items-center gap-1.5 z-20">
+      <div className="absolute bottom-3 end-3 flex items-center gap-1.5 z-20">
         <button
           type="button"
           onClick={() => setXrayMode(!xrayMode)}
@@ -190,10 +191,10 @@ export const SingleToothViewer: React.FC<SingleToothViewerProps> = (props) => {
               ? 'bg-sky-500 text-white border-sky-300 ring-2 ring-sky-400/40'
               : 'bg-slate-900/85 hover:bg-slate-800 text-slate-300 border-slate-700'
           }`}
-          title="Toggle X-Ray / Pulp & Root Canal View"
+          title={__("Toggle X-Ray / Pulp & Root Canal View")}
         >
           <Sparkles className="w-3 h-3 text-sky-400" />
-          <span>{xrayMode ? 'Pulp Visible' : 'X-Ray'}</span>
+          <span>{xrayMode ? __("Pulp Visible") : __("X-Ray")}</span>
         </button>
 
         <button
@@ -204,7 +205,7 @@ export const SingleToothViewer: React.FC<SingleToothViewerProps> = (props) => {
               ? 'bg-emerald-600/90 text-white border-emerald-400'
               : 'bg-slate-900/85 hover:bg-slate-800 text-slate-300 border-slate-700'
           }`}
-          title={autoRotate ? 'Pause Rotation' : 'Auto Rotate'}
+          title={autoRotate ? __("Pause Rotation") : __("Auto Rotate")}
         >
           <RotateCw className={`w-3.5 h-3.5 ${autoRotate ? 'animate-spin' : ''}`} style={{ animationDuration: '6s' }} />
         </button>

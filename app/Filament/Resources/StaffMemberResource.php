@@ -15,6 +15,8 @@ use Filament\Tables\Table;
 
 class StaffMemberResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = StaffMember::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
@@ -43,14 +45,14 @@ class StaffMemberResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Employee Identity & Clinic Role')
+                Forms\Components\Section::make(__('Employee Identity & Clinic Role'))
                     ->schema([
                         Forms\Components\TextInput::make('employee_id')
                             ->label('Employee ID #')
                             ->default(fn () => 'EMP-'.str_pad((string) (StaffMember::max('id') + 1), 4, '0', STR_PAD_LEFT))
                             ->required()
                             ->unique(ignoreRecord: true)
-                            ->placeholder('Auto-generated (e.g. EMP-0001)'),
+                            ->placeholder(__('Auto-generated (e.g. EMP-0001)')),
                         Forms\Components\TextInput::make('first_name')
                             ->required()
                             ->maxLength(255),
@@ -60,25 +62,25 @@ class StaffMemberResource extends Resource
                         Forms\Components\Select::make('role')
                             ->label('Clinical / Administrative Role')
                             ->options([
-                                'Lead Dentist' => 'Lead Dentist / Clinical Director',
-                                'Associate Dentist' => 'Associate General Dentist',
-                                'Orthodontist Specialist' => 'Orthodontist Specialist',
-                                'Endodontist Specialist' => 'Endodontist Specialist',
-                                'Periodontist / Surgeon' => 'Periodontist / Implant Surgeon',
-                                'Dental Hygienist (RDH)' => 'Registered Dental Hygienist (RDH)',
-                                'Dental Assistant (CDA)' => 'Certified Dental Assistant (CDA)',
-                                'Front Desk / Patient Coordinator' => 'Front Desk / Patient Coordinator',
-                                'Practice Manager' => 'Practice / Clinic Manager',
-                                'Sterilization Technician' => 'Sterilization & Infection Control Tech',
-                                'Billing & Insurance Specialist' => 'Billing & Insurance Specialist',
+                                'Lead Dentist' => __('Lead Dentist / Clinical Director'),
+                                'Associate Dentist' => __('Associate General Dentist'),
+                                'Orthodontist Specialist' => __('Orthodontist Specialist'),
+                                'Endodontist Specialist' => __('Endodontist Specialist'),
+                                'Periodontist / Surgeon' => __('Periodontist / Implant Surgeon'),
+                                'Dental Hygienist (RDH)' => __('Registered Dental Hygienist (RDH)'),
+                                'Dental Assistant (CDA)' => __('Certified Dental Assistant (CDA)'),
+                                'Front Desk / Patient Coordinator' => __('Front Desk / Patient Coordinator'),
+                                'Practice Manager' => __('Practice / Clinic Manager'),
+                                'Sterilization Technician' => __('Sterilization & Infection Control Tech'),
+                                'Billing & Insurance Specialist' => __('Billing & Insurance Specialist'),
                             ])
                             ->required()
                             ->searchable(),
                         Forms\Components\Select::make('employment_type')
                             ->options([
-                                'Full-Time' => 'Full-Time Employee',
-                                'Part-Time' => 'Part-Time Employee',
-                                'Contractor / Locum' => 'Contractor / Locum Tenens',
+                                'Full-Time' => __('Full-Time Employee'),
+                                'Part-Time' => __('Part-Time Employee'),
+                                'Contractor / Locum' => __('Contractor / Locum Tenens'),
                             ])
                             ->default('Full-Time')
                             ->required(),
@@ -89,14 +91,14 @@ class StaffMemberResource extends Resource
                             ->label('Linked System Login Account')
                             ->relationship('user', 'name')
                             ->searchable()
-                            ->placeholder('None (No system login)'),
+                            ->placeholder(__('None (No system login)')),
                         Forms\Components\Select::make('practice_id')->hidden()
                             ->relationship('practice', 'name')
                             ->default(fn () => Filament::getTenant()?->id ?? auth()->user()?->practice_id)
                             ->required(),
                     ])->columns(3),
 
-                Forms\Components\Section::make('Contact & Identification')
+                Forms\Components\Section::make(__('Contact & Identification'))
                     ->schema([
                         Forms\Components\TextInput::make('email')
                             ->email()
@@ -106,13 +108,13 @@ class StaffMemberResource extends Resource
                             ->maxLength(50),
                         Forms\Components\TextInput::make('national_id')
                             ->label('National ID / SSN / License #')
-                            ->placeholder('e.g. DENT-LIC-99412'),
+                            ->placeholder(__('e.g. DENT-LIC-99412')),
                         Forms\Components\TextInput::make('emergency_contact')
                             ->label('Emergency Contact & Phone')
-                            ->placeholder('e.g. John Smith (Spouse) +1 555-0012'),
+                            ->placeholder(__('e.g. John Smith (Spouse) +1 555-0012')),
                     ])->columns(2),
 
-                Forms\Components\Section::make('Compensation & Direct Deposit Payroll')
+                Forms\Components\Section::make(__('Compensation & Direct Deposit Payroll'))
                     ->schema([
                         Forms\Components\TextInput::make('base_salary')
                             ->label('Monthly Base Salary')
@@ -126,10 +128,10 @@ class StaffMemberResource extends Resource
                             ->default(0.00),
                         Forms\Components\TextInput::make('bank_name')
                             ->label('Primary Bank Name')
-                            ->placeholder('e.g. Chase Bank, Bank of America'),
+                            ->placeholder(__('e.g. Chase Bank, Bank of America')),
                         Forms\Components\TextInput::make('bank_account_number')
                             ->label('Bank Account / IBAN #')
-                            ->placeholder('e.g. US88-CHAS-00192837'),
+                            ->placeholder(__('e.g. US88-CHAS-00192837')),
                         Forms\Components\TextInput::make('tax_id')
                             ->label('Tax ID / W-4 Exemption #'),
                         Forms\Components\Toggle::make('is_active')
@@ -176,12 +178,12 @@ class StaffMemberResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('role')
                     ->options([
-                        'Lead Dentist' => 'Lead Dentist',
-                        'Associate Dentist' => 'Associate Dentist',
-                        'Dental Hygienist (RDH)' => 'Dental Hygienist (RDH)',
-                        'Dental Assistant (CDA)' => 'Dental Assistant (CDA)',
-                        'Front Desk / Patient Coordinator' => 'Front Desk',
-                        'Practice Manager' => 'Practice Manager',
+                        'Lead Dentist' => __('Lead Dentist'),
+                        'Associate Dentist' => __('Associate Dentist'),
+                        'Dental Hygienist (RDH)' => __('Dental Hygienist (RDH)'),
+                        'Dental Assistant (CDA)' => __('Dental Assistant (CDA)'),
+                        'Front Desk / Patient Coordinator' => __('Front Desk'),
+                        'Practice Manager' => __('Practice Manager'),
                     ]),
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Active Status'),

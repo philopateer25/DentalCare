@@ -43,6 +43,19 @@ class AppServiceProvider extends ServiceProvider
             $table->searchDebounce('750ms');
         });
 
+        // i18n: every Filament label (explicit or auto-generated from the field name) goes through __(),
+        // so lang/{locale}.json covers forms, tables, filters, infolists and actions without per-call wrapping.
+        \Filament\Forms\Components\Component::configureUsing(fn ($c) => $c->translateLabel());
+        \Filament\Infolists\Components\Component::configureUsing(fn ($c) => $c->translateLabel());
+        \Filament\Tables\Columns\Column::configureUsing(fn ($c) => $c->translateLabel());
+        \Filament\Tables\Filters\BaseFilter::configureUsing(fn ($c) => $c->translateLabel());
+        \Filament\Actions\StaticAction::configureUsing(fn ($c) => $c->translateLabel());
+        // Raw enum states (e.g. "in_chair", "paid") render translated by default; explicit
+        // formatStateUsing()/money()/date() calls on a column replace this formatter.
+        $translateState = fn ($state) => is_string($state) && $state !== '' ? __($state) : $state;
+        \Filament\Tables\Columns\TextColumn::configureUsing(fn ($c) => $c->formatStateUsing($translateState));
+        \Filament\Infolists\Components\TextEntry::configureUsing(fn ($c) => $c->formatStateUsing($translateState));
+
         if (class_exists(\Illuminate\Foundation\Console\ServeCommand::class)) {
             \Illuminate\Foundation\Console\ServeCommand::$passthroughVariables = array_merge(
                 \Illuminate\Foundation\Console\ServeCommand::$passthroughVariables,

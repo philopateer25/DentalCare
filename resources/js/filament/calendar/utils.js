@@ -1,10 +1,11 @@
+import { __ } from '../../i18n';
 export const STATUS_META = {
-    booked: { label: 'Booked', short: 'Booked', color: 'rgb(var(--primary-500))' },
-    arrived: { label: 'Arrived (Waiting)', short: 'Waiting', color: '#f59e0b' },
-    in_chair: { label: 'In Chair', short: 'In chair', color: '#f43f5e' },
-    completed: { label: 'Completed', short: 'Done', color: '#10b981' },
-    cancelled: { label: 'Cancelled', short: 'Cancelled', color: '#94a3b8' },
-    no_show: { label: 'No Show', short: 'No show', color: '#64748b' },
+    booked: { label: __("Booked"), short: __("Booked"), color: 'rgb(var(--primary-500))' },
+    arrived: { label: __("Arrived (Waiting)"), short: __("Waiting"), color: '#f59e0b' },
+    in_chair: { label: __("In Chair"), short: __("In chair"), color: '#f43f5e' },
+    completed: { label: __("Completed"), short: __("Done"), color: '#10b981' },
+    cancelled: { label: __("Cancelled"), short: __("Cancelled"), color: '#94a3b8' },
+    no_show: { label: __("No Show"), short: __("No show"), color: '#64748b' },
 };
 
 export const TRANSITION_LABELS = {

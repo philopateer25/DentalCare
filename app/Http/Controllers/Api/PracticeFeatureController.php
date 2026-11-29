@@ -18,7 +18,7 @@ class PracticeFeatureController extends Controller
         $practice = $user->practice;
 
         if (!$practice) {
-            return response()->json(['message' => 'No practice context found.'], 400);
+            return response()->json(['message' => __('No practice context found.')], 400);
         }
 
         $allFeatures = FeatureManager::FEATURES;
@@ -52,7 +52,7 @@ class PracticeFeatureController extends Controller
         $practice = $user->practice;
 
         if (!$practice) {
-            return response()->json(['message' => 'No practice context found.'], 400);
+            return response()->json(['message' => __('No practice context found.')], 400);
         }
 
         $request->validate([
@@ -62,7 +62,7 @@ class PracticeFeatureController extends Controller
         $updatedFeatures = FeatureManager::updatePracticeFeatures($practice, $request->input('features'), $user);
 
         return response()->json([
-            'message' => 'Practice features updated successfully.',
+            'message' => __('Practice features updated successfully.'),
             'features' => $updatedFeatures,
         ]);
     }

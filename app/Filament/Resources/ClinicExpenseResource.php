@@ -16,6 +16,8 @@ use Filament\Tables\Table;
 
 class ClinicExpenseResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = ClinicExpense::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-receipt-percent';
@@ -44,14 +46,14 @@ class ClinicExpenseResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Expense Information & Payee')
+                Forms\Components\Section::make(__('Expense Information & Payee'))
                     ->schema([
                         Forms\Components\TextInput::make('expense_number')
                             ->label('Expense Voucher #')
                             ->default(fn () => 'EXP-' . date('Y') . '-' . str_pad((string) (ClinicExpense::max('id') + 1), 5, '0', STR_PAD_LEFT))
                             ->disabled()
                             ->dehydrated()
-                            ->placeholder('Auto-generated (e.g. EXP-2026-00001)'),
+                            ->placeholder(__('Auto-generated (e.g. EXP-2026-00001)')),
                         // Phase 5: the defaults plus the clinic's own categories, most used first.
                         \App\Filament\Forms\CreatableSelect::make('category', 'expense_category')
                             ->label('Accounting Category')
@@ -60,24 +62,24 @@ class ClinicExpenseResource extends Resource
                             ->label('Payee / Vendor / Landlord Name')
                             ->required()
                             ->maxLength(255)
-                            ->placeholder('e.g. Henry Schein Dental, City Power & Water, Landlord Realty LLC'),
+                            ->placeholder(__('e.g. Henry Schein Dental, City Power & Water, Landlord Realty LLC')),
                         Forms\Components\Select::make('supplier_id')
                             ->label('Linked Supplier (if applicable)')
                             ->relationship('supplier', 'name', fn ($query) => $query->where('practice_id', \Filament\Facades\Filament::getTenant()?->id))
                             ->searchable()
-                            ->placeholder('None / Direct Vendor'),
+                            ->placeholder(__('None / Direct Vendor')),
                         Forms\Components\Select::make('dental_lab_id')
                             ->label('Linked Dental Lab (if applicable)')
                             ->relationship('dentalLab', 'name', fn ($query) => $query->where('practice_id', \Filament\Facades\Filament::getTenant()?->id))
                             ->searchable()
-                            ->placeholder('None / Not Lab Fee'),
+                            ->placeholder(__('None / Not Lab Fee')),
                         Forms\Components\Select::make('practice_id')->hidden()
                             ->relationship('practice', 'name')
                             ->default(fn () => \Filament\Facades\Filament::getTenant()?->id ?? auth()->user()?->practice_id)
                             ->required(),
                     ])->columns(3),
 
-                Forms\Components\Section::make('Financial Disbursement & Compliance')
+                Forms\Components\Section::make(__('Financial Disbursement & Compliance'))
                     ->schema([
                         Forms\Components\TextInput::make('amount')
                             ->label('Expense Amount')
@@ -90,17 +92,17 @@ class ClinicExpenseResource extends Resource
                             ->required(),
                         Forms\Components\Select::make('payment_method')
                             ->options([
-                                'bank_transfer' => 'Bank Wire / ACH Transfer',
-                                'credit_card' => 'Corporate Credit Card',
-                                'auto_debit' => 'Automated Bank Direct Debit',
-                                'cheque' => 'Corporate Bank Cheque',
-                                'cash' => 'Petty Cash',
+                                'bank_transfer' => __('Bank Wire / ACH Transfer'),
+                                'credit_card' => __('Corporate Credit Card'),
+                                'auto_debit' => __('Automated Bank Direct Debit'),
+                                'cheque' => __('Corporate Bank Cheque'),
+                                'cash' => __('Petty Cash'),
                             ])
                             ->default('bank_transfer')
                             ->required(),
                         Forms\Components\TextInput::make('reference_number')
                             ->label('Invoice / Voucher / Cheque Ref #')
-                            ->placeholder('e.g. INV-88291, CHQ-00192'),
+                            ->placeholder(__('e.g. INV-88291, CHQ-00192')),
                         Forms\Components\Toggle::make('tax_deductible')
                             ->label('Tax Deductible Business Expense')
                             ->default(true),
@@ -109,16 +111,16 @@ class ClinicExpenseResource extends Resource
                             ->default(false),
                         Forms\Components\Select::make('recurring_frequency')
                             ->options([
-                                'monthly' => 'Monthly',
-                                'quarterly' => 'Quarterly',
-                                'yearly' => 'Annual',
+                                'monthly' => __('Monthly'),
+                                'quarterly' => __('Quarterly'),
+                                'yearly' => __('Annual'),
                             ])
-                            ->placeholder('Select Frequency'),
+                            ->placeholder(__('Select Frequency')),
                         Forms\Components\TextInput::make('receipt_url')
                             ->label('Scanned Invoice / Receipt URL')
                             ->url()
                             ->prefix('https://')
-                            ->placeholder('drive.google.com/receipts/...'),
+                            ->placeholder(__('drive.google.com/receipts/...')),
                         Forms\Components\Textarea::make('notes')
                             ->label('Accounting Memo & Details')
                             ->columnSpanFull(),
@@ -170,15 +172,15 @@ class ClinicExpenseResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('category')
                     ->options([
-                        'Clinical Supplies & Materials' => 'Clinical Supplies & Materials',
-                        'Dental Lab Fees' => 'Dental Lab Fees',
-                        'Staff Payroll & Salaries' => 'Staff Payroll & Salaries',
-                        'Facility Rent & Lease' => 'Facility Rent & Lease',
-                        'Utilities & Electricity' => 'Utilities & Electricity',
-                        'Equipment Lease & Maintenance' => 'Equipment Maintenance',
-                        'Marketing & Patient Acquisition' => 'Marketing & Acquisition',
-                        'Software & Technology' => 'Software & Technology',
-                        'Taxes & Accounting' => 'Taxes & Accounting',
+                        'Clinical Supplies & Materials' => __('Clinical Supplies & Materials'),
+                        'Dental Lab Fees' => __('Dental Lab Fees'),
+                        'Staff Payroll & Salaries' => __('Staff Payroll & Salaries'),
+                        'Facility Rent & Lease' => __('Facility Rent & Lease'),
+                        'Utilities & Electricity' => __('Utilities & Electricity'),
+                        'Equipment Lease & Maintenance' => __('Equipment Maintenance'),
+                        'Marketing & Patient Acquisition' => __('Marketing & Acquisition'),
+                        'Software & Technology' => __('Software & Technology'),
+                        'Taxes & Accounting' => __('Taxes & Accounting'),
                     ]),
                 Tables\Filters\TernaryFilter::make('tax_deductible')
                     ->label('Tax Deductible Only'),

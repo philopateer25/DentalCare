@@ -44,20 +44,20 @@ class DoctorEarningsWidget extends BaseWidget
             ->sum('commission_amount');
 
         return [
-            Stat::make("My Today's Schedule", $todaysAppointments)
-                ->description('Appointments assigned to you today')
+            Stat::make(__("My Today's Schedule"), $todaysAppointments)
+                ->description(__('Appointments assigned to you today'))
                 ->descriptionIcon('heroicon-m-calendar-days')
                 ->color('primary')
                 ->url(\App\Filament\Resources\AppointmentResource::getUrl('index', ['tableFilters[start_time][created_from]' => $today->format('Y-m-d'), 'tableFilters[doctor_id][value]' => $userId])),
 
-            Stat::make('Monthly Earnings', CurrencyHelper::format($monthlyEarnings))
-                ->description('Total commission earned this month')
+            Stat::make(__('Monthly Earnings'), CurrencyHelper::format($monthlyEarnings))
+                ->description(__('Total commission earned this month'))
                 ->descriptionIcon('heroicon-m-banknotes')
                 ->color('success')
                 ->url(\App\Filament\Resources\DoctorCommissionResource::getUrl('index', ['tableFilters[doctor_id][value]' => $userId])),
 
-            Stat::make('Unsettled Balance', CurrencyHelper::format($unsettledCommission))
-                ->description('Earnings pending settlement from clinic')
+            Stat::make(__('Unsettled Balance'), CurrencyHelper::format($unsettledCommission))
+                ->description(__('Earnings pending settlement from clinic'))
                 ->descriptionIcon('heroicon-m-clock')
                 ->color('warning')
                 ->url(\App\Filament\Resources\DoctorCommissionResource::getUrl('index', ['tableFilters[doctor_id][value]' => $userId, 'tableFilters[status][value]' => 'pending'])),

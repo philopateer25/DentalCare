@@ -135,7 +135,7 @@ class TreatmentPlanController extends Controller
         $plan->recalculateTotals();
 
         return response()->json([
-            'message' => 'Procedure added',
+            'message' => __('Procedure added'),
             'procedure' => $procedure->load('procedureCode'),
             'plan' => $plan->fresh(['phases.procedures.procedureCode']),
         ]);

@@ -1,3 +1,4 @@
+import { __ } from '../../i18n';
 export type ToothCondition = 
   | 'healthy'
   | 'active_caries'
@@ -21,43 +22,43 @@ export const CONDITION_COLORS: Record<ToothCondition, string> = {
 
 export const CONDITION_LABELS: Record<ToothCondition, { label: string; description: string; badgeBg: string }> = {
   healthy: {
-    label: 'Healthy',
-    description: 'Normal anatomical condition',
+    label: __("Healthy"),
+    description: __("Normal anatomical condition"),
     badgeBg: 'bg-stone-200 text-stone-800 border-stone-300',
   },
   active_caries: {
-    label: 'Active Caries',
-    description: 'Active tooth decay / cavity',
+    label: __("Active Caries"),
+    description: __("Active tooth decay / cavity"),
     badgeBg: 'bg-red-500/15 text-red-600 border-red-500/30',
   },
   composite_filled: {
-    label: 'Composite Filled',
-    description: 'Restored with composite filling',
+    label: __("Composite Filled"),
+    description: __("Restored with composite filling"),
     badgeBg: 'bg-blue-500/15 text-blue-600 border-blue-500/30',
   },
   crown: {
-    label: 'Crown',
-    description: 'Full coverage dental crown',
+    label: __("Crown"),
+    description: __("Full coverage dental crown"),
     badgeBg: 'bg-amber-500/15 text-amber-600 border-amber-500/30',
   },
   root_canal: {
-    label: 'Root Canal',
-    description: 'Endodontically treated tooth',
+    label: __("Root Canal"),
+    description: __("Endodontically treated tooth"),
     badgeBg: 'bg-purple-500/15 text-purple-600 border-purple-500/30',
   },
   missing: {
-    label: 'Missing',
-    description: 'Extracted or missing tooth',
+    label: __("Missing"),
+    description: __("Extracted or missing tooth"),
     badgeBg: 'bg-gray-500/15 text-gray-400 border-gray-500/30',
   },
   implant: {
-    label: 'Implant',
-    description: 'Dental fixture / titanium post',
+    label: __("Implant"),
+    description: __("Dental fixture / titanium post"),
     badgeBg: 'bg-cyan-500/15 text-cyan-600 border-cyan-500/30',
   },
   custom: {
-    label: 'Custom Note',
-    description: 'Custom doctor specification',
+    label: __("Custom Note"),
+    description: __("Custom doctor specification"),
     badgeBg: 'bg-rose-500/15 text-rose-600 border-rose-500/30',
   },
 };
@@ -85,23 +86,23 @@ export const SURFACE_CONDITION_COLORS: Record<SurfaceCondition, string> = {
 
 export const SURFACE_CONDITION_LABELS: Record<SurfaceCondition, { label: string; badgeBg: string }> = {
   healthy: {
-    label: 'Healthy Enamel',
+    label: __("Healthy Enamel"),
     badgeBg: 'bg-stone-200 text-stone-800 border-stone-300',
   },
   active_caries: {
-    label: 'Caries (Decay)',
+    label: __("Caries (Decay)"),
     badgeBg: 'bg-red-500/15 text-red-600 border-red-500/30',
   },
   composite_filled: {
-    label: 'Composite Resin',
+    label: __("Composite Resin"),
     badgeBg: 'bg-blue-500/15 text-blue-600 border-blue-500/30',
   },
   amalgam: {
-    label: 'Amalgam Filling',
+    label: __("Amalgam Filling"),
     badgeBg: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
   },
   sealant: {
-    label: 'Pit & Fissure Sealant',
+    label: __("Pit & Fissure Sealant"),
     badgeBg: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
   },
 };

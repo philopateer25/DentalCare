@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, Ban, CalendarPlus, CheckCircle2, Search, X } from 'lucide-react';
 import MaintenancePopup from './MaintenancePopup';
 import { nextQuarterHour, toLocalInput } from './utils';
+import { __ } from '../../i18n';
 
 const DURATIONS = [15, 30, 45, 60, 90, 120];
 
@@ -80,7 +81,7 @@ export default function BookingModal({ wire, config, options, initialStart, init
     const submit = async (acknowledged = false) => {
         setError('');
         if (!ready) {
-            setError('Please choose a patient, doctor, room and time.');
+            setError(__("Please choose a patient, doctor, room and time."));
             return;
         }
         if (!acknowledged && warnings.length > 0 && !closed && !conflict) {
@@ -110,7 +111,7 @@ export default function BookingModal({ wire, config, options, initialStart, init
             return;
         }
         if (res?.assessment) setAssessment(res.assessment);
-        setError(res?.message || 'Could not book this appointment.');
+        setError(res?.message || __("Could not book this appointment."));
     };
 
     const roomsByBranch = useMemo(() => {
@@ -124,14 +125,14 @@ export default function BookingModal({ wire, config, options, initialStart, init
             <div className="dc-dialog" role="dialog" aria-modal="true" aria-labelledby="dc-book-title">
                 <div className="dc-dialog-head">
                     <div className="dc-title-icon"><CalendarPlus size={18} /></div>
-                    <h3 id="dc-book-title" className="dc-dialog-title">Book appointment</h3>
-                    <button type="button" className="dc-icon-btn" aria-label="Close" onClick={onClose}><X size={18} /></button>
+                    <h3 id="dc-book-title" className="dc-dialog-title">{__("Book appointment")}</h3>
+                    <button type="button" className="dc-icon-btn" aria-label={__("Close")} onClick={onClose}><X size={18} /></button>
                 </div>
 
                 <div className="dc-form">
                     {/* Patient */}
                     <div className="dc-field dc-span-2">
-                        <span className="dc-label">Patient</span>
+                        <span className="dc-label">{__("Patient")}</span>
                         {form.patient ? (
                             <div className="dc-picked">
                                 <div>
@@ -141,7 +142,7 @@ export default function BookingModal({ wire, config, options, initialStart, init
                                         {form.patient.phone ? ` · ${form.patient.phone}` : ''}
                                     </span>
                                 </div>
-                                <button type="button" className="dc-btn dc-btn-ghost" onClick={() => set('patient', null)}>Change</button>
+                                <button type="button" className="dc-btn dc-btn-ghost" onClick={() => set('patient', null)}>{__("Change")}</button>
                             </div>
                         ) : (
                             <div className="dc-combo">
@@ -150,14 +151,14 @@ export default function BookingModal({ wire, config, options, initialStart, init
                                     <input
                                         ref={searchRef}
                                         className="dc-input"
-                                        placeholder="Search name, file number or phone…"
+                                        placeholder={__("Search name, file number or phone…")}
                                         value={query}
                                         onChange={(e) => setQuery(e.target.value)}
                                     />
                                 </div>
                                 <div className="dc-combo-list">
-                                    {searching && results.length === 0 && <div className="dc-muted dc-pad">Searching…</div>}
-                                    {!searching && results.length === 0 && <div className="dc-muted dc-pad">No patients found.</div>}
+                                    {searching && results.length === 0 && <div className="dc-muted dc-pad">{__("Searching…")}</div>}
+                                    {!searching && results.length === 0 && <div className="dc-muted dc-pad">{__("No patients found.")}</div>}
                                     {results.map((p) => (
                                         <button key={p.id} type="button" className="dc-combo-item" onClick={() => set('patient', p)}>
                                             <strong>{p.name}</strong>
@@ -172,9 +173,9 @@ export default function BookingModal({ wire, config, options, initialStart, init
                     {/* Doctor */}
                     {!config.isDoctorOnly && (
                         <label className="dc-field">
-                            <span className="dc-label">Doctor</span>
+                            <span className="dc-label">{__("Doctor")}</span>
                             <select className="dc-input" value={form.doctor_id} onChange={(e) => set('doctor_id', e.target.value)}>
-                                <option value="">Select doctor…</option>
+                                <option value="">{__("Select doctor…")}</option>
                                 {options.doctors.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
                             </select>
                         </label>
@@ -182,9 +183,9 @@ export default function BookingModal({ wire, config, options, initialStart, init
 
                     {/* Room */}
                     <label className="dc-field">
-                        <span className="dc-label">Room / Chair</span>
+                        <span className="dc-label">{__("Room / Chair")}</span>
                         <select className="dc-input" value={form.operatory_id} onChange={(e) => set('operatory_id', e.target.value)}>
-                            <option value="">Select room…</option>
+                            <option value="">{__("Select room…")}</option>
                             {Object.entries(roomsByBranch).map(([b, rooms]) => (
                                 <optgroup key={b} label={b}>
                                     {rooms.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
@@ -195,12 +196,12 @@ export default function BookingModal({ wire, config, options, initialStart, init
 
                     {/* Time */}
                     <label className="dc-field">
-                        <span className="dc-label">Start</span>
+                        <span className="dc-label">{__("Start")}</span>
                         <input type="datetime-local" step="900" className="dc-input" value={form.start} onChange={(e) => set('start', e.target.value)} />
                     </label>
 
                     <div className="dc-field">
-                        <span className="dc-label">Duration</span>
+                        <span className="dc-label">{__("Duration")}</span>
                         <div className="dc-segment dc-segment-sm">
                             {DURATIONS.map((d) => (
                                 <button key={d} type="button" className={form.duration === d ? 'is-active' : ''} onClick={() => set('duration', d)}>
@@ -211,10 +212,10 @@ export default function BookingModal({ wire, config, options, initialStart, init
                     </div>
 
                     <label className="dc-field dc-span-2">
-                        <span className="dc-label">Reason / chief complaint</span>
+                        <span className="dc-label">{__("Reason / chief complaint")}</span>
                         <input
                             className="dc-input"
-                            placeholder="e.g. Toothache, scaling, routine checkup"
+                            placeholder={__("e.g. Toothache, scaling, routine checkup")}
                             maxLength={255}
                             value={form.chief_complaint}
                             onChange={(e) => set('chief_complaint', e.target.value)}
@@ -223,16 +224,16 @@ export default function BookingModal({ wire, config, options, initialStart, init
 
                     {/* Live availability */}
                     <div className="dc-span-2">
-                        {checking && <div className="dc-banner is-muted">Checking room availability…</div>}
+                        {checking && <div className="dc-banner is-muted">{__("Checking room availability…")}</div>}
                         {!checking && closed && (
                             <div className="dc-banner is-danger">
                                 <Ban size={18} />
                                 <div>
-                                    <strong>{assessment.operatory_name} is closed for maintenance</strong>
+                                    <strong>{assessment.operatory_name} {__("is closed for maintenance")}</strong>
                                     {assessment.closures.map((c) => (
                                         <span key={c.id}>{c.title} · {c.impact_label} · {c.starts_at_label} → {c.ends_at_label}</span>
                                     ))}
-                                    <span>Pick another room or time.</span>
+                                    <span>{__("Pick another room or time.")}</span>
                                 </div>
                             </div>
                         )}
@@ -240,8 +241,8 @@ export default function BookingModal({ wire, config, options, initialStart, init
                             <div className="dc-banner is-danger">
                                 <Ban size={18} />
                                 <div>
-                                    <strong>Time slot conflict</strong>
-                                    <span>This doctor or room already has an appointment at this time.</span>
+                                    <strong>{__("Time slot conflict")}</strong>
+                                    <span>{__("This doctor or room already has an appointment at this time.")}</span>
                                 </div>
                             </div>
                         )}
@@ -249,9 +250,9 @@ export default function BookingModal({ wire, config, options, initialStart, init
                             <div className="dc-banner is-warning">
                                 <AlertTriangle size={18} />
                                 <div>
-                                    <strong>Something will be missing in {assessment.operatory_name}</strong>
+                                    <strong>{__("Something will be missing in")} {assessment.operatory_name}</strong>
                                     {warnings.map((w) => (
-                                        <span key={w.id}>{w.unavailable_items || w.equipment_name || w.title} — until {w.ends_at_label}</span>
+                                        <span key={w.id}>{w.unavailable_items || w.equipment_name || w.title} {__("— until")} {w.ends_at_label}</span>
                                     ))}
                                 </div>
                             </div>
@@ -259,7 +260,7 @@ export default function BookingModal({ wire, config, options, initialStart, init
                         {!checking && assessment && !closed && !conflict && warnings.length === 0 && (
                             <div className="dc-banner is-success">
                                 <CheckCircle2 size={18} />
-                                <div><strong>{assessment.operatory_name} is available</strong></div>
+                                <div><strong>{assessment.operatory_name} {__("is available")}</strong></div>
                             </div>
                         )}
                         {error && <div className="dc-banner is-danger"><Ban size={18} /><div><span>{error}</span></div></div>}
@@ -267,14 +268,14 @@ export default function BookingModal({ wire, config, options, initialStart, init
                 </div>
 
                 <div className="dc-dialog-actions">
-                    <button type="button" className="dc-btn dc-btn-ghost" onClick={onClose}>Cancel</button>
+                    <button type="button" className="dc-btn dc-btn-ghost" onClick={onClose}>{__("Cancel")}</button>
                     <button
                         type="button"
                         className="dc-btn dc-btn-primary"
                         disabled={!ready || closed || conflict || saving}
                         onClick={() => submit(false)}
                     >
-                        {saving ? 'Booking…' : 'Book appointment'}
+                        {saving ? __("Booking…") : __("Book appointment")}
                     </button>
                 </div>
             </div>

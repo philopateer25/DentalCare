@@ -17,6 +17,8 @@ use Filament\Tables\Table;
 
 class InstallmentPlanResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesResourceLabels;
+
     protected static ?string $model = InstallmentPlan::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-calendar';
@@ -45,7 +47,7 @@ class InstallmentPlanResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Financing Terms & Contract')
+                Forms\Components\Section::make(__('Financing Terms & Contract'))
                     ->schema([
                         Forms\Components\Select::make('invoice_id')
                             ->label('Target Invoice')
@@ -79,19 +81,19 @@ class InstallmentPlanResource extends Resource
                         Forms\Components\Select::make('frequency')
                             ->label('Repayment Frequency')
                             ->options([
-                                'monthly' => 'Monthly Payments',
-                                'bi_weekly' => 'Bi-Weekly (Every 2 Weeks)',
-                                'weekly' => 'Weekly Payments',
-                                'milestone' => 'Milestone / Phase-Based',
+                                'monthly' => __('Monthly Payments'),
+                                'bi_weekly' => __('Bi-Weekly (Every 2 Weeks)'),
+                                'weekly' => __('Weekly Payments'),
+                                'milestone' => __('Milestone / Phase-Based'),
                             ])
                             ->default('monthly')
                             ->required(),
                         Forms\Components\Select::make('status')
                             ->label('Contract Status')
                             ->options([
-                                'active' => 'Active (In Good Standing)',
-                                'completed' => 'Completed / Fully Settled',
-                                'defaulted' => 'Defaulted / Collections',
+                                'active' => __('Active (In Good Standing)'),
+                                'completed' => __('Completed / Fully Settled'),
+                                'defaulted' => __('Defaulted / Collections'),
                             ])
                             ->default('active')
                             ->required(),
@@ -148,9 +150,9 @@ class InstallmentPlanResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('status')
                     ->options([
-                        'active' => 'Active',
-                        'completed' => 'Completed',
-                        'defaulted' => 'Defaulted',
+                        'active' => __('Active'),
+                        'completed' => __('Completed'),
+                        'defaulted' => __('Defaulted'),
                     ]),
             ])
             ->actions([

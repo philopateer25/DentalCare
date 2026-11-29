@@ -81,7 +81,7 @@ class OnboardingController extends Controller
         $practice = $user->practice;
 
         if (!$practice) {
-            return response()->json(['message' => 'No practice associated with current user.'], 400);
+            return response()->json(['message' => __('No practice associated with current user.')], 400);
         }
 
         $step = (int) $request->input('step', 1);
@@ -185,11 +185,11 @@ class OnboardingController extends Controller
                 break;
 
             default:
-                return response()->json(['message' => 'Invalid onboarding step.'], 422);
+                return response()->json(['message' => __('Invalid onboarding step.')], 422);
         }
 
         return response()->json([
-            'message' => "Step {$step} saved successfully.",
+            'message' => __('Step :step saved successfully.', ['step' => $step]),
             'next_step' => (int)$practice->fresh()->onboarding_step,
         ]);
     }
@@ -203,7 +203,7 @@ class OnboardingController extends Controller
         $practice = $user->practice;
 
         if (!$practice) {
-            return response()->json(['message' => 'No practice associated with current user.'], 400);
+            return response()->json(['message' => __('No practice associated with current user.')], 400);
         }
 
         // Ensure minimum requirements are created before marking as complete
@@ -224,7 +224,7 @@ class OnboardingController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Clinic onboarding completed successfully!',
+            'message' => __('Clinic onboarding completed successfully!'),
             'redirect' => route('dashboard'),
         ]);
     }

@@ -26,7 +26,7 @@ class SupportTicketController extends Controller
 
         if (!$isSuperAdmin) {
             if (!$user->practice_id) {
-                return response()->json(['message' => 'No practice context found.'], 400);
+                return response()->json(['message' => __('No practice context found.')], 400);
             }
             $query->where('practice_id', $user->practice_id);
         }
@@ -57,7 +57,7 @@ class SupportTicketController extends Controller
         $practiceId = $user->practice_id;
 
         if (!$practiceId) {
-            return response()->json(['message' => 'No practice context found.'], 400);
+            return response()->json(['message' => __('No practice context found.')], 400);
         }
 
         $validated = $request->validate([
@@ -79,7 +79,7 @@ class SupportTicketController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Support ticket created successfully.',
+            'message' => __('Support ticket created successfully.'),
             'ticket' => $ticket->load(['creator', 'practice']),
         ], 201);
     }
@@ -93,7 +93,7 @@ class SupportTicketController extends Controller
         $isSuperAdmin = $user->hasRole('super_admin') || $user->role === 'super_admin' || $user->role === 'developer';
 
         if (!$isSuperAdmin && (int) $user->practice_id !== (int) $ticket->practice_id) {
-            return response()->json(['message' => 'Unauthorized cross-tenant access to support ticket.'], 403);
+            return response()->json(['message' => __('Unauthorized cross-tenant access to support ticket.')], 403);
         }
 
         return response()->json([
@@ -110,7 +110,7 @@ class SupportTicketController extends Controller
         $isSuperAdmin = $user->hasRole('super_admin') || $user->role === 'super_admin' || $user->role === 'developer';
 
         if (!$isSuperAdmin && (int) $user->practice_id !== (int) $ticket->practice_id) {
-            return response()->json(['message' => 'Unauthorized cross-tenant access to support ticket.'], 403);
+            return response()->json(['message' => __('Unauthorized cross-tenant access to support ticket.')], 403);
         }
 
         $validated = $request->validate([
@@ -137,7 +137,7 @@ class SupportTicketController extends Controller
         }
 
         return response()->json([
-            'message' => 'Reply submitted successfully.',
+            'message' => __('Reply submitted successfully.'),
             'reply' => $reply->load('user:id,name,role'),
             'ticket' => $ticket->fresh(['replies.user']),
         ]);
@@ -152,7 +152,7 @@ class SupportTicketController extends Controller
         $isSuperAdmin = $user->hasRole('super_admin') || $user->role === 'super_admin' || $user->role === 'developer';
 
         if (!$isSuperAdmin && (int) $user->practice_id !== (int) $ticket->practice_id) {
-            return response()->json(['message' => 'Unauthorized cross-tenant access to support ticket.'], 403);
+            return response()->json(['message' => __('Unauthorized cross-tenant access to support ticket.')], 403);
         }
 
         $validated = $request->validate([
@@ -171,7 +171,7 @@ class SupportTicketController extends Controller
         $ticket->update($updates);
 
         return response()->json([
-            'message' => 'Support ticket updated.',
+            'message' => __('Support ticket updated.'),
             'ticket' => $ticket->fresh(),
         ]);
     }

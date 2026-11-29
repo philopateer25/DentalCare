@@ -21,6 +21,7 @@ import {
     ExternalLink
 } from 'lucide-react';
 import { useTheme } from '../Contexts/ThemeContext';
+import { __ } from '../i18n';
 
 export default function Sidebar({ appName = 'DentalCare', isMobileOpen = false, onMobileClose = () => {} }) {
     const { url } = usePage();
@@ -129,13 +130,13 @@ export default function Sidebar({ appName = 'DentalCare', isMobileOpen = false, 
                     if (isCollapsed) setIsHovered(false);
                 }}
                 className={`
-                    fixed lg:sticky top-0 left-0 z-50 h-screen
+                    fixed lg:sticky top-0 start-0 z-50 h-screen
                     bg-white dark:bg-zinc-950
-                    border-r border-neutral-200 dark:border-zinc-800
+                    border-e border-neutral-200 dark:border-zinc-800
                     flex flex-col justify-between
                     transition-all duration-300 ease-in-out select-none
                     shadow-xl lg:shadow-none
-                    ${isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+                    ${isMobileOpen ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full lg:translate-x-0 lg:rtl:translate-x-0'}
                     ${isExpanded ? 'w-64' : 'w-20'}
                 `}
             >
@@ -166,7 +167,7 @@ export default function Sidebar({ appName = 'DentalCare', isMobileOpen = false, 
                                 setIsCollapsed(!isCollapsed);
                                 setIsHovered(false);
                             }}
-                            title={isCollapsed ? 'Expand sidebar' : 'Make minimal (icons only)'}
+                            title={isCollapsed ? __("Expand sidebar") : __("Make minimal (icons only)")}
                             className="p-2 rounded-lg text-neutral-500 hover:text-black dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-zinc-800/70 transition-colors focus:outline-none"
                         >
                             {isCollapsed ? (
@@ -218,7 +219,7 @@ export default function Sidebar({ appName = 'DentalCare', isMobileOpen = false, 
 
                                     {/* Tooltip for collapsed mode when not hovered/spread */}
                                     {!isExpanded && (
-                                        <span className="pointer-events-none absolute left-full ml-3 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-black shadow-lg opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-50 whitespace-nowrap hidden lg:block">
+                                        <span className="pointer-events-none absolute start-full ms-3 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-black shadow-lg opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-50 whitespace-nowrap hidden lg:block">
                                             {item.name}
                                         </span>
                                     )}
@@ -245,13 +246,13 @@ export default function Sidebar({ appName = 'DentalCare', isMobileOpen = false, 
                                 isExpanded ? 'opacity-100 inline-block' : 'opacity-0 hidden'
                             }`}
                         >
-                            Filament Admin
+                            {__("Filament Admin")}
                             <ExternalLink className="w-3.5 h-3.5 text-neutral-400 inline" />
                         </span>
 
                         {!isExpanded && (
-                            <span className="pointer-events-none absolute left-full ml-3 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-black shadow-lg opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-50 whitespace-nowrap hidden lg:block">
-                                Filament Admin
+                            <span className="pointer-events-none absolute start-full ms-3 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-black shadow-lg opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-50 whitespace-nowrap hidden lg:block">
+                                {__("Filament Admin")}
                             </span>
                         )}
                     </a>
@@ -265,7 +266,7 @@ export default function Sidebar({ appName = 'DentalCare', isMobileOpen = false, 
                             text-neutral-600 hover:text-black hover:bg-neutral-100/80 border-2 border-transparent dark:text-neutral-400 dark:hover:text-white dark:hover:bg-zinc-900/60
                             ${!isExpanded ? 'justify-center px-0' : ''}
                         `}
-                        title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                        title={theme === 'dark' ? __("Switch to Light Mode") : __("Switch to Dark Mode")}
                     >
                         {theme === 'dark' ? (
                             <Sun className="w-5 h-5 shrink-0 text-amber-400 group-hover:rotate-45 transition-transform" />
@@ -278,12 +279,12 @@ export default function Sidebar({ appName = 'DentalCare', isMobileOpen = false, 
                                 isExpanded ? 'opacity-100 inline-block' : 'opacity-0 hidden'
                             }`}
                         >
-                            {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+                            {theme === 'dark' ? __("Light Mode") : __("Dark Mode")}
                         </span>
 
                         {!isExpanded && (
-                            <span className="pointer-events-none absolute left-full ml-3 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-black shadow-lg opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-50 whitespace-nowrap hidden lg:block">
-                                {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+                            <span className="pointer-events-none absolute start-full ms-3 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-black shadow-lg opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all z-50 whitespace-nowrap hidden lg:block">
+                                {theme === 'dark' ? __("Light Mode") : __("Dark Mode")}
                             </span>
                         )}
                     </button>

@@ -29,3 +29,11 @@ Thumbs.db
 # Local tool settings with API keys - never commit
 .mcp.json
 .claude/settings.local.json
+# Local debug / scratch scripts and design exports (keep out of the repo)
+/scratch/
+/testing_scripts/
+/design/stitch/
+/debug*.php
+/check_*.php
+/check_*.cjs
+/puppeteer_test.cjs

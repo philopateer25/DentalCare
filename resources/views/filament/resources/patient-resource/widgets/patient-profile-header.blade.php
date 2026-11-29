@@ -77,7 +77,7 @@
                 @if (! empty($whatsapp))
                     {{-- Opens WhatsApp with a ready message; staff press send. --}}
                     <details class="dx-menu">
-                        <summary class="dx-btn dx-btn-teal"><x-filament::icon icon="heroicon-o-chat-bubble-left-right" class="h-4 w-4" /> WhatsApp ▾</summary>
+                        <summary class="dx-btn dx-btn-teal"><x-filament::icon icon="heroicon-o-chat-bubble-left-right" class="h-4 w-4" /> {{ __('WhatsApp ▾') }}</summary>
                         <div class="dx-menu-panel">
                             @foreach ($whatsapp as $label => $link)
                                 <a href="{{ $link }}" target="_blank" rel="noopener">{{ __($label) }}</a>

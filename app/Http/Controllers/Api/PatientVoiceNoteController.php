@@ -143,7 +143,7 @@ class PatientVoiceNoteController extends Controller
         $doctorName = $user?->name ?: 'Dr. Rafik';
 
         $toothInfo = !empty($validated['tooth_number_fdi']) ? " for Tooth #{$validated['tooth_number_fdi']}" : "";
-        $messageText = "Hello {$patient->first_name}, this is {$doctorName} from DentalCare. Here are your post-op care audio instructions{$toothInfo}: {$shareUrl} . Wishing you a speedy recovery!";
+        $messageText = "Hello {$patient->first_name}, this is {$doctorName} from DOXamigo. Here are your post-op care audio instructions{$toothInfo}: {$shareUrl} . Wishing you a speedy recovery!";
 
         $webUrl = $normalizedPhone
             ? "https://web.whatsapp.com/send?phone={$normalizedPhone}&text=" . urlencode($messageText)

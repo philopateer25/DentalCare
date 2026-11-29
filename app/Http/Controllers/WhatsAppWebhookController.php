@@ -360,7 +360,7 @@ class WhatsAppWebhookController extends Controller
 
     private function sendMenu($instanceName, $phone)
     {
-        $menuText = "DentalCare Assistant\nHow can we help you today?\n\n1️⃣ Book Appointment\n2️⃣ Speak to Secretary\n\n*(Please reply with 1 or 2)*";
+        $menuText = "DOXamigo Assistant\nHow can we help you today?\n\n1️⃣ Book Appointment\n2️⃣ Speak to Secretary\n\n*(Please reply with 1 or 2)*";
         
         SendWhatsAppMessageJob::dispatch($instanceName, $phone, $menuText);
     }

@@ -7,7 +7,7 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { LocaleProvider } from './Contexts/LocaleContext';
 import { ThemeProvider } from './Contexts/ThemeContext';
 
-const appName = import.meta.env.VITE_APP_NAME || 'DentalCare';
+const appName = import.meta.env.VITE_APP_NAME || 'DOXamigo';
 
 createInertiaApp({
   title: (title) => (title?.includes('DOXamigo') ? title : `${title ? `${title} - ` : ''}${appName}`),

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ __('Prescription -') }} {{ $prescription->patient->full_name }}</title>
+    @include('partials.favicons')
     <style>
         @page {
             size: A4;

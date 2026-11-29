@@ -129,7 +129,7 @@ export default function Onboarding({
         <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl mx-auto w-full">
                 <div className="text-center mb-8">
-                    <h1 className="text-3xl font-bold text-teal-400">{__("DentalCare Clinic Setup")}</h1>
+                    <h1 className="text-3xl font-bold text-teal-400">{__("DOXamigo Clinic Setup")}</h1>
                     <p className="mt-2 text-slate-400">{__("Complete your clinic profile in a few quick steps")}</p>
                 </div>
 

@@ -20,7 +20,7 @@ class TestPushNotification extends Notification
     {
         return (new WebPushMessage)
             ->title(__('Test Notification'))
-            ->icon('/images/icon-512x512.png') // We'll create the manifest icons in Step 2
+            ->icon('/images/icons/icon-192.png')
             ->body(__('This is a test web push notification from Filament!'))
             ->action('View App', 'view_app');
     }

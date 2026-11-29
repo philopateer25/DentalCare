@@ -33,7 +33,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('DOXamigo')
             ->brandLogo(fn () => view('filament.brand.logo'))
             ->brandLogoHeight('2.25rem')
-            ->favicon(asset('images/icon-512x512.png'))
+            ->favicon(asset('favicon.svg'))
             ->font('DM Sans')
             // DOXamigo brand kit: blue #3859a8, teal #009e83, red #d82c1e
             ->colors([
@@ -75,7 +75,7 @@ class AdminPanelProvider extends PanelProvider
             )
             ->renderHook(
                 \Filament\View\PanelsRenderHook::HEAD_END,
-                fn (): string => '<link rel="manifest" href="/manifest.json">'
+                fn () => view('partials.favicons')
             )
             ->renderHook(
                 \Filament\View\PanelsRenderHook::HEAD_END,

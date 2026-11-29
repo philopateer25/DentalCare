@@ -1,13 +1,14 @@
 import React from 'react';
 import { Link } from '@inertiajs/react';
-import { Stethoscope, Lock, ExternalLink, ArrowRight, Menu } from 'lucide-react';
+import { Lock, ExternalLink, ArrowRight, Menu } from 'lucide-react';
+import { BrandMark, Wordmark } from './Marketing/BrandLogo';
 import Button from './Button';
 import Badge from './Badge';
 import LanguageSelector from './LanguageSelector';
 import { useLocale } from '../Contexts/LocaleContext';
 import { __ } from '../i18n';
 
-export default function WelcomeNavbar({ auth, appName = 'DentalCare', onMenuClick }) {
+export default function WelcomeNavbar({ auth, appName = 'DOXamigo', onMenuClick }) {
     const { t } = useLocale();
 
     return (
@@ -27,13 +28,9 @@ export default function WelcomeNavbar({ auth, appName = 'DentalCare', onMenuClic
                     )}
 
                     <Link href="/" className="flex items-center gap-3 group">
-                        <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-gradient-to-tr from-teal-400 to-cyan-600 flex items-center justify-center shadow-lg shadow-teal-500/25 ring-1 ring-black/5 dark:ring-white/20 group-hover:scale-105 transition-transform">
-                            <Stethoscope className="h-5 w-5 sm:h-6 sm:w-6 text-slate-950 font-bold" />
-                        </div>
+                        <BrandMark className="h-7 sm:h-8 w-auto group-hover:scale-105 transition-transform" title="DOXamigo" />
                         <div>
-                            <span className="text-lg sm:text-xl font-extrabold tracking-tight text-neutral-900 dark:text-transparent dark:bg-gradient-to-r dark:from-white dark:via-slate-100 dark:to-teal-200 dark:bg-clip-text">
-                                {appName}
-                            </span>
+                            <Wordmark className="text-lg sm:text-xl" />
                             <Badge variant="teal" className="hidden sm:inline-block ms-2 text-[10px] uppercase tracking-wider">
                                 {t('Clinical Suite')}
                             </Badge>

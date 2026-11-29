@@ -7,7 +7,8 @@ self.addEventListener('push', function (e) {
         let msg = e.data.json();
         e.waitUntil(self.registration.showNotification(msg.title, {
             body: msg.body,
-            icon: msg.icon || '/images/icon-512x512.png',
+            icon: msg.icon || '/images/icons/icon-192.png',
+            badge: msg.badge || '/images/icons/icon-192.png',
             actions: msg.actions || [],
             data: msg.data || {}
         }));

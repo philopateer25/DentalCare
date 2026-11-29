@@ -136,7 +136,7 @@ export default function ClinicSupport({ auth }) {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                            <LifeBuoy className="w-7 h-7 text-teal-500" /> {__("DentalCare SaaS Helpdesk & Support")}
+                            <LifeBuoy className="w-7 h-7 text-teal-500" /> {__("DOXamigo Helpdesk & Support")}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
                             {__("Submit support requests, report technical issues, or contact system assistance")}
@@ -322,7 +322,7 @@ export default function ClinicSupport({ auth }) {
                                 >
                                     <div className="flex justify-between text-xs text-slate-400">
                                         <span className="font-bold text-teal-400">
-                                            {r.user?.name || __("User")} {r.is_staff_reply ? __("(DentalCare Support Team)") : ''}
+                                            {r.user?.name || __("User")} {r.is_staff_reply ? __("(DOXamigo Support Team)") : ''}
                                         </span>
                                         <span>{new Date(r.created_at).toLocaleString()}</span>
                                     </div>

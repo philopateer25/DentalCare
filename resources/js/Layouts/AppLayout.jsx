@@ -5,7 +5,7 @@ import WelcomeNavbar from '../Components/WelcomeNavbar';
 import Sidebar from '../Components/Sidebar';
 import Footer from '../Components/Footer';
 
-export default function AppLayout({ title, auth, appName = 'DentalCare', children, isWelcome = false, customNavbar = null }) {
+export default function AppLayout({ title, auth, appName = 'DOXamigo', children, isWelcome = false, customNavbar = null }) {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const showSidebar = !isWelcome && !customNavbar;
 

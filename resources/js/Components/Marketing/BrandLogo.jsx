@@ -49,7 +49,7 @@ export default function BrandLogo({ className = '', compact = false }) {
 export function Wordmark({ className = '' }) {
     return (
         <span className={`font-brand leading-none tracking-tight ${className}`} translate="no">
-            <span className="font-normal text-brand-ink">{__("DOX")}</span>
+            <span className="font-normal text-brand-ink dark:text-white">{__("DOX")}</span>
             <span className="font-bold text-brand-red">{__("amigo")}</span>
         </span>
     );

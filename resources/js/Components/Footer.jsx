@@ -1,8 +1,9 @@
 import React from 'react';
-import { Stethoscope, Lock, Phone, MapPin, Mail } from 'lucide-react';
+import { Lock, Phone, MapPin, Mail } from 'lucide-react';
+import { BrandMark, Wordmark } from './Marketing/BrandLogo';
 import { __ } from '../i18n';
 
-export default function Footer({ appName = 'DentalCare' }) {
+export default function Footer({ appName = 'DOXamigo' }) {
     return (
         <footer className="relative z-10 border-t border-neutral-200 dark:border-slate-800/80 bg-neutral-100/70 dark:bg-slate-950 py-12 transition-colors">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -10,13 +11,11 @@ export default function Footer({ appName = 'DentalCare' }) {
                     {/* Brand */}
                     <div className="space-y-4 md:col-span-1">
                         <div className="flex items-center gap-3">
-                            <div className="h-9 w-9 rounded-xl bg-teal-500 text-slate-950 flex items-center justify-center font-bold shadow-sm">
-                                <Stethoscope className="h-5 w-5" />
-                            </div>
-                            <span className="text-lg font-bold text-neutral-900 dark:text-white">{appName}</span>
+                            <BrandMark className="h-7 w-auto" title="DOXamigo" />
+                            <Wordmark className="text-lg" />
                         </div>
                         <p className="text-xs text-neutral-600 dark:text-slate-400 leading-relaxed">
-                            {__("Advanced dentistry clinical suite integrated with Filament PHP, Inertia.js, and React.")}
+                            {__("Dental clinic management")} · {__("Dental Cloud")}
                         </p>
                     </div>
 
@@ -68,13 +67,7 @@ export default function Footer({ appName = 'DentalCare' }) {
                 {/* Bottom credits */}
                 <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 dark:text-slate-500">
                     <p>© {new Date().getFullYear()} {appName}{__(". All rights reserved.")}</p>
-                    <div className="flex items-center gap-4">
-                        <span>{__("Built with Inertia.js (React)")}</span>
-                        <span>•</span>
-                        <span>{__("Filament 3 PHP")}</span>
-                        <span>•</span>
-                        <span>{__("Laravel 13")}</span>
-                    </div>
+                    <Wordmark className="text-sm" />
                 </div>
             </div>
         </footer>

@@ -17,13 +17,13 @@ import {
     PanelLeftOpen,
     Sun,
     Moon,
-    Stethoscope,
     ExternalLink
 } from 'lucide-react';
+import { BrandMark, Wordmark } from './Marketing/BrandLogo';
 import { useTheme } from '../Contexts/ThemeContext';
 import { __ } from '../i18n';
 
-export default function Sidebar({ appName = 'DentalCare', isMobileOpen = false, onMobileClose = () => {} }) {
+export default function Sidebar({ appName = 'DOXamigo', isMobileOpen = false, onMobileClose = () => {} }) {
     const { url } = usePage();
     const { theme, toggleTheme } = useTheme();
 
@@ -148,16 +148,14 @@ export default function Sidebar({ appName = 'DentalCare', isMobileOpen = false, 
                             href="/"
                             className="flex items-center gap-3 overflow-hidden text-neutral-900 dark:text-white"
                         >
-                            <div className="h-9 w-9 shrink-0 rounded-xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-bold shadow-sm">
-                                <Stethoscope className="w-5 h-5" />
-                            </div>
-                            <span
-                                className={`font-bold tracking-tight text-base whitespace-nowrap transition-all duration-200 ${
+                            <span className="h-9 w-9 shrink-0 flex items-center justify-center">
+                                <BrandMark className="w-9 h-auto" title="DOXamigo" />
+                            </span>
+                            <Wordmark
+                                className={`text-lg whitespace-nowrap transition-all duration-200 ${
                                     isExpanded ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4 pointer-events-none'
                                 }`}
-                            >
-                                {appName}
-                            </span>
+                            />
                         </Link>
 
                         {/* Collapse / Minimal Toggle Button */}

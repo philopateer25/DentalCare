@@ -131,8 +131,9 @@ class LicenseManager
      */
     public function getLicenseState(): array
     {
-        // Dev bypass — never lock out in local environment.
-        if (app()->environment('local')) {
+        // Dev bypass — never lock out in local environment, unless LICENSE_ENFORCE
+        // asks for the real rules (testing a clinic setup on a local Docker install).
+        if (app()->environment('local') && ! $this->isEnforced()) {
             return [
                 'status' => self::STATUS_ACTIVE,
                 'elapsed_hours' => 0,
@@ -639,7 +640,7 @@ class LicenseManager
             ]);
 
             if (! $response->successful()) {
-                return ['success' => false, 'message' => 'Server error: '.$response->status()];
+                return ['success' => false, 'message' => $this->serverErrorMessage($response)];
             }
 
             $envelope = $response->json('license') ?? $response->json();
@@ -743,7 +744,7 @@ class LicenseManager
         }
 
         if (! $response->successful()) {
-            return ['checked' => false, 'heartbeat' => false, 'message' => 'Server error: '.$response->status()];
+            return ['checked' => false, 'heartbeat' => false, 'message' => $this->serverErrorMessage($response)];
         }
 
         if ($response->json('heartbeat') !== true) {
@@ -791,6 +792,14 @@ class LicenseManager
     // ──────────────────────────────────────────────
     //  Internals
     // ──────────────────────────────────────────────
+
+    /** Central's reason for refusing (its `error` field), else the HTTP status. */
+    private function serverErrorMessage(\Illuminate\Http\Client\Response $response): string
+    {
+        $error = $response->json('error');
+
+        return is_string($error) && $error !== '' ? $error : 'Server error: '.$response->status();
+    }
 
     /**
      * Verify an envelope from the server and check it belongs to this

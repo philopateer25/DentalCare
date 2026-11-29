@@ -165,11 +165,17 @@ class LicensingTest extends TestCase
     /** What the fake central app answers to "is a command waiting?". */
     private array $pollReply = ['heartbeat' => false, 'pending_commands' => 0];
 
+    /** When set, the fake Central refuses with this [status, body]. */
+    private ?array $serverError = null;
+
     /** Fake central app that signs the payload for each request (registered once in setUp). */
     private function registerFakeServer(): void
     {
         Http::fake(function (HttpRequest $request) {
             $this->sent[] = $request;
+            if ($this->serverError !== null) {
+                return Http::response($this->serverError[1], $this->serverError[0]);
+            }
             if (str_ends_with($request->url(), '/api/license/poll')) {
                 return Http::response($this->pollReply);
             }
@@ -575,6 +581,48 @@ class LicensingTest extends TestCase
 
         $this->assertTrue($result['success'], $result['message']);
         $this->assertSame(LicenseManager::MODE_FULL, $this->license()->getMode());
+    }
+
+    #[Test]
+    public function license_enforce_applies_offline_rules_on_a_local_docker_install(): void
+    {
+        // A developer's Docker install runs APP_ENV=local; LICENSE_ENFORCE=true
+        // must make it behave like a clinic (docs/testing/manual-test-guide.md).
+        $this->app['env'] = 'local';
+        $this->activate();
+        $this->useClock(80);
+
+        $this->assertSame(LicenseManager::STATUS_EXPIRED_GRACE, $this->license()->getLicenseState()['status']);
+        $this->assertSame(LicenseManager::MODE_LOCKED, $this->license()->getMode());
+
+        $code = UnlockCode::generate($this->unlockSecret, 'clinic-1', now()->addHours(48));
+        $this->assertTrue($this->license()->redeemUnlockCode($code)['success']);
+        $this->assertSame(LicenseManager::MODE_FULL, $this->license()->getMode());
+        $this->assertStringContainsString('Temporary offline unlock', $this->license()->getLicenseState()['message']);
+    }
+
+    #[Test]
+    public function local_install_without_license_enforce_is_never_locked(): void
+    {
+        $this->app['env'] = 'local';
+        config(['license.enforce' => null]);
+        $this->activate();
+        $this->useClock(80);
+
+        $this->assertSame(LicenseManager::STATUS_ACTIVE, $this->license()->getLicenseState()['status']);
+        $this->assertSame(LicenseManager::MODE_FULL, $this->license()->getMode());
+    }
+
+    #[Test]
+    public function sync_failure_shows_centrals_reason(): void
+    {
+        $this->activate();
+        $this->serverError = [409, ['error' => 'This PC is not the registered PC for this clinic.']];
+
+        $result = $this->license()->sendHeartbeat();
+
+        $this->assertFalse($result['success']);
+        $this->assertSame('This PC is not the registered PC for this clinic.', $result['message']);
     }
 
     #[Test]
